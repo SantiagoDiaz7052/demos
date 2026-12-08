@@ -135,13 +135,14 @@
   .ring {
     position: absolute;
     inset: -28px -34px;
+    z-index: 2;
     pointer-events: none;
     overflow: visible;
   }
 
   .ring text {
-    font: 600 11px var(--sans);
-    letter-spacing: 0.42em;
+    font: 600 10px var(--sans);
+    letter-spacing: 0.34em;
     fill: var(--accent);
     text-transform: uppercase;
   }
@@ -583,7 +584,7 @@
     <div class="hero-art">
       <svg class="ring" viewBox="0 0 400 500" aria-hidden="true">
         <defs>
-          <path id="arc-hero" d="M 42 470 L 42 210 A 158 158 0 0 1 358 210 L 358 470" fill="none"/>
+          <path id="arc-hero" d="M 16 480 L 16 210 A 184 184 0 0 1 384 210 L 384 480" fill="none"/>
         </defs>
         <text><textPath href="#arc-hero" startOffset="2%">Centro estético Lady Quintero · Girardot</textPath></text>
       </svg>
