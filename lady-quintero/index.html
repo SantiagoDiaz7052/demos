@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centro Estético Lady Quintero — Girardot</title>
+<meta name="description" content="Centro estético en Girardot. Medicina estética regenerativa, facial, armonización, corporal y depilación láser de diodo. Reserva tu valoración.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fbf7f1;
+    --cream-2: #f4ece2;
+    --ink: #2b2019;
+    --body: #6e5d50;
+    --accent: #b5825a;
+    --accent-deep: #8f6138;
+    --line: rgba(143, 97, 56, 0.22);
+    --pad: clamp(20px, 5vw, 64px);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Manrope', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+  .wrap { width: min(1200px, 100%); margin-inline: auto; padding-inline: var(--pad); }
+
+  /* ---------- Nav ---------- */
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo { display: flex; flex-direction: column; line-height: 1; }
+  .logo b { font: 600 26px/1 var(--serif); letter-spacing: 0.02em; }
+  .logo small {
+    margin-top: 6px;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .nav-links { display: flex; gap: clamp(16px, 2.6vw, 34px); font-size: 14px; font-weight: 500; }
+  .nav-links a { color: var(--body); transition: color 0.25s ease; }
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-contact { text-align: right; font-size: 13px; line-height: 1.5; color: var(--body); }
+  .nav-contact b { display: block; font-weight: 600; color: var(--ink); }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+    padding-block: clamp(56px, 8vw, 110px);
+  }
+
+  .hero h1 {
+    font: 500 clamp(52px, 6.6vw, 88px)/0.98 var(--serif);
+    letter-spacing: -0.015em;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--accent); }
+
+  .rule {
+    width: 56px;
+    height: 1px;
+    margin: clamp(26px, 3vw, 36px) 0;
+    background: var(--accent);
+  }
+
+  .hero p.lead {
+    max-width: 40ch;
+    font-size: clamp(16px, 1.4vw, 18px);
+    color: var(--body);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: clamp(28px, 3vw, 38px);
+    padding: 15px 34px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font: 600 14px/1 var(--sans);
+    letter-spacing: 0.02em;
+    transition: background 0.25s ease, transform 0.2s ease;
+  }
+
+  .btn:hover { background: var(--accent-deep); }
+  .btn:active { transform: scale(0.98); }
+  .btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); margin-left: 12px; }
+  .btn--ghost:hover { background: var(--cream-2); }
+
+  .hero-art { position: relative; justify-self: center; width: min(460px, 100%); }
+
+  .arch {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px 18px 18px;
+    overflow: hidden;
+    background: var(--cream-2);
+  }
+
+  .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+
+  .ring {
+    position: absolute;
+    inset: -28px -34px;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .ring text {
+    font: 600 11px var(--sans);
+    letter-spacing: 0.42em;
+    fill: var(--accent);
+    text-transform: uppercase;
+  }
+
+  /* ---------- Sections ---------- */
+
+  section { padding-block: clamp(64px, 9vw, 120px); }
+
+  .section-head { text-align: center; }
+
+  .section-head h2 {
+    font: 500 clamp(40px, 4.6vw, 60px)/1.05 var(--serif);
+    letter-spacing: -0.01em;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px auto 0;
+    color: var(--accent);
+  }
+
+  .ornament::before,
+  .ornament::after { content: ""; width: 74px; height: 1px; background: var(--line); }
+  .ornament span { width: 6px; height: 6px; transform: rotate(45deg); background: var(--accent); }
+
+  .section-lead {
+    max-width: 56ch;
+    margin: 22px auto 0;
+    text-align: center;
+    color: var(--body);
+  }
+
+  /* ---------- Services ---------- */
+
+  .services {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(18px, 2.4vw, 34px);
+    margin-top: clamp(48px, 6vw, 78px);
+  }
+
+  .service { text-align: center; }
+
+  .service-circle {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: radial-gradient(circle at 50% 35%, #fffdf9, var(--cream-2));
+    display: grid;
+    place-items: center;
+  }
+
+  .service-circle svg {
+    width: 38%;
+    height: auto;
+    fill: none;
+    stroke: var(--accent-deep);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .service-badge {
+    position: absolute;
+    top: 6%;
+    left: 6%;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+
+  .service-badge svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .service h3 {
+    margin-top: 26px;
+    font: 600 24px/1.1 var(--serif);
+  }
+
+  .service p {
+    max-width: 30ch;
+    margin: 10px auto 0;
+    font-size: 14px;
+    color: var(--body);
+  }
+
+  .services-note {
+    max-width: 60ch;
+    margin: clamp(48px, 6vw, 70px) auto 0;
+    text-align: center;
+    font: italic 500 clamp(20px, 2vw, 24px)/1.4 var(--serif);
+    color: var(--ink);
+  }
+
+  /* ---------- About ---------- */
+
+  .about {
+    background: var(--cream-2);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+
+  .about-art { position: relative; width: min(420px, 100%); justify-self: center; }
+
+  .about-arch {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px 18px 18px;
+    background: linear-gradient(170deg, #fff9f2, #ead9c6);
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+  }
+
+  .about-arch .seal {
+    width: 58%;
+    text-align: center;
+    font-family: var(--serif);
+  }
+
+  .seal b { display: block; font: 600 46px/1 var(--serif); color: var(--accent-deep); }
+  .seal span {
+    display: block;
+    margin-top: 12px;
+    font: 600 10px/1.6 var(--sans);
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--body);
+  }
+
+  .about-art .ring text { fill: var(--accent-deep); }
+
+  .about-copy h2 {
+    font: 500 clamp(36px, 4vw, 52px)/1.08 var(--serif);
+    letter-spacing: -0.01em;
+  }
+
+  .about-copy .eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .about-copy p { margin-top: 18px; color: var(--body); max-width: 52ch; }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .fact {
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fffdf9;
+  }
+
+  .fact small {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .fact span { display: block; margin-top: 6px; font-size: 14.5px; color: var(--ink); }
+
+  /* ---------- Booking ---------- */
+
+  .book {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+    margin-top: clamp(44px, 5vw, 64px);
+  }
+
+  .book-copy h3 { font: 500 clamp(28px, 3vw, 38px)/1.1 var(--serif); }
+  .book-copy p { margin-top: 14px; color: var(--body); max-width: 40ch; }
+
+  .book-copy ul { margin-top: 24px; list-style: none; padding: 0; display: grid; gap: 12px; }
+  .book-copy li {
+    padding-left: 22px;
+    position: relative;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .book-copy li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 8px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  form.book-form {
+    display: grid;
+    gap: 20px;
+    padding: clamp(26px, 3.4vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: #fffdf9;
+  }
+
+  fieldset { border: 0; padding: 0; margin: 0; }
+
+  legend {
+    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+
+  .choice span {
+    display: inline-flex;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--cream);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .choice span:hover { border-color: var(--accent); }
+
+  .choice input:checked + span {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  label.field { display: grid; gap: 7px; }
+  label.field > span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  input[type="text"], input[type="date"], input[type="time"] {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--cream);
+    color: var(--ink);
+    font: 500 14.5px var(--sans);
+  }
+
+  input:focus { outline: none; border-color: var(--accent); }
+
+  .form-error { display: none; font-size: 13px; color: #a2543a; }
+  .form-error.is-on { display: block; }
+
+  form.book-form .btn { margin-top: 0; width: 100%; }
+
+  .form-note { font-size: 12.5px; color: var(--body); }
+
+  /* ---------- Location ---------- */
+
+  .location-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 56px);
+    margin-top: clamp(44px, 5vw, 64px);
+    text-align: center;
+  }
+
+  .location-grid h3 {
+    font: 600 22px/1.2 var(--serif);
+  }
+
+  .location-grid p { margin-top: 12px; color: var(--body); font-size: 14.5px; }
+  .location-grid a { border-bottom: 1px solid var(--line); transition: border-color 0.2s ease; }
+  .location-grid a:hover { border-color: var(--accent); }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    background: var(--ink);
+    color: #e9dccd;
+    padding-block: clamp(44px, 6vw, 70px) 28px;
+  }
+
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: clamp(28px, 4vw, 60px);
+  }
+
+  .foot-grid h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #d9b48c;
+  }
+
+  .foot-grid p, .foot-grid a { margin-top: 12px; display: block; font-size: 14px; color: #cdbfae; }
+  .foot-grid a:hover { color: #fff; }
+
+  .foot-brand b { font: 600 30px/1 var(--serif); color: #fff; }
+  .foot-brand span { display: block; margin-top: 10px; font-size: 14px; color: #cdbfae; max-width: 32ch; }
+
+  .copy {
+    margin-top: clamp(40px, 5vw, 60px);
+    padding-top: 22px;
+    border-top: 1px solid rgba(233, 220, 205, 0.14);
+    font-size: 12px;
+    color: #9d8f80;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Entrance ---------- */
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .hero-copy > * { animation: rise 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+  .hero-copy > :nth-child(2) { animation-delay: 0.08s; }
+  .hero-copy > :nth-child(3) { animation-delay: 0.16s; }
+  .hero-copy > :nth-child(4) { animation-delay: 0.24s; }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 1000px) {
+    .services { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
+    .hero, .about-grid, .book { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { order: -1; width: min(380px, 84%); }
+    .about-art { order: -1; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    .nav { flex-wrap: wrap; justify-content: center; text-align: center; }
+    .nav-links { order: 3; width: 100%; justify-content: center; }
+    .nav-contact { display: none; }
+    .btn--ghost { margin-left: 0; margin-top: 12px; }
+    .hero { padding-top: 40px; }
+    .hero h1 { font-size: clamp(46px, 13vw, 64px); }
+    .row { grid-template-columns: 1fr; }
+    .location-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .services { grid-template-columns: 1fr; max-width: 340px; margin-inline: auto; }
+    .ring text { font-size: 9px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="logo" href="#inicio" aria-label="Centro Estético Lady Quintero">
+    <b>Lady Quintero</b>
+    <small>Centro estético</small>
+  </a>
+  <nav class="nav-links" aria-label="Navegación">
+    <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#reserva">Reservar</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+  <div class="nav-contact">
+    <b>313 483 0196</b>
+    Carrera 7B #30-24, Girardot
+  </div>
+</header>
+
+<main>
+
+  <div class="wrap hero" id="inicio">
+    <div class="hero-copy">
+      <h1>Ciencia, arte y <em>sentido estético</em></h1>
+      <div class="rule"></div>
+      <p class="lead">Activamos tu propia capacidad de renovarte sin cambiar tu esencia, a través de la medicina estética regenerativa.</p>
+      <div>
+        <a class="btn" href="#reserva">Reservar cita</a>
+        <a class="btn btn--ghost" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <svg class="ring" viewBox="0 0 400 500" aria-hidden="true">
+        <defs>
+          <path id="arc-hero" d="M 42 470 L 42 210 A 158 158 0 0 1 358 210 L 358 470" fill="none"/>
+        </defs>
+        <text><textPath href="#arc-hero" startOffset="2%">Centro estético Lady Quintero · Girardot</textPath></text>
+      </svg>
+      <div class="arch">
+        <img src="img/hero.jpg" alt="Tratamiento de medicina estética regenerativa del centro Lady Quintero">
+      </div>
+    </div>
+  </div>
+
+  <section id="servicios" class="wrap">
+    <div class="section-head">
+      <h2>Servicios</h2>
+      <div class="ornament"><span></span></div>
+    </div>
+
+    <div class="services">
+      <article class="service">
+        <div class="service-circle">
+          <div class="service-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3 4-5 7-5 10a5 5 0 0 0 10 0c0-3-2-6-5-10Z"/></svg>
+          </div>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="34" rx="16" ry="20"/><path d="M22 30c3 2 7 2 10 0M26 40c3 2 7 2 10 0"/><path d="M20 22c4-8 20-8 24 0"/></svg>
+        </div>
+        <h3>Facial</h3>
+        <p>Limpieza facial profunda, facial full con plasma rico en plaquetas y cámara fotodinámica.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-circle">
+          <div class="service-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-2.5 0-4 1.5-6 4 2-.8 4 0 6 1.5 2-1.5 4-2.3 6-1.5-2-2.5-3.5-4-6-4Z"/></svg>
+          </div>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 34c6-7 12-8 18-4 6-4 12-3 18 4-6 6-12 8-18 4-6 4-12 2-18-4Z"/><path d="M32 30v8"/></svg>
+        </div>
+        <h3>Armonización</h3>
+        <p>Labios, toxina botulínica, hilos tensores y armonización orofacial.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-circle">
+          <div class="service-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M7 12h10"/></svg>
+          </div>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 12c-4 8-4 14 0 22 4 8 4 14 0 18"/><path d="M40 12c4 8 4 14 0 22-4 8-4 14 0 18"/><path d="M26 20h12M26 32h12M26 44h12"/></svg>
+        </div>
+        <h3>Corporal</h3>
+        <p>Reducción y tonificación con Em Contouring, hidrolipoclasia y tratamientos para glúteos.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-circle">
+          <div class="service-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 20h36l-4 24H18Z"/><path d="M22 28v8M32 28v8M42 28v8"/></svg>
+        </div>
+        <h3>Depilación láser</h3>
+        <p>Depilación definitiva con láser de diodo de tres longitudes de onda.</p>
+      </article>
+    </div>
+
+    <p class="services-note">Técnicas avanzadas y un enfoque personalizado, para que cada tratamiento se ajuste a lo que cada persona necesita.</p>
+  </section>
+
+  <section class="about" id="nosotros">
+    <div class="wrap about-grid">
+      <div class="about-art">
+        <div class="about-arch">
+          <svg class="ring" viewBox="0 0 420 520" aria-hidden="true" style="inset:-22px -26px">
+            <defs>
+              <path id="arc-about" d="M 46 500 L 46 230 A 164 164 0 0 1 374 230 L 374 500" fill="none"/>
+            </defs>
+            <text><textPath href="#arc-about" startOffset="1%">Ciencia · arte · anatomía · sentido estético</textPath></text>
+          </svg>
+          <div class="seal">
+            <b>Lady</b>
+            <b>Quintero</b>
+            <span>Tu segunda casa</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <span class="eyebrow">Sobre el centro</span>
+        <h2>Tu segunda casa</h2>
+        <p>Combinamos ciencia, arte, anatomía y sentido estético a través de la medicina estética regenerativa. En su Instagram lo resumen así: nosotros creamos la mejor versión de ti.</p>
+        <p>Nos distinguimos por las técnicas avanzadas y el enfoque personalizado de cada tratamiento.</p>
+
+        <div class="facts">
+          <div class="fact">
+            <small>Horario</small>
+            <span>Lunes a sábado, 6:00 a. m. a 8:00 p. m.</span>
+          </div>
+          <div class="fact">
+            <small>Dirección</small>
+            <span>Carrera 7B #30-24, barrio La Magdalena, Girardot</span>
+          </div>
+        </div>
+
+        <a class="btn" href="https://wa.me/573134830196?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20tratamientos." target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserva" class="wrap">
+    <div class="section-head">
+      <h2>Reserva tu cita</h2>
+      <div class="ornament"><span></span></div>
+      <p class="section-lead">Elige el tratamiento, el día y la hora. El resumen llega al WhatsApp del centro para confirmar tu cita.</p>
+    </div>
+
+    <div class="book">
+      <div class="book-copy">
+        <h3>La primera valoración es gratuita</h3>
+        <p>Así lo indican en su Instagram. Puedes reservarla desde aquí y te confirman por WhatsApp.</p>
+        <ul>
+          <li>Eliges tratamiento, fecha y hora</li>
+          <li>El resumen se envía al centro</li>
+          <li>Te confirman la cita por WhatsApp</li>
+        </ul>
+      </div>
+
+      <form class="book-form" id="booking" novalidate>
+        <fieldset>
+          <legend>Tratamiento</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="tratamiento" value="Limpieza facial profunda"><span>Limpieza facial</span></label>
+            <label class="choice"><input type="radio" name="tratamiento" value="Facial full"><span>Facial full</span></label>
+            <label class="choice"><input type="radio" name="tratamiento" value="Labios"><span>Labios</span></label>
+            <label class="choice"><input type="radio" name="tratamiento" value="Toxina botulínica"><span>Toxina botulínica</span></label>
+            <label class="choice"><input type="radio" name="tratamiento" value="Hilos tensores"><span>Hilos tensores</span></label>
+            <label class="choice"><input type="radio" name="tratamiento" value="Depilación láser de diodo"><span>Depilación láser</span></label>
+            <label class="choice"><input type="radio" name="tratamiento" value="Reducción corporal"><span>Reducción corporal</span></label>
+            <label class="choice"><input type="radio" name="tratamiento" value="Valoración"><span>Valoración</span></label>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <label class="field"><span>Fecha</span><input type="date" name="fecha" id="fecha" required></label>
+          <label class="field"><span>Hora</span><input type="time" name="hora" id="hora" required></label>
+        </div>
+
+        <label class="field"><span>Tu nombre</span><input type="text" name="nombre" id="nombre" placeholder="Cómo te llamas" autocomplete="name"></label>
+
+        <p class="form-error" id="form-error">Elige tratamiento, fecha y hora para continuar.</p>
+
+        <button class="btn" type="submit">Enviar por WhatsApp</button>
+        <p class="form-note">Se abre tu WhatsApp con el mensaje listo. Solo tienes que enviarlo.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="wrap" style="padding-top: 0">
+    <div class="section-head">
+      <h2>Visítanos</h2>
+      <div class="ornament"><span></span></div>
+    </div>
+
+    <div class="location-grid">
+      <div>
+        <h3>Ubicación</h3>
+        <p>Carrera 7B #30-24<br>Barrio La Magdalena<br>Girardot, Cundinamarca</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p><a href="https://wa.me/573134830196" target="_blank" rel="noopener noreferrer">313 483 0196</a><br>WhatsApp para citas e información</p>
+      </div>
+      <div>
+        <h3>Horario</h3>
+        <p>Lunes a sábado<br>6:00 a. m. a 8:00 p. m.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <b>Lady Quintero</b>
+        <span>Centro estético en Girardot. Medicina estética regenerativa y tratamientos faciales y corporales.</span>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="https://wa.me/573134830196" target="_blank" rel="noopener noreferrer">WhatsApp 313 483 0196</a>
+        <p>Carrera 7B #30-24, Girardot</p>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <a href="https://www.instagram.com/centroesteticoladyquintero/" target="_blank" rel="noopener noreferrer">Instagram @centroesteticoladyquintero</a>
+      </div>
+    </div>
+
+    <div class="copy">
+      <span>© 2026 Centro Estético Lady Quintero</span>
+      <span>Maqueta de propuesta hecha por Santiago Díaz</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('booking');
+    if (!form) return;
+
+    var fecha = document.getElementById('fecha');
+    var hora = document.getElementById('hora');
+    var nombre = document.getElementById('nombre');
+    var error = document.getElementById('form-error');
+    var phone = '573134830196';
+
+    var hoy = new Date();
+    fecha.min = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var tratamiento = form.querySelector('input[name="tratamiento"]:checked');
+      var falta = !tratamiento || !fecha.value || !hora.value;
+      error.classList.toggle('is-on', falta);
+      if (falta) return;
+
+      var texto = 'Hola, quiero reservar una cita en Lady Quintero.\n'
+        + 'Tratamiento: ' + tratamiento.value + '\n'
+        + 'Fecha: ' + fecha.value + '\n'
+        + 'Hora: ' + hora.value;
+      if (nombre.value.trim()) texto += '\nNombre: ' + nombre.value.trim();
+
+      window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    });
+  })();
+</script>
+
+</body>
+</html>
