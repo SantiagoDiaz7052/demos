@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Café Tropical — Café, postres y gelato en Girardot</title>
+<meta name="description" content="Café, postres y gelato hechos en casa. Pide por WhatsApp y recoge sin fila, o pide a domicilio en Girardot.">
+<meta property="og:title" content="Café Tropical — Tu pausa tropical del día">
+<meta property="og:description" content="Café, postres y gelato en Girardot. Pide por WhatsApp.">
+<meta property="og:type" content="restaurant">
+<link rel="icon" type="image/jpeg" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f8f2e6;
+    --paper: #fcf8f0;
+    --vanilla: #e9e0d0;
+    --lime: #dce6c8;
+    --pistachio: #9bb979;
+    --olive: #4c5633;
+    --olive-dark: #3b4427;
+    --olive-soft: #6e8b59;
+    --pear: #b6c94f;
+    --ink: #352c21;
+    --muted: #75695a;
+    --line: rgba(76, 86, 51, 0.16);
+    --line-soft: rgba(76, 86, 51, 0.09);
+    --radius: 22px;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --pad: clamp(20px, 5vw, 56px);
+    --nav-h: 68px;
+    --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: var(--font);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 0;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  :focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap {
+    width: min(1180px, 100%);
+    margin-inline: auto;
+    padding-inline: var(--pad);
+  }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; letter-spacing: -0.015em; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--olive-soft);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  /* ---------- Barra superior ---------- */
+
+  .topbar {
+    background: var(--lime);
+    color: var(--olive);
+    font-size: 12.5px;
+    letter-spacing: 0.01em;
+    text-align: center;
+    padding: 9px var(--pad);
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .topbar b { font-weight: 600; }
+
+  .topbar .dot { opacity: 0.4; }
+
+  /* ---------- Nav ---------- */
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(248, 242, 230, 0.88);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .nav-inner {
+    width: min(1180px, 100%);
+    margin-inline: auto;
+    padding: 0 var(--pad);
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-family: var(--display);
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .brand img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .nav-links a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    color: var(--muted);
+    transition: color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+
+  .nav-links a:hover { color: var(--ink); background: var(--vanilla); }
+
+  /* ---------- Botones ---------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    border: 1px solid transparent;
+    transition: transform 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--olive);
+    color: var(--cream);
+  }
+
+  .btn-primary:hover { background: var(--olive-dark); transform: translateY(-1px); }
+
+  .btn-outline {
+    border-color: rgba(248, 242, 230, 0.45);
+    color: var(--cream);
+  }
+
+  .btn-outline:hover { border-color: var(--cream); background: rgba(248, 242, 230, 0.1); }
+
+  .btn-quiet {
+    border-color: var(--line);
+    color: var(--ink);
+    background: transparent;
+  }
+
+  .btn-quiet:hover { border-color: var(--olive); background: var(--vanilla); }
+
+  .btn-sm { padding: 10px 18px; font-size: 13px; }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    height: auto;
+    min-height: clamp(520px, 76vh, 700px);
+    background: var(--olive);
+    color: var(--cream);
+    overflow: hidden;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding: clamp(48px, 7vw, 88px) clamp(24px, 5vw, 76px);
+  }
+
+  .hero .eyebrow { color: var(--pistachio); }
+
+  .hero h1 {
+    font-size: clamp(44px, 6.4vw, 82px);
+    font-style: italic;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    max-width: 12ch;
+    text-wrap: balance;
+  }
+
+  .hero h1 em { font-style: italic; }
+
+  .hero p {
+    max-width: 42ch;
+    color: #e7e2cf;
+    font-size: clamp(15px, 1.3vw, 17px);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(248, 242, 230, 0.24);
+    background: rgba(248, 242, 230, 0.08);
+    font-size: 12.5px;
+    color: #e7e2cf;
+    width: fit-content;
+  }
+
+  .status .bullet {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pear);
+    box-shadow: 0 0 0 3px rgba(182, 201, 79, 0.22);
+  }
+
+  .status.is-closed .bullet { background: #d9a38f; box-shadow: 0 0 0 3px rgba(217, 163, 143, 0.2); }
+
+  .hero-media { position: relative; overflow: hidden; min-height: 0; }
+
+  .hero-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+
+  .hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(76, 86, 51, 0.55), transparent 28%);
+    pointer-events: none;
+  }
+
+  /* ---------- Carta ---------- */
+
+  .carta { background: var(--paper); padding-block: clamp(56px, 7vw, 96px) clamp(64px, 8vw, 104px); }
+
+  .section-head { max-width: 62ch; }
+
+  .section-head h2 {
+    font-size: clamp(32px, 4.4vw, 52px);
+    margin-top: 14px;
+    letter-spacing: -0.028em;
+  }
+
+  .section-head p {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 54ch;
+    font-weight: 300;
+  }
+
+  .chips {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 30;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 16px 0 14px;
+    margin-top: 30px;
+    background: linear-gradient(var(--paper) 78%, rgba(252, 248, 240, 0));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chips::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex: none;
+    padding: 9px 17px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--muted);
+    transition: all 0.2s var(--ease);
+    white-space: nowrap;
+  }
+
+  .chip:hover { border-color: var(--olive-soft); color: var(--ink); }
+
+  .chip.is-active {
+    background: var(--olive);
+    border-color: var(--olive);
+    color: var(--cream);
+  }
+
+  .grupo { padding-top: 30px; scroll-margin-top: calc(var(--nav-h) + 68px); }
+
+  .grupo h3 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: clamp(22px, 2.4vw, 28px);
+    color: var(--olive);
+    letter-spacing: -0.01em;
+  }
+
+  .grupo h3::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .grupo > p {
+    margin-top: 6px;
+    font-size: 13.5px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .items {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(28px, 5vw, 64px);
+    margin-top: 18px;
+  }
+
+  .item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line-soft);
+    transition: background 0.2s var(--ease);
+    position: relative;
+  }
+
+  .item:hover { background: rgba(220, 230, 200, 0.34); }
+
+  .item-name {
+    font-size: 15.5px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+
+  .item-desc {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 2px;
+    line-height: 1.45;
+  }
+
+  .item-leader {
+    flex: 1;
+    border-bottom: 1px dotted rgba(76, 86, 51, 0.34);
+    transform: translateY(-4px);
+    min-width: 14px;
+  }
+
+  .item-price {
+    font-size: 14.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--olive);
+    white-space: nowrap;
+  }
+
+  .item-qty {
+    position: absolute;
+    right: -6px;
+    top: -7px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--olive);
+    color: var(--cream);
+    font-size: 11px;
+    font-weight: 600;
+    display: none;
+    place-items: center;
+    line-height: 20px;
+    text-align: center;
+  }
+
+  .item[data-qty="1"] .item-qty,
+  .item[data-qty="2"] .item-qty,
+  .item[data-qty="3"] .item-qty,
+  .item[data-qty="4"] .item-qty,
+  .item[data-qty="5"] .item-qty,
+  .item[data-qty="6"] .item-qty,
+  .item[data-qty="7"] .item-qty,
+  .item[data-qty="8"] .item-qty,
+  .item[data-qty="9"] .item-qty { display: grid; }
+
+  .carta-note {
+    margin-top: 34px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--lime);
+    color: var(--olive);
+    font-size: 12.5px;
+    line-height: 1.55;
+    max-width: 62ch;
+  }
+
+  /* ---------- Manos ---------- */
+
+  .manos { background: var(--cream); padding-block: clamp(56px, 7vw, 96px); }
+
+  .manos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+    margin-top: 34px;
+  }
+
+  .manos figure { position: relative; overflow: hidden; border-radius: var(--radius); }
+
+  .manos img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+  }
+
+  .manos figure:hover img { transform: scale(1.03); }
+
+  .manos figcaption {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(248, 242, 230, 0.92);
+    color: var(--olive);
+    font-size: 12px;
+    font-weight: 500;
+    backdrop-filter: blur(6px);
+  }
+
+  .manos-texto {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: end;
+  }
+
+  .manos-texto p { color: var(--muted); font-weight: 300; font-size: 15.5px; }
+
+  /* ---------- Celebración ---------- */
+
+  .celebracion {
+    background: var(--olive);
+    color: var(--cream);
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+
+  .celebracion-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .celebracion .eyebrow { color: var(--pistachio); }
+
+  .celebracion h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    margin-top: 14px;
+    font-style: italic;
+    letter-spacing: -0.025em;
+    max-width: 16ch;
+  }
+
+  .celebracion p {
+    margin-top: 18px;
+    color: #e7e2cf;
+    font-weight: 300;
+    max-width: 44ch;
+    font-size: 15.5px;
+  }
+
+  .celebracion ul {
+    list-style: none;
+    margin-top: 22px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .celebracion li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    color: #e7e2cf;
+    font-weight: 300;
+  }
+
+  .celebracion li::before {
+    content: "";
+    flex: none;
+    width: 5px;
+    height: 5px;
+    margin-top: 9px;
+    border-radius: 50%;
+    background: var(--pear);
+  }
+
+  .celebracion .btn { margin-top: 28px; }
+
+  .celebracion figure { border-radius: var(--radius); overflow: hidden; aspect-ratio: 1 / 1; }
+
+  .celebracion img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+  }
+
+  /* ---------- Visítanos ---------- */
+
+  .visita { background: var(--vanilla); padding-block: clamp(56px, 7vw, 96px); }
+
+  .visita-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    margin-top: 34px;
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    padding: clamp(22px, 3vw, 32px);
+  }
+
+  .card h3 { font-size: 20px; color: var(--olive); letter-spacing: -0.01em; }
+
+  .horario {
+    list-style: none;
+    margin-top: 16px;
+    display: grid;
+    gap: 9px;
+    font-size: 14.5px;
+  }
+
+  .horario li { display: flex; justify-content: space-between; gap: 16px; }
+
+  .horario li span:first-child { color: var(--muted); }
+
+  .card p { font-size: 14px; color: var(--muted); font-weight: 300; margin-top: 12px; }
+
+  .card-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .card .nota {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 13px;
+  }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    background: var(--olive-dark);
+    color: #ded9c7;
+    padding: 40px 0 44px;
+    font-size: 13.5px;
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .foot-brand { display: flex; align-items: center; gap: 12px; }
+
+  .foot-brand img { width: 36px; height: 36px; border-radius: 50%; }
+
+  .foot-brand span { font-family: var(--display); font-size: 16px; color: var(--cream); }
+
+  .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+  .foot-links a:hover { color: var(--cream); }
+
+  .credit {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(248, 242, 230, 0.14);
+    font-size: 12px;
+    color: rgba(222, 217, 199, 0.6);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Barra de pedido ---------- */
+
+  .orderbar {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translate(-50%, 140%);
+    z-index: 60;
+    width: min(560px, calc(100% - 24px));
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px -18px rgba(53, 44, 33, 0.42);
+    transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+    opacity: 0;
+  }
+
+  .orderbar.is-on { transform: translate(-50%, 0); opacity: 1; }
+
+  .orderbar-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 10px 10px 18px;
+  }
+
+  .order-sum { flex: 1; min-width: 0; }
+
+  .order-sum b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+  .order-sum span { font-size: 12.5px; color: var(--muted); }
+
+  .order-toggle {
+    font-size: 12.5px;
+    color: var(--olive);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 6px;
+  }
+
+  .orderbar .btn { padding: 12px 18px; font-size: 13.5px; }
+
+  .order-lines {
+    display: none;
+    padding: 4px 18px 14px;
+    border-top: 1px solid var(--line-soft);
+    max-height: 44vh;
+    overflow-y: auto;
+  }
+
+  .orderbar.is-open .order-lines { display: block; }
+
+  .oline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 13.5px;
+  }
+
+  .oline:last-child { border-bottom: 0; }
+
+  .oline-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .qty {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px;
+  }
+
+  .qty button {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    line-height: 1;
+    color: var(--olive);
+    transition: background 0.15s var(--ease);
+  }
+
+  .qty button:hover { background: var(--lime); }
+
+  .qty span { min-width: 18px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+  .oline-price { font-variant-numeric: tabular-nums; color: var(--olive); min-width: 62px; text-align: right; }
+
+  .entrega {
+    display: none;
+    gap: 6px;
+    padding: 12px 18px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .orderbar.is-open .entrega { display: flex; }
+
+  .entrega label {
+    flex: 1;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+  }
+
+  .entrega input { position: absolute; opacity: 0; pointer-events: none; }
+
+  .entrega input:checked + span { color: var(--olive); }
+
+  .entrega label:has(input:checked) {
+    background: var(--lime);
+    border-color: var(--pistachio);
+    color: var(--olive);
+    font-weight: 500;
+  }
+
+  /* ---------- Entrada ---------- */
+
+  .reveal { opacity: 1; }
+
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .hero-copy > * { animation: heroIn 0.75s var(--ease) both; }
+  .hero-copy > :nth-child(1) { animation-delay: 0.05s; }
+  .hero-copy > :nth-child(2) { animation-delay: 0.12s; }
+  .hero-copy > :nth-child(3) { animation-delay: 0.2s; }
+  .hero-copy > :nth-child(4) { animation-delay: 0.28s; }
+  .hero-copy > :nth-child(5) { animation-delay: 0.34s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .manos img { transition: none; }
+    .hero-copy > * { animation: none; }
+    * { transition-duration: 0.01ms !important; }
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 940px) {
+    .hero { grid-template-columns: minmax(0, 1fr); height: auto; }
+    .hero-media { order: -1; aspect-ratio: 1 / 1.05; max-height: 58vh; }
+    .hero-media::after { background: linear-gradient(180deg, transparent 55%, rgba(76, 86, 51, 0.18)); }
+    .hero-copy { padding: 44px var(--pad) 52px; gap: 20px; }
+    .hero h1 { max-width: 14ch; }
+    .manos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .manos-grid figure:last-child { display: none; }
+    .manos-texto { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .celebracion-grid { grid-template-columns: minmax(0, 1fr); }
+    .visita-grid { grid-template-columns: minmax(0, 1fr); }
+    .items { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .nav-inner { gap: 12px; }
+    .nav .btn-primary { margin-left: auto; }
+    .topbar { font-size: 11.5px; gap: 6px; }
+    .topbar .hide-sm { display: none; }
+    .chips { position: static; background: none; padding-bottom: 4px; }
+    .grupo { scroll-margin-top: calc(var(--nav-h) + 12px); }
+    .hero-media { aspect-ratio: 1 / 1.15; }
+    .item-desc { font-size: 12px; }
+    .foot { flex-direction: column; align-items: flex-start; }
+    .orderbar-main { gap: 8px; padding-left: 14px; }
+    .order-toggle { display: none; }
+  }
+
+  @media (max-width: 380px) {
+    .brand span { display: none; }
+    .hero h1 { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span><b>Domicilios</b> en Girardot</span>
+  <span class="dot">·</span>
+  <span>2:30 a 9 pm</span>
+  <span class="dot hide-sm">·</span>
+  <span class="hide-sm">Festivos abiertos</span>
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#inicio">
+      <img src="img/logo.jpg" alt="Café Tropical">
+      <span>Café Tropical</span>
+    </a>
+    <nav class="nav-links" aria-label="Navegación">
+      <a href="#carta">Carta</a>
+      <a href="#celebraciones">Celebraciones</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://wa.me/573125671628?text=Hola%2C%20quisiera%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="inicio">
+    <div class="hero-copy">
+      <span class="eyebrow">Café y postres en Girardot</span>
+      <h1>Tu pausa tropical del día</h1>
+      <p>Café de la casa, postres hechos por nuestras manos y gelato para la tarde. Pides por WhatsApp, recoges sin fila o te lo llevamos a domicilio.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#carta" style="background: var(--cream); color: var(--olive)">Ver la carta</a>
+        <a class="btn btn-outline" href="https://wa.me/573125671628?text=Hola%2C%20quisiera%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+      </div>
+      <span class="status" id="status">
+        <span class="bullet"></span>
+        <span id="status-text">Abierto hoy de 2:30 a 9 pm</span>
+      </span>
+    </div>
+    <div class="hero-media">
+      <img src="img/hero.jpg" alt="Entrada del Café Tropical en Girardot" width="790" height="1820" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="carta" id="carta">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">La carta</span>
+        <h2>Todo lo que hay hoy</h2>
+        <p>Toca lo que quieras y armamos el pedido. Al final se abre WhatsApp con la lista escrita y solo tienes que enviarla.</p>
+      </div>
+
+      <div class="chips" id="chips" role="tablist" aria-label="Categorías de la carta">
+        <a class="chip is-active" href="#sanduches">Sánduches</a>
+        <a class="chip" href="#cafe">Café</a>
+        <a class="chip" href="#gelato">Gelato</a>
+        <a class="chip" href="#postres">Postres</a>
+      </div>
+
+      <section class="grupo" id="sanduches" data-grupo>
+        <h3>Sánduches</h3>
+        <p>Armados al momento, en pan suave</p>
+        <ul class="items">
+          <li>
+            <button class="item" data-name="Sánduche de pollo" data-price="14000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Sánduche de pollo</span><span class="item-desc">Pollo desmechado, lechuga y salsa de la casa</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$14.000</span>
+            </button>
+          </li>
+          <li>
+            <button class="item" data-name="Sánduche de jamón y queso" data-price="12000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Sánduche de jamón y queso</span><span class="item-desc">El clásico, con queso derretido</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$12.000</span>
+            </button>
+          </li>
+          <li>
+            <button class="item" data-name="Sánduche mixto" data-price="13000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Sánduche mixto</span><span class="item-desc">Jamón y pollo en el mismo pan</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$13.000</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="grupo" id="cafe" data-grupo>
+        <h3>Café</h3>
+        <p>Grano de la casa, molido al momento</p>
+        <ul class="items">
+          <li>
+            <button class="item" data-name="Espresso" data-price="4000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Espresso</span><span class="item-desc">Corto, intenso, sin leche</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$4.000</span>
+            </button>
+          </li>
+          <li>
+            <button class="item" data-name="Americano" data-price="5000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Americano</span><span class="item-desc">Espresso con agua caliente</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$5.000</span>
+            </button>
+          </li>
+          <li>
+            <button class="item" data-name="Capuchino" data-price="7000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Capuchino</span><span class="item-desc">Espresso, leche y espuma</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$7.000</span>
+            </button>
+          </li>
+          <li>
+            <button class="item" data-name="Latte" data-price="7500">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Latte</span><span class="item-desc">Más leche, más suave</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$7.500</span>
+            </button>
+          </li>
+          <li>
+            <button class="item" data-name="Mocaccino" data-price="8500">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Mocaccino</span><span class="item-desc">Café, chocolate y leche</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$8.500</span>
+            </button>
+          </li>
+          <li>
+            <button class="item" data-name="Chocolate caliente" data-price="7500">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Chocolate caliente</span><span class="item-desc">Con queso o sin queso</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$7.500</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="grupo" id="gelato" data-grupo>
+        <h3>Gelato</h3>
+        <p>Hecho en casa, por bola</p>
+        <ul class="items">
+          <li>
+            <button class="item" data-name="Gelato 1 bola" data-price="6000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Una bola</span><span class="item-desc">Elige el sabor del día</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$6.000</span>
+            </button>
+          </li>
+          <li>
+            <button class="item" data-name="Gelato 2 bolas" data-price="10000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Dos bolas</span><span class="item-desc">Dos sabores, mismo vaso</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$10.000</span>
+            </button>
+          </li>
+          <li>
+            <button class="item" data-name="Gelato para llevar 500 ml" data-price="22000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Para llevar, 500 ml</span><span class="item-desc">Un sabor, para la casa</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$22.000</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="grupo" id="postres" data-grupo>
+        <h3>Postres</h3>
+        <p>De la vitrina, hasta agotar</p>
+        <ul class="items">
+          <li>
+            <button class="item" data-name="Tiramisú" data-price="9000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Tiramisú</span><span class="item-desc">Café, mascarpone y cacao</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$9.000</span>
+            </button>
+          </li>
+          <li>
+            <button class="item" data-name="Tarta de almendras" data-price="8500">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Tarta de almendras</span><span class="item-desc">Almendra laminada y crema</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$8.500</span>
+            </button>
+          </li>
+          <li>
+            <button class="item" data-name="Torta de chocolate" data-price="8000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Torta de chocolate</span><span class="item-desc">Con arequipe encima</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$8.000</span>
+            </button>
+          </li>
+          <li>
+            <button class="item" data-name="Pan de bono" data-price="3500">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Pan de bono</span><span class="item-desc">Recién horneado, con café con leche</span></span>
+              <span class="item-leader"></span>
+              <span class="item-price">$3.500</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <p class="carta-note">Carta de ejemplo para esta propuesta. Los productos, precios y fotos se ajustan con la carta real del café antes de publicar.</p>
+    </div>
+  </section>
+
+  <section class="manos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Hecho aquí</span>
+        <h2>Sale de nuestra cocina</h2>
+        <p>Los postres, el gelato y el pan se hacen acá. No hay vitrina de proveedor ni caja de cartón. Por eso a veces se acaba antes de las nueve.</p>
+      </div>
+      <div class="manos-grid">
+        <figure class="reveal">
+          <img src="img/pan.jpg" alt="Pan de bono recién horneado" loading="lazy" width="960" height="1280">
+          <figcaption>Pan de bono</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="img/tiramisu.jpg" alt="Tiramisú de la casa" loading="lazy" width="1000" height="1333">
+          <figcaption>Tiramisú</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="img/tortas.jpg" alt="Tortas en la vitrina del café" loading="lazy" width="1200" height="1600">
+          <figcaption>La vitrina</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="celebracion" id="celebraciones">
+    <div class="wrap celebracion-grid">
+      <div class="reveal">
+        <span class="eyebrow">Celebraciones</span>
+        <h2>Tú celebras, nosotros decoramos</h2>
+        <p>Cumpleaños, grados, despedidas y tardes que valen la pena. Nos dices qué celebras y armamos la mesa.</p>
+        <ul>
+          <li>Decoración de mesa y torta</li>
+          <li>Reserva del espacio para tu grupo</li>
+          <li>Café y postres para los invitados</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/573125671628?text=Hola%2C%20quiero%20reservar%20una%20celebraci%C3%B3n" target="_blank" rel="noopener noreferrer">Reservar una celebración</a>
+      </div>
+      <figure class="reveal">
+        <img src="img/celebracion.jpg" alt="Mesa decorada para una celebración" loading="lazy" width="1000" height="1333">
+      </figure>
+    </div>
+  </section>
+
+  <section class="visita" id="visitanos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Visítanos</span>
+        <h2>Estamos en Girardot</h2>
+        <p>Si vienes, llegas y pides en la barra. Si no puedes, escribes por WhatsApp y te lo llevamos.</p>
+      </div>
+
+      <div class="visita-grid">
+        <div class="card reveal">
+          <h3>Horario</h3>
+          <ul class="horario">
+            <li><span>Lunes a domingo</span><span>2:30 pm – 9:00 pm</span></li>
+            <li><span>Festivos</span><span>Abiertos</span></li>
+          </ul>
+          <div class="card-links">
+            <a class="btn btn-quiet btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+Tropical+Girardot" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+          </div>
+          <p class="nota">Los festivos cambian según el calendario. Si dudas, escríbenos antes de salir.</p>
+        </div>
+
+        <div class="card reveal">
+          <h3>Pedidos</h3>
+          <ul class="horario">
+            <li><span>Domicilio</span><span>En Girardot</span></li>
+            <li><span>Para recoger</span><span>Sin fila</span></li>
+          </ul>
+          <div class="card-links">
+            <a class="btn btn-primary btn-sm" href="https://wa.me/573125671628?text=Hola%2C%20quisiera%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer">Escribir al WhatsApp</a>
+            <a class="btn btn-quiet btn-sm" href="https://www.instagram.com/cafe_tropical_girardot/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+          <p class="nota">Armar el pedido en la carta deja el mensaje listo, con productos y total.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <img src="img/logo.jpg" alt="">
+        <span>Café Tropical</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://wa.me/573125671628" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/cafe_tropical_girardot/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="#inicio">Volver arriba</a>
+      </div>
+    </div>
+    <div class="credit">
+      <span>Maqueta de propuesta · Santiago Díaz</span>
+      <span>Precios y fotos de ejemplo</span>
+    </div>
+  </div>
+</footer>
+
+<div class="orderbar" id="orderbar" aria-live="polite">
+  <div class="orderbar-main">
+    <div class="order-sum">
+      <b id="order-total">$0</b>
+      <span id="order-count">Nada en el pedido</span>
+    </div>
+    <button class="order-toggle" id="order-toggle" type="button">Ver pedido</button>
+    <a class="btn btn-primary" id="order-send" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" style="opacity:.45">Enviar</a>
+  </div>
+  <div class="order-lines" id="order-lines"></div>
+  <div class="entrega" id="entrega" hidden>
+    <label><input type="radio" name="entrega" value="Domicilio" checked><span>Domicilio</span></label>
+    <label><input type="radio" name="entrega" value="Para recoger"><span>Para recoger</span></label>
+  </div>
+</div>
+
+<script>
+(function () {
+  var PHONE = '573125671628';
+  var price = {};
+  var qty = {};
+
+  var bar = document.getElementById('orderbar');
+  var totalEl = document.getElementById('order-total');
+  var countEl = document.getElementById('order-count');
+  var linesEl = document.getElementById('order-lines');
+  var sendBtn = document.getElementById('order-send');
+  var toggleBtn = document.getElementById('order-toggle');
+  var entrega = document.getElementById('entrega');
+
+  function money(n) {
+    return '$' + n.toLocaleString('es-CO');
+  }
+
+  function buildUrl() {
+    var total = 0;
+    var lines = ['Hola, quiero hacer este pedido en Café Tropical:', ''];
+
+    Object.keys(qty).forEach(function (name) {
+      var q = qty[name];
+      if (!q) return;
+      total += price[name] * q;
+      lines.push('• ' + q + ' x ' + name + ' — ' + money(price[name] * q));
+    });
+
+    var modo = document.querySelector('input[name="entrega"]:checked');
+    lines.push('');
+    lines.push('Total: ' + money(total));
+    lines.push('Entrega: ' + (modo ? modo.value : 'Domicilio'));
+    lines.push('');
+    lines.push('¿Me confirman si está disponible?');
+
+    return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function items() {
+    return Array.prototype.slice.call(document.querySelectorAll('.item'));
+  }
+
+  function render() {
+    var total = 0;
+    var count = 0;
+    var html = '';
+
+    Object.keys(qty).forEach(function (name) {
+      var q = qty[name];
+      if (!q) return;
+      var p = price[name] * q;
+      total += p;
+      count += q;
+      html += '<div class="oline">'
+        + '<span class="oline-name">' + name + '</span>'
+        + '<span class="qty">'
+        + '<button type="button" data-step="-1" data-name="' + name + '" aria-label="Quitar uno de ' + name + '">−</button>'
+        + '<span>' + q + '</span>'
+        + '<button type="button" data-step="1" data-name="' + name + '" aria-label="Agregar uno de ' + name + '">+</button>'
+        + '</span>'
+        + '<span class="oline-price">' + money(p) + '</span>'
+        + '</div>';
+    });
+
+    linesEl.innerHTML = html;
+    totalEl.textContent = money(total);
+    countEl.textContent = count === 0
+      ? 'Nada en el pedido'
+      : count + (count === 1 ? ' producto' : ' productos');
+
+    sendBtn.href = count === 0 ? '#' : buildUrl();
+    sendBtn.setAttribute('aria-disabled', count === 0 ? 'true' : 'false');
+    sendBtn.style.opacity = count === 0 ? '.45' : '1';
+    sendBtn.style.pointerEvents = count === 0 ? 'none' : 'auto';
+    entrega.hidden = count === 0;
+
+    document.documentElement.style.setProperty('--order-h', bar.offsetHeight + 'px');
+
+    bar.classList.toggle('is-on', count > 0);
+    if (count === 0) bar.classList.remove('is-open');
+  }
+
+  function syncBadges() {
+    items().forEach(function (el) {
+      var q = qty[el.dataset.name] || 0;
+      el.dataset.qty = q > 9 ? '9' : String(q);
+      var badge = el.querySelector('.item-qty');
+      if (badge) badge.textContent = q > 9 ? '9+' : String(q);
+      el.setAttribute('aria-pressed', q > 0 ? 'true' : 'false');
+    });
+  }
+
+  items().forEach(function (el) {
+    price[el.dataset.name] = Number(el.dataset.price);
+    qty[el.dataset.name] = 0;
+
+    el.addEventListener('click', function () {
+      qty[el.dataset.name] = (qty[el.dataset.name] || 0) + 1;
+      syncBadges();
+      render();
+    });
+  });
+
+  linesEl.addEventListener('click', function (event) {
+    var btn = event.target.closest('button[data-step]');
+    if (!btn) return;
+    var name = btn.dataset.name;
+    var step = Number(btn.dataset.step);
+    qty[name] = Math.max(0, (qty[name] || 0) + step);
+    syncBadges();
+    render();
+  });
+
+  toggleBtn.addEventListener('click', function () {
+    bar.classList.toggle('is-open');
+    toggleBtn.textContent = bar.classList.contains('is-open') ? 'Ocultar' : 'Ver pedido';
+  });
+
+  sendBtn.addEventListener('click', function (event) {
+    if (sendBtn.getAttribute('aria-disabled') === 'true') event.preventDefault();
+  });
+
+  /* Estado abierto / cerrado: lunes a domingo 14:30 - 21:00 */
+
+  var status = document.getElementById('status');
+  var statusText = document.getElementById('status-text');
+
+  function updateStatus() {
+    var now = new Date();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var open = 14 * 60 + 30;
+    var close = 21 * 60;
+    var abierto = mins >= open && mins < close;
+
+    statusText.textContent = abierto
+      ? 'Abierto ahora, hasta las 9 pm'
+      : (mins < open ? 'Hoy abre a las 2:30 pm' : 'Cerrado, abre mañana a las 2:30 pm');
+
+    status.classList.toggle('is-closed', !abierto);
+  }
+
+  updateStatus();
+  setInterval(updateStatus, 60000);
+
+  /* Chips activos */
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('[data-grupo]'));
+
+  function marcarChip() {
+    if (!groups.length) return;
+    var offset = window.scrollY + 230;
+    var actual = groups[0].id;
+
+    groups.forEach(function (g) {
+      if (g.getBoundingClientRect().top + window.scrollY <= offset) actual = g.id;
+    });
+
+    chips.forEach(function (chip) {
+      chip.classList.toggle('is-active', chip.getAttribute('href') === '#' + actual);
+    });
+  }
+
+  var ticking = false;
+
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      marcarChip();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  marcarChip();
+
+  render();
+})();
+</script>
+
+</body>
+</html>
