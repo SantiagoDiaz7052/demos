@@ -4,54 +4,318 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Demos — Santiago Díaz</title>
+<meta name="description" content="Dos páginas completas hechas como propuesta para negocios locales: reserva de citas y agenda de tratamientos.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 32px;
-    background: #0a0908;
-    color: #f6f1e7;
-    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  :root {
+    color-scheme: light;
+    --bg: #f3f2ef;
+    --ink: #0b0b0c;
+    --muted: rgba(11, 11, 12, 0.55);
+    --body: rgba(11, 11, 12, 0.84);
+    --line: rgba(11, 11, 12, 0.14);
+    --surface: #fbfbfa;
+    --pad: clamp(20px, 4vw, 48px);
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
-  main { width: min(560px, 100%); }
-  p.kicker { margin: 0 0 10px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #a49c90; }
-  h1 { margin: 0 0 28px; font-size: clamp(28px, 5vw, 40px); letter-spacing: -0.03em; }
-  a.demo {
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Archivo', system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Grano de papel, igual que el portafolio. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.16'/%3E%3C/svg%3E");
+  }
+
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
+
+  .wrap { width: min(1020px, 100%); margin-inline: auto; padding-inline: var(--pad); position: relative; z-index: 1; }
+
+  /* ---------- Header ---------- */
+
+  .top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: clamp(20px, 3vw, 32px) clamp(18px, 2.6vw, 26px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .top b { font-size: 13px; font-weight: 700; letter-spacing: 0.01em; }
+
+  .top a {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 180ms ease;
+  }
+
+  .top a:hover { color: var(--ink); }
+
+  /* ---------- Intro ---------- */
+
+  .intro { padding-block: clamp(44px, 7vw, 84px) clamp(28px, 4vw, 44px); }
+
+  .eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    max-width: 18ch;
+  }
+
+  .intro p {
+    margin-top: 18px;
+    max-width: 62ch;
+    font-size: clamp(0.9688rem, 1.1vw, 1.0625rem);
+    color: var(--body);
+  }
+
+  /* ---------- Cards ---------- */
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 18px);
+  }
+
+  .card {
+    --accent: #3f5bd9;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(20px, 2.4vw, 28px);
+    border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+    border-radius: 14px;
+    background: var(--surface);
+    transition: border-color 220ms ease, transform 260ms var(--ease), box-shadow 260ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      border-color: color-mix(in srgb, var(--accent) 62%, var(--line));
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+    .card:hover .card__title { color: color-mix(in srgb, var(--accent) 78%, var(--ink)); }
+  }
+
+  .card__label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--accent) 72%, var(--ink));
+  }
+
+  .card__title {
+    font-size: clamp(1.0625rem, 1.15vw, 1.2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    transition: color 200ms ease;
+  }
+
+  .card__desc {
+    margin-top: 6px;
+    flex: 1;
+    font-size: 0.9375rem;
+    line-height: 1.52;
+    color: var(--body);
+  }
+
+  .card__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--accent) 80%, var(--ink));
+  }
+
+  .card__meta::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .card__cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    padding: 10px 0 4px;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--accent) 68%, var(--ink));
+  }
+
+  .card__icon {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .note {
+    margin-top: 18px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  /* ---------- Cierre ---------- */
+
+  .closer {
+    margin-top: clamp(48px, 6vw, 74px);
+    padding-top: clamp(28px, 3.4vw, 40px);
+    border-top: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 20px 22px;
-    border: 1px solid rgba(216, 189, 113, 0.25);
-    border-radius: 18px;
-    color: inherit;
-    text-decoration: none;
-    transition: border-color 0.25s ease, background 0.25s ease;
+    gap: 24px;
+    flex-wrap: wrap;
   }
-  a.demo:hover { border-color: rgba(216, 189, 113, 0.6); background: rgba(255, 255, 255, 0.03); }
-  a.demo b { font-weight: 600; font-size: 16px; }
-  a.demo span { color: #a49c90; font-size: 13px; }
-  footer { margin-top: 26px; font-size: 12px; color: #6f6a62; }
+
+  .closer p {
+    max-width: 44ch;
+    font-size: clamp(1rem, 1.2vw, 1.1rem);
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: transform 160ms var(--ease);
+  }
+
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0) scale(0.985); }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-block: 22px 30px;
+    border-top: 1px solid var(--line);
+    font-size: 10.5px;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 720px) {
+    .list { grid-template-columns: minmax(0, 1fr); }
+    .top { align-items: center; }
+    .closer { align-items: flex-start; }
+    .closer .btn { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <p class="kicker">Demos</p>
-  <h1>Propuestas de diseño</h1>
-  <a class="demo" href="old-barber/">
-    <b>Página para barbería</b>
-    <span>Reserva de citas</span>
-  </a>
-  <a class="demo" href="lady-quintero/" style="margin-top: 10px">
-    <b>Página para centro de estética</b>
-    <span>Tratamientos y agenda</span>
-  </a>
-  <footer>Maquetas de propuesta. No son sitios publicados de clientes.</footer>
-</main>
+
+<div class="wrap">
+  <header class="top">
+    <b>Santiago Díaz</b>
+    <a href="https://santiagodiaz7052.github.io/santiagodiaz.github.io/">Volver al portafolio</a>
+  </header>
+
+  <section class="intro">
+    <span class="eyebrow">Demos</span>
+    <h1>Propuestas de diseño</h1>
+    <p>Dos páginas completas hechas como propuesta para negocios de Girardot. Mismo criterio que el portafolio: carga rápida, lectura cómoda en celular y una sola acción clara por página.</p>
+  </section>
+
+  <div class="list">
+    <a class="card" style="--accent:#3f5bd9" href="old-barber/">
+      <span class="card__label">Barbería</span>
+      <h2 class="card__title">Página para barbería</h2>
+      <p class="card__desc">Servicios, precios, horario y reserva de cita que llega al WhatsApp del local con el mensaje ya escrito.</p>
+      <span class="card__meta">Reserva de citas</span>
+      <span class="card__cta">Ver propuesta<svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M10 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V14"/></svg></span>
+    </a>
+
+    <a class="card" style="--accent:#a9761d" href="lady-quintero/">
+      <span class="card__label">Centro de estética</span>
+      <h2 class="card__title">Página para centro de estética</h2>
+      <p class="card__desc">Tratamientos, horario y agenda por WhatsApp, con el tono visual del centro y una valoración como entrada.</p>
+      <span class="card__meta">Agenda de tratamientos</span>
+      <span class="card__cta">Ver propuesta<svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M10 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V14"/></svg></span>
+    </a>
+  </div>
+
+  <p class="note">Maquetas de propuesta. No son sitios publicados de clientes.</p>
+
+  <div class="closer">
+    <p>¿Quieres una página así para tu negocio?</p>
+    <a class="btn" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20vi%20las%20demos%20de%20tu%20portafolio%20y%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Escríbeme</a>
+  </div>
+
+  <footer>
+    <span>© 2026 Santiago Díaz</span>
+    <a href="https://www.instagram.com/diaz_santiago.01/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  </footer>
+</div>
+
 </body>
 </html>
