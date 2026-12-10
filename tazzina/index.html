@@ -303,9 +303,36 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(24px, 3.6vw, 46px);
+    align-items: start;
   }
 
-  .col h3 {
+  .bloque + .bloque { margin-top: 38px; }
+
+  .subhead {
+    margin-top: clamp(44px, 6vw, 72px);
+    padding-bottom: 14px;
+    border-bottom: 3px solid var(--ink);
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 96;
+    font-size: clamp(26px, 3.4vw, 40px);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+  }
+
+  .subhead span {
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+  }
+
+  .bloque h3 {
     font-family: var(--display);
     font-weight: 800;
     font-variation-settings: 'opsz' 32;
@@ -320,7 +347,7 @@
     gap: 8px;
   }
 
-  .col h3 span { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); text-transform: none; }
+  .bloque h3 span { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); text-transform: none; }
 
   .item {
     display: flex;
@@ -777,86 +804,328 @@
         <p>Toca lo que quieras. Al final se abre WhatsApp con el pedido escrito y el total, y solo tienes que enviarlo.</p>
       </div>
 
+      <div class="subhead">Bebidas <span>café de especialidad, variedad castillo, origen Cauca</span></div>
+
       <div class="menu">
-        <div class="col">
-          <h3>Calientes <span>café de la casa</span></h3>
-          <button class="item" data-name="Espresso" data-price="4000">
-            <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Espresso</span><span class="item-desc">Corto, sin leche, sin cuentos</span></span>
-            <span class="item-leader"></span><span class="item-price">$4.000</span>
-          </button>
-          <button class="item" data-name="Americano" data-price="5000">
-            <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Americano</span><span class="item-desc">Espresso con agua caliente</span></span>
-            <span class="item-leader"></span><span class="item-price">$5.000</span>
-          </button>
-          <button class="item" data-name="Capuchino" data-price="7000">
-            <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Capuchino</span><span class="item-desc">Espresso, leche y espuma</span></span>
-            <span class="item-leader"></span><span class="item-price">$7.000</span>
-          </button>
-          <button class="item" data-name="Latte de vainilla" data-price="8500">
-            <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Latte de vainilla</span><span class="item-desc">El de la casa. Pregunta por qué</span></span>
-            <span class="item-leader"></span><span class="item-price">$8.500</span>
-          </button>
-          <button class="item" data-name="Chocolate caliente" data-price="7500">
-            <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Chocolate caliente</span><span class="item-desc">Con queso o sin queso</span></span>
-            <span class="item-leader"></span><span class="item-price">$7.500</span>
-          </button>
+        <div>
+          <div class="bloque">
+            <h3>Calientes con café</h3>
+            <button class="item" data-name="Espresso" data-price="3500">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Espresso</span><span class="item-desc">Café intenso, molienda fina de 9 a 11 g</span></span>
+              <span class="item-leader"></span><span class="item-price">$3.500</span>
+            </button>
+            <button class="item" data-name="Americano" data-price="4500">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Americano</span><span class="item-desc">Espresso con agua caliente</span></span>
+              <span class="item-leader"></span><span class="item-price">$4.500</span>
+            </button>
+            <button class="item" data-name="Cappuccino" data-price="8000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Cappuccino</span><span class="item-desc">Espresso, leche vaporizada y espuma</span></span>
+              <span class="item-leader"></span><span class="item-price">$8.000</span>
+            </button>
+            <button class="item" data-name="Latte" data-price="8000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Latte</span><span class="item-desc">Espresso, leche texturizada y capa de espuma</span></span>
+              <span class="item-leader"></span><span class="item-price">$8.000</span>
+            </button>
+            <button class="item" data-name="Mocaccino" data-price="9000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Mocaccino</span><span class="item-desc">Espresso, chocolate y leche vaporizada</span></span>
+              <span class="item-leader"></span><span class="item-price">$9.000</span>
+            </button>
+            <button class="item" data-name="Café Campesino" data-price="6000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Café Campesino</span><span class="item-desc">Espresso, agua, clavos, canela y panela</span></span>
+              <span class="item-leader"></span><span class="item-price">$6.000</span>
+            </button>
+            <button class="item" data-name="Machiatto" data-price="5000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Machiatto</span><span class="item-desc">Espresso con un toque de espuma de leche</span></span>
+              <span class="item-leader"></span><span class="item-price">$5.000</span>
+            </button>
+            <button class="item" data-name="Café Bombón" data-price="6000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Café Bombón</span><span class="item-desc">Leche condensada, espresso y leche</span></span>
+              <span class="item-leader"></span><span class="item-price">$6.000</span>
+            </button>
+          </div>
+
+          <div class="bloque">
+            <h3>Adicciones</h3>
+            <button class="item" data-name="Crema de chantilly" data-price="3000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Crema de chantilly</span></span>
+              <span class="item-leader"></span><span class="item-price">$3.000</span>
+            </button>
+            <button class="item" data-name="Crema de whiskey" data-price="3500">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Crema de whiskey</span></span>
+              <span class="item-leader"></span><span class="item-price">$3.500</span>
+            </button>
+            <button class="item" data-name="Café filtrado (2 tazas)" data-price="14000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Café filtrado</span><span class="item-desc">Viene para dos tazas</span></span>
+              <span class="item-leader"></span><span class="item-price">$14.000</span>
+            </button>
+          </div>
         </div>
 
-        <div class="col">
-          <h3>Frías <span>para el calor</span></h3>
-          <button class="item" data-name="Soda de café" data-price="10000">
+        <div>
+          <div class="bloque">
+            <h3>Frías con café</h3>
+            <button class="item" data-name="Frappé Café" data-price="11000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Frappé Café</span><span class="item-desc">Café, hielo y leche licuados, textura cremosa</span></span>
+              <span class="item-leader"></span><span class="item-price">$11.000</span>
+            </button>
+            <button class="item" data-name="Frappé de mocha" data-price="13000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Frappé de mocha</span><span class="item-desc">Café, chocolate, hielo y leche</span></span>
+              <span class="item-leader"></span><span class="item-price">$13.000</span>
+            </button>
+            <button class="item" data-name="Frappé de arequipe y café" data-price="13000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Frappé de arequipe y café</span></span>
+              <span class="item-leader"></span><span class="item-price">$13.000</span>
+            </button>
+            <button class="item" data-name="Frappé de café con crema de whiskey" data-price="15000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Frappé de café con crema de whiskey</span></span>
+              <span class="item-leader"></span><span class="item-price">$15.000</span>
+            </button>
+            <button class="item" data-name="Latte frío" data-price="9000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Latte frío</span><span class="item-desc">Espresso, leche y hielo</span></span>
+              <span class="item-leader"></span><span class="item-price">$9.000</span>
+            </button>
+            <button class="item" data-name="Latte frío de caramelo, vainilla o frutos rojos" data-price="11000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Latte frío de caramelo, vainilla o frutos rojos</span><span class="item-desc">Con sirope de la casa</span></span>
+              <span class="item-leader"></span><span class="item-price">$11.000</span>
+            </button>
+            <button class="item" data-name="Espresso Tonic" data-price="10000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Espresso Tonic</span><span class="item-desc">Agua tónica, espresso y mucho hielo</span></span>
+              <span class="item-leader"></span><span class="item-price">$10.000</span>
+            </button>
+            <button class="item" data-name="Limonada de café" data-price="9000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Limonada de café</span><span class="item-desc">Café y limón con mucho hielo</span></span>
+              <span class="item-leader"></span><span class="item-price">$9.000</span>
+            </button>
+          </div>
+
+          <div class="bloque">
+            <h3>Más frías</h3>
+            <button class="item" data-name="Espresso Sunset" data-price="12000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Espresso Sunset</span><span class="item-desc">Jugo de naranja, espresso y vainilla</span></span>
+              <span class="item-leader"></span><span class="item-price">$12.000</span>
+            </button>
+            <button class="item" data-name="Americano frío" data-price="6000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Americano frío</span><span class="item-desc">Doble espresso, agua y hielo</span></span>
+              <span class="item-leader"></span><span class="item-price">$6.000</span>
+            </button>
+            <button class="item" data-name="Soda de café" data-price="12000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Soda de café</span><span class="item-desc">Café de la casa, soda, limón y hielo</span></span>
+              <span class="item-leader"></span><span class="item-price">$12.000</span>
+            </button>
+            <button class="item" data-name="Affogato" data-price="9000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Affogato</span><span class="item-desc">Dos bolas de vainilla con un shot de espresso</span></span>
+              <span class="item-leader"></span><span class="item-price">$9.000</span>
+            </button>
+            <button class="item" data-name="Malteada de café" data-price="13000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Malteada de café</span></span>
+              <span class="item-leader"></span><span class="item-price">$13.000</span>
+            </button>
+            <button class="item" data-name="Carajillo frío" data-price="12000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Carajillo frío</span><span class="item-desc">Café, ron y un toque de vainilla</span></span>
+              <span class="item-leader"></span><span class="item-price">$12.000</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="bloque">
+            <h3>Otras bebidas</h3>
+            <button class="item" data-name="Milo caliente" data-price="7000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Milo caliente</span></span>
+              <span class="item-leader"></span><span class="item-price">$7.000</span>
+            </button>
+            <button class="item" data-name="Milo frío" data-price="8000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Milo frío</span></span>
+              <span class="item-leader"></span><span class="item-price">$8.000</span>
+            </button>
+            <button class="item" data-name="Soda de sandía" data-price="12000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Soda de sandía</span></span>
+              <span class="item-leader"></span><span class="item-price">$12.000</span>
+            </button>
+            <button class="item" data-name="Soda de mango biche" data-price="12000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Soda de mango biche</span></span>
+              <span class="item-leader"></span><span class="item-price">$12.000</span>
+            </button>
+            <button class="item" data-name="Vino tinto verano" data-price="12000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Vino tinto verano</span><span class="item-desc">Vino tinto, limón, ginger y hielo</span></span>
+              <span class="item-leader"></span><span class="item-price">$12.000</span>
+            </button>
+            <button class="item" data-name="Ginger maracuyá" data-price="12000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Ginger maracuyá</span></span>
+              <span class="item-leader"></span><span class="item-price">$12.000</span>
+            </button>
+            <button class="item" data-name="Aromáticas" data-price="5000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Aromáticas</span><span class="item-desc">Tropical o frutos rojos</span></span>
+              <span class="item-leader"></span><span class="item-price">$5.000</span>
+            </button>
+            <button class="item" data-name="Limonada natural" data-price="7000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Limonada natural</span></span>
+              <span class="item-leader"></span><span class="item-price">$7.000</span>
+            </button>
+            <button class="item" data-name="Cerezada" data-price="9000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Cerezada</span></span>
+              <span class="item-leader"></span><span class="item-price">$9.000</span>
+            </button>
+            <button class="item" data-name="Jugo de guanábana con lulo o con mora" data-price="10000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Jugo de guanábana</span><span class="item-desc">Con lulo o con mora</span></span>
+              <span class="item-leader"></span><span class="item-price">$10.000</span>
+            </button>
+            <button class="item" data-name="Frappé de fresa o frutos amarillos" data-price="13000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Frappé de fresa o frutos amarillos</span></span>
+              <span class="item-leader"></span><span class="item-price">$13.000</span>
+            </button>
+            <button class="item" data-name="Malteadas" data-price="13000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Malteadas</span><span class="item-desc">Frutos rojos, vainilla o cookies</span></span>
+              <span class="item-leader"></span><span class="item-price">$13.000</span>
+            </button>
+            <button class="item" data-name="Agua sin gas" data-price="3000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Agua sin gas</span></span>
+              <span class="item-leader"></span><span class="item-price">$3.000</span>
+            </button>
+            <button class="item" data-name="Agua con gas" data-price="3500">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Agua con gas</span></span>
+              <span class="item-leader"></span><span class="item-price">$3.500</span>
+            </button>
+            <button class="item" data-name="Gaseosa" data-price="4000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Gaseosa</span><span class="item-desc">Coca-Cola o soda</span></span>
+              <span class="item-leader"></span><span class="item-price">$4.000</span>
+            </button>
+            <button class="item" data-name="Cerveza nacional" data-price="5000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Cerveza nacional</span><span class="item-desc">Águila, Light o Poker</span></span>
+              <span class="item-leader"></span><span class="item-price">$5.000</span>
+            </button>
+            <button class="item" data-name="Club Colombia" data-price="6000">
+              <span class="item-qty" aria-hidden="true">0</span>
+              <span><span class="item-name">Club Colombia</span></span>
+              <span class="item-leader"></span><span class="item-price">$6.000</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="subhead" style="margin-top: clamp(48px, 6vw, 76px)">Para comer <span>waffles, sándwiches y algo para picar</span></div>
+
+      <div class="menu">
+        <div class="bloque">
+          <h3>Sándwiches</h3>
+          <button class="item" data-name="Sándwich de huevo con tocineta" data-price="13000">
             <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Soda de café</span><span class="item-desc">Burbujeante, rara y deliciosa</span></span>
-            <span class="item-leader"></span><span class="item-price">$10.000</span>
-          </button>
-          <button class="item" data-name="Cold brew" data-price="9000">
-            <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Cold brew</span><span class="item-desc">18 horas en frío</span></span>
-            <span class="item-leader"></span><span class="item-price">$9.000</span>
-          </button>
-          <button class="item" data-name="Limonada" data-price="8000">
-            <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Limonada</span><span class="item-desc">Natural, verde o roja</span></span>
-            <span class="item-leader"></span><span class="item-price">$8.000</span>
-          </button>
-          <button class="item" data-name="Malteada de temporada" data-price="13000">
-            <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Malteada de temporada</span><span class="item-desc">Cambia cada mes. Pregunta cuál va</span></span>
+            <span><span class="item-name">Sándwich de huevo con tocineta</span><span class="item-desc">Queso crema, mozzarella, jamón, tocineta, huevo, tomate cherry y orégano</span></span>
             <span class="item-leader"></span><span class="item-price">$13.000</span>
           </button>
-        </div>
-
-        <div class="col">
-          <h3>Postres <span>hasta agotar</span></h3>
-          <button class="item" data-name="Croissant de jamón" data-price="11000">
+          <button class="item" data-name="Sándwich de jamón de pavo" data-price="11000">
             <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Croissant de jamón</span><span class="item-desc">El que la gente repite</span></span>
+            <span><span class="item-name">Sándwich de jamón de pavo</span><span class="item-desc">Mozzarella, pavo, tomate, cebolla caramelizada y mayonesa</span></span>
             <span class="item-leader"></span><span class="item-price">$11.000</span>
           </button>
-          <button class="item" data-name="Waffle con helado" data-price="16000">
+          <button class="item" data-name="Sándwich de Nutella" data-price="9500">
             <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Waffle con helado</span><span class="item-desc">Dos bolas, fruta y lo que pidas</span></span>
-            <span class="item-leader"></span><span class="item-price">$16.000</span>
+            <span><span class="item-name">Sándwich de Nutella</span><span class="item-desc">Croissant con nutella, almendras y azúcar pulverizada</span></span>
+            <span class="item-leader"></span><span class="item-price">$9.500</span>
           </button>
-          <button class="item" data-name="Galleta con chips" data-price="4500">
+          <button class="item" data-name="Sándwich de fresas con crema" data-price="9500">
             <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Galleta con chips</span><span class="item-desc">Recién horneada</span></span>
+            <span><span class="item-name">Sándwich de fresas con crema</span><span class="item-desc">Croissant con crema pastelera, fresas, mermelada y chocolate</span></span>
+            <span class="item-leader"></span><span class="item-price">$9.500</span>
+          </button>
+        </div>
+
+        <div class="bloque">
+          <h3>Waffles</h3>
+          <button class="item" data-name="Waffle Serrano" data-price="19000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Waffle Serrano</span><span class="item-desc">Pandebono, jamón serrano, tocineta, queso y salsa ranch</span></span>
+            <span class="item-leader"></span><span class="item-price">$19.000</span>
+          </button>
+          <button class="item" data-name="Waffle Napolitano" data-price="15000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Waffle Napolitano</span><span class="item-desc">Pandebono, pepperoni, huevos fritos, queso, tomate y salsa napolitana</span></span>
+            <span class="item-leader"></span><span class="item-price">$15.000</span>
+          </button>
+          <button class="item" data-name="Waffle Durazno" data-price="17000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Waffle Durazno</span><span class="item-desc">Durazno, arequipe, maracuyá, frutos rojos, dos bolas de helado y chantilly</span></span>
+            <span class="item-leader"></span><span class="item-price">$17.000</span>
+          </button>
+          <button class="item" data-name="Waffle de arequipe y queso" data-price="14000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Waffle de arequipe y queso</span><span class="item-desc">Arequipe, queso y una bola de helado</span></span>
+            <span class="item-leader"></span><span class="item-price">$14.000</span>
+          </button>
+        </div>
+
+        <div class="bloque">
+          <h3>Pa picar</h3>
+          <button class="item" data-name="Empanadas horneadas" data-price="4500">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Empanadas horneadas</span></span>
             <span class="item-leader"></span><span class="item-price">$4.500</span>
           </button>
-          <button class="item" data-name="Torta del día" data-price="8500">
+          <button class="item" data-name="Deditos de queso" data-price="4000">
             <span class="item-qty" aria-hidden="true">0</span>
-            <span><span class="item-name">Torta del día</span><span class="item-desc">Pregunta qué hay hoy</span></span>
-            <span class="item-leader"></span><span class="item-price">$8.500</span>
+            <span><span class="item-name">Deditos de queso</span></span>
+            <span class="item-leader"></span><span class="item-price">$4.000</span>
+          </button>
+          <button class="item" data-name="Torta artesanal del día" data-price="9000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Torta artesanal del día</span></span>
+            <span class="item-leader"></span><span class="item-price">$9.000</span>
+          </button>
+          <button class="item" data-name="Alfajores" data-price="5000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Alfajores</span></span>
+            <span class="item-leader"></span><span class="item-price">$5.000</span>
+          </button>
+          <button class="item" data-name="Galletas" data-price="3500">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Galletas</span></span>
+            <span class="item-leader"></span><span class="item-price">$3.500</span>
           </button>
         </div>
       </div>
 
-      <p class="nota">Carta de ejemplo para esta propuesta. Los productos y precios se ajustan con la carta real antes de publicar.</p>
+      <p class="nota">Carta tomada del menú actual de Tazzina. Los precios y productos son los suyos; cualquier ajuste se hace antes de publicar.</p>
     </div>
   </section>
 
@@ -940,7 +1209,7 @@
     </div>
     <div class="credit">
       <span>Maqueta de propuesta · Santiago Díaz</span>
-      <span>Precios de ejemplo</span>
+      <span>Carta y precios reales</span>
     </div>
   </div>
 </footer>
