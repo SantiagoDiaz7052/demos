@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tazzina Café — Café de especialidad 100% caucano en Girardot</title>
+<meta name="description" content="Café de especialidad 100% caucano, tortas y limonadas. Calle 20 #10-101, barrio Sucre, Girardot. Pide por WhatsApp.">
+<meta property="og:title" content="Tazzina Café — Qué rico cafecito">
+<meta property="og:description" content="Café 100% caucano, tortas y limonadas en Girardot.">
+<meta property="og:type" content="restaurant">
+<link rel="icon" type="image/jpeg" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fff6ee;
+    --cream-2: #ffefe2;
+    --sand: #f3ddc9;
+    --pink: #e8006b;
+    --pink-dark: #b80055;
+    --teal: #2ec4c6;
+    --ink: #1a1114;
+    --muted: #7a6660;
+    --line: rgba(26, 17, 20, 0.14);
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --pad: clamp(20px, 5vw, 56px);
+    --nav: 70px;
+    --display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: var(--font);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { width: min(1200px, 100%); margin-inline: auto; padding-inline: var(--pad); }
+
+  .display {
+    font-family: var(--display);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 96;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+  }
+
+  /* ---------- Marquesina ---------- */
+
+  .marquee {
+    background: var(--pink);
+    color: var(--cream);
+    overflow: hidden;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    animation: slide 28s linear infinite;
+  }
+
+  .marquee span {
+    font-family: var(--display);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-right: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 34px;
+  }
+
+  .marquee span::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 246, 238, 0.55);
+  }
+
+  @keyframes slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- Nav ---------- */
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 246, 238, 0.92);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-inner {
+    width: min(1200px, 100%);
+    margin-inline: auto;
+    padding: 0 var(--pad);
+    height: var(--nav);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .brand { display: flex; align-items: center; gap: 11px; }
+
+  .brand img { width: 42px; height: 42px; border-radius: 50%; }
+
+  .brand b {
+    font-family: var(--display);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 40;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+  }
+
+  .links { display: flex; gap: 2px; margin-left: auto; }
+
+  .links a {
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    border-radius: 999px;
+    transition: color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+
+  .links a:hover { color: var(--ink); background: var(--cream-2); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1;
+    border: 2px solid transparent;
+    transition: transform 0.22s var(--ease), background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+    white-space: nowrap;
+  }
+
+  .btn-pink { background: var(--pink); color: var(--cream); }
+  .btn-pink:hover { background: var(--pink-dark); transform: translateY(-1px); }
+
+  .btn-ink { background: var(--ink); color: var(--cream); }
+  .btn-ink:hover { background: #000; transform: translateY(-1px); }
+
+  .btn-line { border-color: var(--ink); color: var(--ink); }
+  .btn-line:hover { background: var(--ink); color: var(--cream); }
+
+  .btn-sm { padding: 11px 20px; font-size: 13.5px; }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    min-height: min(80vh, 720px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-copy {
+    padding: clamp(44px, 7vw, 84px) clamp(20px, 4.4vw, 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pink);
+  }
+
+  .kicker::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+
+  .hero h1 {
+    font-size: clamp(52px, 8.4vw, 116px);
+    color: var(--ink);
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--pink);
+  }
+
+  .hero p.lead {
+    font-size: clamp(16px, 1.4vw, 19px);
+    line-height: 1.55;
+    max-width: 34ch;
+    color: #3d2f31;
+  }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+
+  .proof {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .proof b { color: var(--ink); font-weight: 700; }
+
+  .stars { color: var(--pink); letter-spacing: 1px; font-size: 13px; }
+
+  .hero-img { position: relative; overflow: hidden; background: var(--sand); }
+
+  .hero-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+
+  /* ---------- Franja ---------- */
+
+  .franja {
+    background: var(--ink);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .franja div {
+    padding: 22px clamp(16px, 2.4vw, 34px);
+    border-right: 1px solid rgba(255, 246, 238, 0.16);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .franja div:last-child { border-right: 0; }
+
+  .franja b {
+    font-family: var(--display);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 48;
+    font-size: clamp(18px, 2.2vw, 26px);
+    letter-spacing: -0.03em;
+    color: var(--teal);
+  }
+
+  .franja span { font-size: 13px; color: rgba(255, 246, 238, 0.78); }
+
+  /* ---------- Carta ---------- */
+
+  .carta { padding-block: clamp(56px, 8vw, 104px); }
+
+  .head { max-width: 60ch; }
+
+  .head h2 {
+    font-size: clamp(38px, 6vw, 76px);
+    margin-top: 16px;
+  }
+
+  .head p {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 50ch;
+  }
+
+  .menu {
+    margin-top: clamp(34px, 5vw, 54px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3.6vw, 46px);
+  }
+
+  .col h3 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 32;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .col h3 span { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); text-transform: none; }
+
+  .item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.18s var(--ease);
+    position: relative;
+  }
+
+  .item:hover { background: var(--cream-2); }
+
+  .item-name { font-size: 15.5px; font-weight: 500; line-height: 1.3; }
+
+  .item-desc {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .item-leader {
+    flex: 1;
+    border-bottom: 2px dotted rgba(232, 0, 107, 0.32);
+    transform: translateY(-4px);
+    min-width: 12px;
+  }
+
+  .item-price {
+    font-family: var(--display);
+    font-weight: 700;
+    font-variation-settings: 'opsz' 24;
+    font-size: 14.5px;
+    color: var(--pink);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .item-qty {
+    position: absolute;
+    right: -6px;
+    top: -8px;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 11px;
+    font-weight: 700;
+    display: none;
+    place-items: center;
+    line-height: 21px;
+    text-align: center;
+  }
+
+  .item[data-qty="1"] .item-qty,
+  .item[data-qty="2"] .item-qty,
+  .item[data-qty="3"] .item-qty,
+  .item[data-qty="4"] .item-qty,
+  .item[data-qty="5"] .item-qty,
+  .item[data-qty="6"] .item-qty,
+  .item[data-qty="7"] .item-qty,
+  .item[data-qty="8"] .item-qty,
+  .item[data-qty="9"] .item-qty { display: grid; }
+
+  .nota {
+    margin-top: 34px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--pink);
+    background: var(--cream-2);
+    font-size: 12.5px;
+    line-height: 1.55;
+    max-width: 60ch;
+    color: #4a3a3c;
+  }
+
+  /* ---------- Póster ---------- */
+
+  .poster {
+    position: relative;
+    height: clamp(320px, 52vw, 560px);
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+  }
+
+  .poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(20, 10, 14, 0.78), rgba(20, 10, 14, 0.12) 62%);
+  }
+
+  .poster-txt {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: clamp(24px, 4vw, 54px) var(--pad);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .poster h2 {
+    color: var(--cream);
+    font-size: clamp(34px, 6.2vw, 92px);
+    max-width: 16ch;
+  }
+
+  .poster h2 em { font-style: normal; color: var(--teal); }
+
+  .poster small {
+    color: rgba(255, 246, 238, 0.8);
+    font-size: 13px;
+    max-width: 26ch;
+    line-height: 1.5;
+  }
+
+  /* ---------- Origen ---------- */
+
+  .origen { padding-block: clamp(56px, 8vw, 104px); }
+
+  .origen-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .origen h2 { font-size: clamp(32px, 4.6vw, 58px); margin-top: 16px; }
+
+  .origen p { margin-top: 18px; color: #4a3a3c; max-width: 46ch; }
+
+  .origen .nota { margin-top: 26px; }
+
+  .figure { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 6px; }
+
+  .figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+
+  .badge {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    background: var(--teal);
+    color: #08302f;
+    font-family: var(--display);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 40;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    padding: 12px 18px;
+    border-radius: 4px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  /* ---------- Visita ---------- */
+
+  .visita {
+    background: var(--ink);
+    color: var(--cream);
+    padding-block: clamp(56px, 8vw, 104px);
+  }
+
+  .visita h2 { font-size: clamp(38px, 6vw, 76px); color: var(--cream); margin-top: 14px; }
+
+  .visita .kicker { color: var(--teal); }
+
+  .visita-grid {
+    margin-top: clamp(30px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+  }
+
+  .dir {
+    font-style: normal;
+    display: grid;
+    gap: 6px;
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.35;
+    font-family: var(--display);
+    font-weight: 600;
+    font-variation-settings: 'opsz' 32;
+    letter-spacing: -0.015em;
+  }
+
+  .dir span { color: rgba(255, 246, 238, 0.62); font-family: var(--font); font-weight: 400; font-size: 15px; letter-spacing: 0; }
+
+  .horario { list-style: none; margin-top: 26px; display: grid; gap: 0; }
+
+  .horario li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255, 246, 238, 0.14);
+    font-size: 14.5px;
+  }
+
+  .horario li span:first-child { color: rgba(255, 246, 238, 0.62); }
+
+  .visita-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+
+  .visita .btn-line { border-color: rgba(255, 246, 238, 0.4); color: var(--cream); }
+  .visita .btn-line:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+
+  .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 246, 238, 0.2);
+    border-radius: 999px;
+    font-size: 13.5px;
+  }
+
+  .rating b { font-family: var(--display); font-size: 17px; font-weight: 800; }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    background: #120b0e;
+    color: rgba(255, 246, 238, 0.7);
+    padding: 36px 0 110px;
+    font-size: 13px;
+  }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+
+  .foot-brand { display: flex; align-items: center; gap: 11px; }
+
+  .foot-brand img { width: 34px; height: 34px; border-radius: 50%; }
+
+  .foot-brand b { font-family: var(--display); font-weight: 800; color: var(--cream); font-size: 16px; }
+
+  .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .foot-links a:hover { color: var(--cream); }
+
+  .credit {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 246, 238, 0.12);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: rgba(255, 246, 238, 0.5);
+  }
+
+  /* ---------- Barra de pedido ---------- */
+
+  .orderbar {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translate(-50%, 150%);
+    z-index: 60;
+    width: min(560px, calc(100% - 20px));
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.6);
+    transition: transform 0.34s var(--ease), opacity 0.34s var(--ease);
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  .orderbar.is-on { transform: translate(-50%, 0); opacity: 1; }
+
+  .obar-main { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px; }
+
+  .osum { flex: 1; min-width: 0; }
+
+  .osum b { display: block; font-family: var(--display); font-size: 20px; font-weight: 800; font-variation-settings: 'opsz' 32; }
+
+  .osum span { font-size: 12px; color: rgba(255, 246, 238, 0.62); }
+
+  .otoggle {
+    font-size: 12.5px;
+    color: var(--teal);
+    padding: 8px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .orderbar .btn { padding: 12px 18px; font-size: 13.5px; background: var(--pink); color: var(--cream); }
+
+  .olines {
+    display: none;
+    max-height: 42vh;
+    overflow-y: auto;
+    padding: 4px 18px 12px;
+    border-top: 1px solid rgba(255, 246, 238, 0.14);
+  }
+
+  .orderbar.is-open .olines { display: block; }
+
+  .oline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255, 246, 238, 0.1);
+    font-size: 13.5px;
+  }
+
+  .oline:last-child { border-bottom: 0; }
+
+  .oname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .qty { display: flex; align-items: center; gap: 2px; border: 1px solid rgba(255, 246, 238, 0.24); border-radius: 999px; padding: 2px; }
+
+  .qty button { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; color: var(--cream); }
+  .qty button:hover { background: rgba(255, 246, 238, 0.14); }
+  .qty span { min-width: 18px; text-align: center; font-size: 13px; }
+
+  .oprice { color: var(--teal); min-width: 62px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+
+  .modo { display: none; gap: 6px; padding: 12px 18px 0; }
+  .orderbar.is-open .modo { display: flex; }
+
+  .modo label {
+    flex: 1;
+    text-align: center;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 246, 238, 0.22);
+    font-size: 12.5px;
+    color: rgba(255, 246, 238, 0.7);
+    cursor: pointer;
+  }
+
+  .modo input { position: absolute; opacity: 0; pointer-events: none; }
+
+  .modo label:has(input:checked) {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #08302f;
+    font-weight: 600;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hero-img { order: -1; aspect-ratio: 1 / 1.06; max-height: 56vh; }
+    .hero-copy { padding: 38px var(--pad) 46px; gap: 18px; }
+    .hero h1 { font-size: clamp(46px, 13vw, 84px); }
+    .franja { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .franja div:nth-child(2) { border-right: 0; }
+    .franja div:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 246, 238, 0.16); }
+    .menu { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .origen-grid { grid-template-columns: minmax(0, 1fr); }
+    .visita-grid { grid-template-columns: minmax(0, 1fr); }
+    .badge { left: auto; right: 16px; bottom: 16px; }
+  }
+
+  @media (max-width: 760px) {
+    .links { display: none; }
+    .nav .btn-pink { margin-left: auto; }
+    .poster-txt { align-items: flex-start; flex-direction: column; gap: 14px; }
+    .otoggle { display: none; }
+    .foot { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .marquee-track { animation: none; }
+    * { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Café 100% caucano</span><span>Tortas</span><span>Limonadas</span><span>A pasos del León</span><span>Grano para llevar</span>
+    <span>Café 100% caucano</span><span>Tortas</span><span>Limonadas</span><span>A pasos del León</span><span>Grano para llevar</span>
+    <span>Café 100% caucano</span><span>Tortas</span><span>Limonadas</span><span>A pasos del León</span><span>Grano para llevar</span>
+    <span>Café 100% caucano</span><span>Tortas</span><span>Limonadas</span><span>A pasos del León</span><span>Grano para llevar</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#inicio">
+      <img src="img/logo.jpg" alt="Tazzina Café">
+      <b>Tazzina</b>
+    </a>
+    <nav class="links" aria-label="Navegación">
+      <a href="#carta">Carta</a>
+      <a href="#origen">El café</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <a class="btn btn-pink btn-sm" href="https://wa.me/573227431011?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Tazzina" target="_blank" rel="noopener noreferrer">Pedir</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="inicio">
+    <div class="hero-copy">
+      <span class="kicker">Cafetería de especialidad · Girardot</span>
+      <h1 class="display">Qué rico<br><em>cafecito</em></h1>
+      <p class="lead">Café 100% caucano, tortas y limonadas. En el barrio Sucre, a pasos del León.</p>
+      <div class="actions">
+        <a class="btn btn-pink" href="#carta">Ver la carta</a>
+        <a class="btn btn-line" href="https://wa.me/573227431011?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Tazzina" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+      </div>
+      <p class="proof"><span class="stars">★★★★★</span> <b>4,9</b> en Google · 11 reseñas</p>
+    </div>
+    <div class="hero-img">
+      <img src="img/cafe.webp" alt="Café latte de Tazzina" width="1440" height="1321" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="franja" aria-label="Lo que nos hace diferentes">
+    <div><b>100%</b><span>caucano</span></div>
+    <div><b>Hecho</b><span>aquí mismo</span></div>
+    <div><b>4,9</b><span>en Google</span></div>
+    <div><b>León</b><span>a pocos pasos</span></div>
+  </section>
+
+  <section class="carta" id="carta">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">La carta</span>
+        <h2 class="display">Escoge y te lo<br>mandamos al chat</h2>
+        <p>Toca lo que quieras. Al final se abre WhatsApp con el pedido escrito y el total, y solo tienes que enviarlo.</p>
+      </div>
+
+      <div class="menu">
+        <div class="col">
+          <h3>Calientes <span>café de la casa</span></h3>
+          <button class="item" data-name="Espresso" data-price="4000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Espresso</span><span class="item-desc">Corto, sin leche, sin cuentos</span></span>
+            <span class="item-leader"></span><span class="item-price">$4.000</span>
+          </button>
+          <button class="item" data-name="Americano" data-price="5000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Americano</span><span class="item-desc">Espresso con agua caliente</span></span>
+            <span class="item-leader"></span><span class="item-price">$5.000</span>
+          </button>
+          <button class="item" data-name="Capuchino" data-price="7000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Capuchino</span><span class="item-desc">Espresso, leche y espuma</span></span>
+            <span class="item-leader"></span><span class="item-price">$7.000</span>
+          </button>
+          <button class="item" data-name="Latte de vainilla" data-price="8500">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Latte de vainilla</span><span class="item-desc">El de la casa. Pregunta por qué</span></span>
+            <span class="item-leader"></span><span class="item-price">$8.500</span>
+          </button>
+          <button class="item" data-name="Chocolate caliente" data-price="7500">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Chocolate caliente</span><span class="item-desc">Con queso o sin queso</span></span>
+            <span class="item-leader"></span><span class="item-price">$7.500</span>
+          </button>
+        </div>
+
+        <div class="col">
+          <h3>Frías <span>para el calor</span></h3>
+          <button class="item" data-name="Soda de café" data-price="10000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Soda de café</span><span class="item-desc">Burbujeante, rara y deliciosa</span></span>
+            <span class="item-leader"></span><span class="item-price">$10.000</span>
+          </button>
+          <button class="item" data-name="Cold brew" data-price="9000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Cold brew</span><span class="item-desc">18 horas en frío</span></span>
+            <span class="item-leader"></span><span class="item-price">$9.000</span>
+          </button>
+          <button class="item" data-name="Limonada" data-price="8000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Limonada</span><span class="item-desc">Natural, verde o roja</span></span>
+            <span class="item-leader"></span><span class="item-price">$8.000</span>
+          </button>
+          <button class="item" data-name="Malteada de temporada" data-price="13000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Malteada de temporada</span><span class="item-desc">Cambia cada mes. Pregunta cuál va</span></span>
+            <span class="item-leader"></span><span class="item-price">$13.000</span>
+          </button>
+        </div>
+
+        <div class="col">
+          <h3>Postres <span>hasta agotar</span></h3>
+          <button class="item" data-name="Croissant de jamón" data-price="11000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Croissant de jamón</span><span class="item-desc">El que la gente repite</span></span>
+            <span class="item-leader"></span><span class="item-price">$11.000</span>
+          </button>
+          <button class="item" data-name="Waffle con helado" data-price="16000">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Waffle con helado</span><span class="item-desc">Dos bolas, fruta y lo que pidas</span></span>
+            <span class="item-leader"></span><span class="item-price">$16.000</span>
+          </button>
+          <button class="item" data-name="Galleta con chips" data-price="4500">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Galleta con chips</span><span class="item-desc">Recién horneada</span></span>
+            <span class="item-leader"></span><span class="item-price">$4.500</span>
+          </button>
+          <button class="item" data-name="Torta del día" data-price="8500">
+            <span class="item-qty" aria-hidden="true">0</span>
+            <span><span class="item-name">Torta del día</span><span class="item-desc">Pregunta qué hay hoy</span></span>
+            <span class="item-leader"></span><span class="item-price">$8.500</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="nota">Carta de ejemplo para esta propuesta. Los productos y precios se ajustan con la carta real antes de publicar.</p>
+    </div>
+  </section>
+
+  <section class="poster">
+    <img src="img/postre.webp" alt="Waffle con helado y fruta" loading="lazy" width="1440" height="1920">
+    <div class="poster-txt">
+      <h2 class="display">El postre<br>no se <em>comparte</em></h2>
+      <small>Waffle con helado, fruta y jarabe. Sí, es tan grande como parece.</small>
+    </div>
+  </section>
+
+  <section class="origen" id="origen">
+    <div class="wrap origen-grid">
+      <div>
+        <span class="kicker">El café</span>
+        <h2 class="display">Del Cauca<br>a tu taza</h2>
+        <p>No es un café de vitrina. Es grano caucano, de una sola variedad, tostado para que sepa a algo. Si te gusta, te lo llevas.</p>
+        <p class="nota">Café en grano Castillo, 250 g y 500 g. También molido, si no tienes molino.</p>
+        <div class="actions" style="margin-top:24px">
+          <a class="btn btn-ink" href="https://wa.me/573227431011?text=Hola%2C%20quiero%20llevar%20caf%C3%A9%20en%20grano" target="_blank" rel="noopener noreferrer">Pedir café para llevar</a>
+        </div>
+      </div>
+      <figure class="figure">
+        <img src="img/galletas.webp" alt="Galletas con chips de chocolate" loading="lazy" width="1440" height="1281">
+        <figcaption class="badge">100% caucano</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="visita" id="visitanos">
+    <div class="wrap">
+      <span class="kicker">Visítanos</span>
+      <h2 class="display">A pasos<br>del León</h2>
+
+      <div class="visita-grid">
+        <div>
+          <address class="dir">
+            Calle 20 #10-101, local 2
+            <span>Barrio Sucre, Girardot</span>
+          </address>
+
+          <ul class="horario">
+            <li><span>Lunes a viernes</span><span>10:00 am – 7:00 pm</span></li>
+            <li><span>Sábado</span><span>10:00 am – 6:00 pm</span></li>
+            <li><span>Domingo</span><span>Cerrado</span></li>
+          </ul>
+
+          <div class="visita-actions">
+            <a class="btn btn-pink" href="https://wa.me/573227431011?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Tazzina" target="_blank" rel="noopener noreferrer">Escribir al WhatsApp</a>
+            <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Tazzina+caf%C3%A9+Girardot" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+          </div>
+        </div>
+
+        <div>
+          <p style="color:rgba(255,246,238,.72);max-width:40ch">Consumo en el lugar, para llevar y a domicilio en Girardot. Si vienes por el León, ya casi llegaste.</p>
+          <div class="rating">
+            <b>4,9</b>
+            <span class="stars" style="color:var(--teal)">★★★★★</span>
+            <span>11 reseñas en Google</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <img src="img/logo.jpg" alt="">
+        <b>Tazzina</b>
+      </div>
+      <div class="foot-links">
+        <a href="https://wa.me/573227431011" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/cafetazzina/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@caf.tazzina" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="#inicio">Volver arriba</a>
+      </div>
+    </div>
+    <div class="credit">
+      <span>Maqueta de propuesta · Santiago Díaz</span>
+      <span>Precios de ejemplo</span>
+    </div>
+  </div>
+</footer>
+
+<div class="orderbar" id="orderbar" aria-live="polite">
+  <div class="obar-main">
+    <div class="osum">
+      <b id="ototal">$0</b>
+      <span id="ocount">Nada en el pedido</span>
+    </div>
+    <button class="otoggle" id="otoggle" type="button">Ver pedido</button>
+    <a class="btn" id="osend" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" style="opacity:.45">Pedir</a>
+  </div>
+  <div class="olines" id="olines"></div>
+  <div class="modo" id="modo">
+    <label><input type="radio" name="modo" value="Para recoger" checked><span>Para recoger</span></label>
+    <label><input type="radio" name="modo" value="A domicilio"><span>A domicilio</span></label>
+  </div>
+</div>
+
+<script>
+(function () {
+  var PHONE = '573227431011';
+  var price = {};
+  var qty = {};
+
+  var bar = document.getElementById('orderbar');
+  var totalEl = document.getElementById('ototal');
+  var countEl = document.getElementById('ocount');
+  var linesEl = document.getElementById('olines');
+  var sendBtn = document.getElementById('osend');
+  var toggleBtn = document.getElementById('otoggle');
+  var modoEl = document.getElementById('modo');
+
+  function money(n) { return '$' + n.toLocaleString('es-CO'); }
+
+  function buildUrl() {
+    var total = 0;
+    var lines = ['Hola, quiero pedir en Tazzina:', ''];
+
+    Object.keys(qty).forEach(function (name) {
+      var q = qty[name];
+      if (!q) return;
+      total += price[name] * q;
+      lines.push('• ' + q + ' x ' + name + ' — ' + money(price[name] * q));
+    });
+
+    var modo = document.querySelector('input[name="modo"]:checked');
+    lines.push('');
+    lines.push('Total: ' + money(total));
+    lines.push(modo ? modo.value : 'Para recoger');
+    lines.push('');
+    lines.push('¿Me confirman si está disponible?');
+
+    return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function render() {
+    var total = 0;
+    var count = 0;
+    var html = '';
+
+    Object.keys(qty).forEach(function (name) {
+      var q = qty[name];
+      if (!q) return;
+      var p = price[name] * q;
+      total += p;
+      count += q;
+      html += '<div class="oline">'
+        + '<span class="oname">' + name + '</span>'
+        + '<span class="qty">'
+        + '<button type="button" data-step="-1" data-name="' + name + '" aria-label="Quitar uno de ' + name + '">−</button>'
+        + '<span>' + q + '</span>'
+        + '<button type="button" data-step="1" data-name="' + name + '" aria-label="Agregar uno de ' + name + '">+</button>'
+        + '</span>'
+        + '<span class="oprice">' + money(p) + '</span>'
+        + '</div>';
+    });
+
+    linesEl.innerHTML = html;
+    totalEl.textContent = money(total);
+    countEl.textContent = count === 0 ? 'Nada en el pedido' : count + (count === 1 ? ' producto' : ' productos');
+
+    sendBtn.href = count === 0 ? '#' : buildUrl();
+    sendBtn.setAttribute('aria-disabled', count === 0 ? 'true' : 'false');
+    sendBtn.style.opacity = count === 0 ? '.45' : '1';
+    sendBtn.style.pointerEvents = count === 0 ? 'none' : 'auto';
+    modoEl.hidden = count === 0;
+
+    bar.classList.toggle('is-on', count > 0);
+    if (count === 0) bar.classList.remove('is-open');
+  }
+
+  function badges() {
+    Array.prototype.forEach.call(document.querySelectorAll('.item'), function (el) {
+      var q = qty[el.dataset.name] || 0;
+      el.dataset.qty = q > 9 ? '9' : String(q);
+      var b = el.querySelector('.item-qty');
+      if (b) b.textContent = q > 9 ? '9+' : String(q);
+      el.setAttribute('aria-pressed', q > 0 ? 'true' : 'false');
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.item'), function (el) {
+    price[el.dataset.name] = Number(el.dataset.price);
+    qty[el.dataset.name] = 0;
+    el.addEventListener('click', function () {
+      qty[el.dataset.name] += 1;
+      badges();
+      render();
+    });
+  });
+
+  linesEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-step]');
+    if (!btn) return;
+    var n = btn.dataset.name;
+    qty[n] = Math.max(0, qty[n] + Number(btn.dataset.step));
+    badges();
+    render();
+  });
+
+  toggleBtn.addEventListener('click', function () {
+    bar.classList.toggle('is-open');
+    toggleBtn.textContent = bar.classList.contains('is-open') ? 'Ocultar' : 'Ver pedido';
+  });
+
+  sendBtn.addEventListener('click', function (e) {
+    if (sendBtn.getAttribute('aria-disabled') === 'true') e.preventDefault();
+  });
+
+  modoEl.addEventListener('change', render);
+
+  render();
+})();
+</script>
+
+</body>
+</html>
