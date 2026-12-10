@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>El Guacal — Auténtica Pizza en Girardot</title>
+<meta name="description" content="Pizzas, lasañas, hamburguesas y almuerzos en Girardot. Dos sedes, domicilio gratis. Pide por WhatsApp.">
+<meta property="og:title" content="El Guacal — Auténtica Pizza">
+<meta property="og:description" content="Dos sedes en Girardot. Pizzas, lasañas y hamburguesas. Domicilio gratis.">
+<meta property="og:type" content="restaurant">
+<link rel="icon" type="image/jpeg" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4ece2;
+    --cream-2: #eadfd1;
+    --ink: #12100e;
+    --ink-2: #1c1815;
+    --orange: #f2661f;
+    --orange-deep: #cf4a0c;
+    --muted: #7a6a5c;
+    --line: rgba(18, 16, 14, 0.16);
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --pad: clamp(20px, 5vw, 56px);
+    --nav: 68px;
+    --display: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: var(--font);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  .wrap { width: min(1180px, 100%); margin-inline: auto; padding-inline: var(--pad); }
+
+  /* ---------- Entrada ---------- */
+
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--orange);
+    display: grid;
+    place-items: center;
+    transition: opacity 0.7s var(--ease), visibility 0.7s;
+  }
+
+  .intro.is-done { opacity: 0; visibility: hidden; }
+
+  .intro-logo {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    animation: introIn 1s var(--ease) both;
+  }
+
+  .intro-logo img {
+    width: clamp(104px, 18vw, 132px);
+    height: auto;
+    border-radius: 50%;
+    background: #fff;
+    padding: 22px;
+    box-shadow: 0 28px 70px -22px rgba(0, 0, 0, 0.55);
+  }
+
+  .intro-logo b {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(28px, 5vw, 44px);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .intro-logo small {
+    font-size: 11px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  @keyframes introIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Nav ---------- */
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(18, 16, 14, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(244, 236, 226, 0.12);
+    color: var(--cream);
+  }
+
+  .nav-inner {
+    width: min(1180px, 100%);
+    margin-inline: auto;
+    padding: 0 var(--pad);
+    height: var(--nav);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .brand { display: flex; align-items: center; gap: 10px; }
+
+  .brand img { width: 38px; height: 38px; border-radius: 6px; }
+
+  .brand b {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 1;
+    display: block;
+  }
+
+  .brand small {
+    display: block;
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(244, 236, 226, 0.5);
+    margin-top: 3px;
+  }
+
+  .links { display: flex; gap: 4px; margin-left: auto; }
+
+  .links a {
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(244, 236, 226, 0.6);
+    transition: color 0.2s var(--ease);
+  }
+
+  .links a:hover { color: var(--cream); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 28px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    border: 2px solid transparent;
+    transition: transform 0.22s var(--ease), background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+    white-space: nowrap;
+  }
+
+  .btn-orange { background: var(--orange); color: #fff; }
+  .btn-orange:hover { background: var(--orange-deep); transform: translateY(-1px); }
+
+  .btn-line { border-color: currentColor; }
+  .btn-line:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+
+  .btn-sm { padding: 11px 18px; font-size: 13px; }
+
+  .nav .btn { margin-left: 6px; }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+    min-height: min(84vh, 760px);
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .hero-copy {
+    padding: clamp(44px, 6vw, 80px) clamp(24px, 4.4vw, 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .kicker::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: clamp(48px, 7.2vw, 104px);
+    line-height: 0.84;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em { font-style: normal; color: var(--orange); }
+
+  .hero p {
+    font-size: clamp(15px, 1.3vw, 17px);
+    line-height: 1.6;
+    max-width: 34ch;
+    color: rgba(244, 236, 226, 0.76);
+    font-weight: 300;
+  }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+  .hero-img { position: relative; overflow: hidden; background: #2a201a; }
+
+  .hero-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+
+  /* ---------- Ticker ---------- */
+
+  .ticker {
+    background: var(--orange);
+    color: #fff;
+    overflow: hidden;
+    padding: 12px 0;
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: slide 26s linear infinite;
+  }
+
+  .ticker span {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(15px, 1.6vw, 20px);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-right: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .ticker span::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    transform: rotate(45deg);
+    opacity: 0.7;
+  }
+
+  @keyframes slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- Carta ---------- */
+
+  .carta { padding-block: clamp(56px, 8vw, 104px); }
+
+  .carta-head { max-width: 62ch; }
+
+  .carta-head h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: clamp(38px, 5.6vw, 72px);
+    line-height: 0.95;
+    margin-top: 16px;
+  }
+
+  .carta-head p { margin-top: 14px; color: var(--muted); font-size: 15.5px; font-weight: 300; max-width: 52ch; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-top: clamp(24px, 3vw, 34px);
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 12px 22px;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .tab[aria-selected="true"] { background: var(--ink); color: var(--cream); }
+  .tab:hover { background: var(--ink); color: var(--cream); }
+
+  .panel[hidden] { display: none; }
+
+  .bloques {
+    margin-top: clamp(28px, 3.6vw, 40px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3.2vw, 44px);
+    align-items: start;
+  }
+
+  .bloque + .bloque { margin-top: 34px; }
+
+  .bloque h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.18s var(--ease);
+    position: relative;
+  }
+
+  .item:hover { background: var(--cream-2); }
+
+  .item-name { font-size: 14.5px; font-weight: 500; line-height: 1.3; }
+
+  .item-desc {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .item-leader {
+    flex: 1;
+    border-bottom: 2px dotted rgba(242, 102, 31, 0.4);
+    transform: translateY(-4px);
+    min-width: 10px;
+  }
+
+  .item-price {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--orange-deep);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .item-qty {
+    position: absolute;
+    right: -5px;
+    top: -7px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 11px;
+    font-weight: 600;
+    display: none;
+    place-items: center;
+    line-height: 20px;
+    text-align: center;
+  }
+
+  .item[data-qty="1"] .item-qty,
+  .item[data-qty="2"] .item-qty,
+  .item[data-qty="3"] .item-qty,
+  .item[data-qty="4"] .item-qty,
+  .item[data-qty="5"] .item-qty,
+  .item[data-qty="6"] .item-qty,
+  .item[data-qty="7"] .item-qty,
+  .item[data-qty="8"] .item-qty,
+  .item[data-qty="9"] .item-qty { display: grid; }
+
+  .nota {
+    margin-top: 30px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--orange);
+    background: var(--cream-2);
+    font-size: 12.5px;
+    line-height: 1.55;
+    max-width: 62ch;
+    color: #4a3f36;
+  }
+
+  .banda {
+    position: relative;
+    height: clamp(260px, 38vw, 420px);
+    overflow: hidden;
+    background: #2a201a;
+  }
+
+  .banda img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+
+  .banda-txt {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: clamp(22px, 3.4vw, 42px) var(--pad);
+    background: linear-gradient(0deg, rgba(12, 10, 9, 0.82), transparent);
+    color: var(--cream);
+  }
+
+  .banda-txt b {
+    display: block;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(26px, 4vw, 52px);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .banda-txt span { font-size: 14px; color: rgba(244, 236, 226, 0.78); }
+
+  /* ---------- Barra de pedido ---------- */
+
+  .orderbar {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translate(-50%, 150%);
+    z-index: 60;
+    width: min(540px, calc(100% - 20px));
+    background: var(--ink);
+    color: var(--cream);
+    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.65);
+    transition: transform 0.34s var(--ease), opacity 0.34s var(--ease);
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  .orderbar.is-on { transform: translate(-50%, 0); opacity: 1; }
+
+  .obar-main { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px; }
+
+  .osum { flex: 1; min-width: 0; }
+
+  .osum b {
+    display: block;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .osum span { font-size: 11.5px; color: rgba(244, 236, 226, 0.6); letter-spacing: 0.04em; }
+
+  .otoggle {
+    font-size: 12px;
+    color: var(--orange);
+    padding: 8px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .orderbar .btn { padding: 12px 18px; font-size: 13px; }
+
+  .olines {
+    display: none;
+    max-height: 42vh;
+    overflow-y: auto;
+    padding: 4px 18px 12px;
+    border-top: 1px solid rgba(244, 236, 226, 0.14);
+  }
+
+  .orderbar.is-open .olines { display: block; }
+
+  .oline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(244, 236, 226, 0.1);
+    font-size: 13px;
+  }
+
+  .oline:last-child { border-bottom: 0; }
+
+  .oname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .qty { display: flex; align-items: center; gap: 2px; border: 1px solid rgba(244, 236, 226, 0.24); padding: 2px; }
+
+  .qty button { width: 25px; height: 25px; display: grid; place-items: center; font-size: 15px; color: var(--cream); }
+  .qty button:hover { background: rgba(244, 236, 226, 0.14); }
+  .qty span { min-width: 18px; text-align: center; font-size: 13px; }
+
+  .oprice { color: var(--orange); min-width: 62px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+
+  /* ---------- Sedes ---------- */
+
+  .sedes {
+    background: var(--ink);
+    color: var(--cream);
+    padding-block: clamp(56px, 8vw, 104px);
+  }
+
+  .sedes h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: clamp(38px, 5.6vw, 72px);
+    line-height: 0.86;
+    margin-top: 14px;
+    color: var(--cream);
+  }
+
+  .sede-grid {
+    margin-top: clamp(30px, 4vw, 46px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 1.8vw, 22px);
+  }
+
+  .sede {
+    border: 1px solid rgba(244, 236, 226, 0.18);
+    padding: clamp(24px, 2.8vw, 34px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sede-tag {
+    font-family: var(--display);
+    font-size: 12.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .sede h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(26px, 3vw, 38px);
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+
+  .sede address {
+    font-style: normal;
+    font-size: 14.5px;
+    color: rgba(244, 236, 226, 0.68);
+    line-height: 1.55;
+  }
+
+  .sede dl { display: grid; gap: 7px; font-size: 13.5px; margin-top: 4px; }
+  .sede dl div { display: flex; justify-content: space-between; gap: 14px; border-top: 1px solid rgba(244, 236, 226, 0.12); padding-top: 7px; }
+  .sede dt { color: rgba(244, 236, 226, 0.5); }
+  .sede dd { color: var(--cream); margin: 0; text-align: right; }
+
+  .sede .btn { margin-top: 8px; align-self: flex-start; }
+
+  .sedes .btn-line { border-color: rgba(244, 236, 226, 0.35); }
+  .sedes .btn-line:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+
+  /* ---------- Happy hour ---------- */
+
+  .happy {
+    background: var(--orange);
+    color: #fff;
+    padding-block: clamp(36px, 5vw, 60px);
+  }
+
+  .happy-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .happy h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: clamp(30px, 4.4vw, 58px);
+    line-height: 0.9;
+  }
+
+  .happy p {
+    font-size: clamp(15px, 1.4vw, 18px);
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 30ch;
+  }
+
+  .happy .btn { background: var(--ink); color: var(--cream); }
+  .happy .btn:hover { background: #000; }
+
+  /* ---------- Pasos ---------- */
+
+  .pasos { padding-block: clamp(56px, 8vw, 96px); background: var(--cream-2); }
+
+  .pasos-grid {
+    margin-top: clamp(28px, 4vw, 44px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 44px);
+  }
+
+  .paso { border-top: 3px solid var(--ink); padding-top: 16px; }
+
+  .paso b {
+    display: block;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(20px, 2vw, 25px);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+
+  .paso p { color: var(--muted); font-size: 14.5px; font-weight: 300; }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    background: #0b0a09;
+    color: rgba(244, 236, 226, 0.58);
+    padding: 36px 0 40px;
+    font-size: 13px;
+  }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+
+  .foot-brand { display: flex; align-items: center; gap: 10px; }
+
+  .foot-brand img { width: 32px; height: 32px; border-radius: 6px; }
+
+  .foot-brand b {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+  }
+
+  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot-links a:hover { color: var(--cream); }
+
+  .credit {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(244, 236, 226, 0.12);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: rgba(244, 236, 226, 0.42);
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 940px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hero-copy { padding: 38px var(--pad) 42px; gap: 16px; }
+    .hero h1 { font-size: clamp(44px, 11vw, 78px); }
+    .hero-img { aspect-ratio: 1 / 1; max-height: 54vh; order: 1; }
+    .cocina-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .cocina-img { aspect-ratio: 4 / 3; order: -1; }
+    .bloques { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .sede-grid { grid-template-columns: minmax(0, 1fr); }
+    .pasos-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  }
+
+  @media (max-width: 760px) {
+    .links { display: none; }
+    .nav .btn { margin-left: auto; }
+    .brand small { display: none; }
+    .foot { flex-direction: column; align-items: flex-start; }
+    .happy-grid { gap: 18px; }
+    .happy .btn { width: 100%; }
+    .lista li { flex-direction: column; gap: 4px; padding: 13px 0; }
+    .lista b { min-width: 0; }
+    .lista span { font-size: 13.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .intro { display: none; }
+    .ticker-track { animation: none; }
+    * { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <div class="intro-logo">
+    <img src="img/logo.jpg" alt="El Guacal">
+    <b>El Guacal</b>
+    <small>Auténtica pizza</small>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#inicio">
+      <img src="img/logo.jpg" alt="El Guacal">
+      <span><b>El Guacal</b><small>Auténtica pizza</small></span>
+    </a>
+    <nav class="links" aria-label="Navegación">
+      <a href="#carta">Carta</a>
+      <a href="#sedes">Sedes</a>
+      <a href="#pedir">Cómo pedir</a>
+    </nav>
+    <a class="btn btn-orange btn-sm" href="https://wa.me/573115549537?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20El%20Guacal" target="_blank" rel="noopener noreferrer">Pedir</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="inicio">
+    <div class="hero-copy">
+      <span class="kicker">Girardot · dos sedes</span>
+      <h1>La mejor<br><em>lasaña</em><br>de Girardot</h1>
+      <p>Pizza, pasta y hamburguesas. Domicilio gratis en toda la ciudad.</p>
+      <div class="actions">
+        <a class="btn btn-orange" href="https://wa.me/573115549537?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20El%20Guacal" target="_blank" rel="noopener noreferrer">Pedir ahora</a>
+        <a class="btn btn-line" href="#carta">Ver la carta</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="img/lasana.jpg" alt="Lasaña gratinada de El Guacal" width="1179" height="1571" fetchpriority="high">
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Domicilio gratis</span><span>Lasaña marinera</span><span>Triple Bandida</span><span>Dos sedes</span><span>Pizza de la casa</span>
+      <span>Domicilio gratis</span><span>Lasaña marinera</span><span>Triple Bandida</span><span>Dos sedes</span><span>Pizza de la casa</span>
+      <span>Domicilio gratis</span><span>Lasaña marinera</span><span>Triple Bandida</span><span>Dos sedes</span><span>Pizza de la casa</span>
+      <span>Domicilio gratis</span><span>Lasaña marinera</span><span>Triple Bandida</span><span>Dos sedes</span><span>Pizza de la casa</span>
+    </div>
+  </div>
+
+  <section class="carta" id="carta">
+    <div class="wrap">
+      <div class="carta-head">
+        <span class="kicker">La carta</span>
+        <h2>Todo sale<br>de acá</h2>
+        <p>Cada sede tiene su carta. Elige la que te quede cerca: los precios y el pedido cambian con ella.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Carta por sede">
+        <button class="tab" id="tab-centro" role="tab" aria-selected="true" aria-controls="panel-centro">Sede Centro</button>
+        <button class="tab" id="tab-narino" role="tab" aria-selected="false" aria-controls="panel-narino">Vía Nariño</button>
+      </div>
+
+      <!-- ---------- Centro ---------- -->
+      <div class="panel" id="panel-centro" role="tabpanel" aria-labelledby="tab-centro">
+        <div class="bloques">
+          <div>
+            <div class="bloque">
+              <h3>Desayunos</h3>
+              <button class="item" data-name="Desayuno con caldo de costilla" data-price="18000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Desayuno con caldo de costilla</span><span class="item-desc">Caldo, bandeja y bebida caliente</span></span>
+                <span class="item-leader"></span><span class="item-price">$18.000</span>
+              </button>
+              <button class="item" data-name="Desayuno con caldo campesino" data-price="20000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Desayuno con caldo campesino</span><span class="item-desc">Caldo, bandeja y bebida caliente</span></span>
+                <span class="item-leader"></span><span class="item-price">$20.000</span>
+              </button>
+            </div>
+
+            <div class="bloque">
+              <h3>Caldos de la casa</h3>
+              <button class="item" data-name="Caldo de costilla" data-price="10000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Caldo de costilla</span></span>
+                <span class="item-leader"></span><span class="item-price">$10.000</span>
+              </button>
+              <button class="item" data-name="Caldo campesino" data-price="12000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Caldo campesino</span></span>
+                <span class="item-leader"></span><span class="item-price">$12.000</span>
+              </button>
+            </div>
+
+            <div class="bloque">
+              <h3>Almuerzo ejecutivo</h3>
+              <button class="item" data-name="Almuerzo ejecutivo" data-price="18000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Almuerzo ejecutivo</span><span class="item-desc">El del día, con todo</span></span>
+                <span class="item-leader"></span><span class="item-price">$18.000</span>
+              </button>
+            </div>
+
+            <div class="bloque">
+              <h3>Bandejas</h3>
+              <button class="item" data-name="Huevos al gusto" data-price="10000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Huevos al gusto</span></span>
+                <span class="item-leader"></span><span class="item-price">$10.000</span>
+              </button>
+              <button class="item" data-name="Carne sudada" data-price="12000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Carne sudada</span></span>
+                <span class="item-leader"></span><span class="item-price">$12.000</span>
+              </button>
+              <button class="item" data-name="Calentado de frijol" data-price="20000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Calentado de frijol</span><span class="item-desc">Con carne de res o de cerdo</span></span>
+                <span class="item-leader"></span><span class="item-price">$20.000</span>
+              </button>
+              <p style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5">Todas traen arroz, tajadas maduras, arepa y bebida caliente.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="bloque">
+              <h3>Platos especiales</h3>
+              <button class="item" data-name="Churrasco" data-price="40000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Churrasco</span></span>
+                <span class="item-leader"></span><span class="item-price">$40.000</span>
+              </button>
+              <button class="item" data-name="Punta de anca" data-price="40000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Punta de anca</span></span>
+                <span class="item-leader"></span><span class="item-price">$40.000</span>
+              </button>
+              <button class="item" data-name="Baby beef" data-price="45000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Baby beef</span></span>
+                <span class="item-leader"></span><span class="item-price">$45.000</span>
+              </button>
+              <button class="item" data-name="Lomo de cerdo" data-price="30000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Lomo de cerdo</span></span>
+                <span class="item-leader"></span><span class="item-price">$30.000</span>
+              </button>
+              <button class="item" data-name="Lengua en salsa criolla" data-price="30000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Lengua en salsa criolla</span></span>
+                <span class="item-leader"></span><span class="item-price">$30.000</span>
+              </button>
+              <button class="item" data-name="Pechuga grille" data-price="25000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Pechuga grille</span></span>
+                <span class="item-leader"></span><span class="item-price">$25.000</span>
+              </button>
+              <button class="item" data-name="Pechuga en champiñones" data-price="30000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Pechuga en champiñones</span></span>
+                <span class="item-leader"></span><span class="item-price">$30.000</span>
+              </button>
+              <p style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5">Con papá a la francesa, yuca, ensalada o arroz.</p>
+            </div>
+
+            <div class="bloque">
+              <h3>Pastas</h3>
+              <button class="item" data-name="Fetuccini a la marinera" data-price="35000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Fetuccini a la marinera</span></span>
+                <span class="item-leader"></span><span class="item-price">$35.000</span>
+              </button>
+              <button class="item" data-name="Espagueti bolognesa" data-price="30000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Espagueti bolognesa</span></span>
+                <span class="item-leader"></span><span class="item-price">$30.000</span>
+              </button>
+              <button class="item" data-name="Pasta alfredo" data-price="30000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Pasta alfredo</span></span>
+                <span class="item-leader"></span><span class="item-price">$30.000</span>
+              </button>
+            </div>
+
+            <div class="bloque">
+              <h3>Lasañas</h3>
+              <button class="item" data-name="Lasaña de pollo" data-price="28000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">De pollo</span></span>
+                <span class="item-leader"></span><span class="item-price">$28.000</span>
+              </button>
+              <button class="item" data-name="Lasaña bolognesa" data-price="28000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Bolognesa</span></span>
+                <span class="item-leader"></span><span class="item-price">$28.000</span>
+              </button>
+              <button class="item" data-name="Lasaña de pollo y champiñones" data-price="30000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Pollo y champiñones</span></span>
+                <span class="item-leader"></span><span class="item-price">$30.000</span>
+              </button>
+              <button class="item" data-name="Lasaña mixta" data-price="30000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Mixta</span><span class="item-desc">Pollo y carne boloñesa</span></span>
+                <span class="item-leader"></span><span class="item-price">$30.000</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="bloque">
+              <h3>Bebidas calientes</h3>
+              <button class="item" data-name="Chocolate" data-price="4000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Chocolate</span></span>
+                <span class="item-leader"></span><span class="item-price">$4.000</span>
+              </button>
+              <button class="item" data-name="Café con leche" data-price="4000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Café con leche</span></span>
+                <span class="item-leader"></span><span class="item-price">$4.000</span>
+              </button>
+              <button class="item" data-name="Tinto" data-price="2000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Tinto</span></span>
+                <span class="item-leader"></span><span class="item-price">$2.000</span>
+              </button>
+              <button class="item" data-name="Café americano" data-price="5000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Café americano</span></span>
+                <span class="item-leader"></span><span class="item-price">$5.000</span>
+              </button>
+              <button class="item" data-name="Expreso" data-price="5000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Expreso</span></span>
+                <span class="item-leader"></span><span class="item-price">$5.000</span>
+              </button>
+              <button class="item" data-name="Expreso doble" data-price="7000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Expreso doble</span></span>
+                <span class="item-leader"></span><span class="item-price">$7.000</span>
+              </button>
+              <button class="item" data-name="Capuchino" data-price="7000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Capuchino</span></span>
+                <span class="item-leader"></span><span class="item-price">$7.000</span>
+              </button>
+            </div>
+
+            <div class="bloque">
+              <h3>Jugos y limonadas</h3>
+              <button class="item" data-name="Jugo natural en agua" data-price="9000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Jugo natural en agua</span></span>
+                <span class="item-leader"></span><span class="item-price">$9.000</span>
+              </button>
+              <button class="item" data-name="Jugo natural en leche" data-price="10000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Jugo natural en leche</span></span>
+                <span class="item-leader"></span><span class="item-price">$10.000</span>
+              </button>
+              <button class="item" data-name="Limonada natural" data-price="9000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Limonada natural</span></span>
+                <span class="item-leader"></span><span class="item-price">$9.000</span>
+              </button>
+              <button class="item" data-name="Limonada cerezada" data-price="10000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Limonada cerezada</span></span>
+                <span class="item-leader"></span><span class="item-price">$10.000</span>
+              </button>
+              <button class="item" data-name="Limonada de coco" data-price="10000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Limonada de coco</span></span>
+                <span class="item-leader"></span><span class="item-price">$10.000</span>
+              </button>
+            </div>
+
+            <div class="bloque">
+              <h3>Sodificadas</h3>
+              <button class="item" data-name="Sodificada de frutos amarillos" data-price="15000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Frutos amarillos</span></span>
+                <span class="item-leader"></span><span class="item-price">$15.000</span>
+              </button>
+              <button class="item" data-name="Sodificada de frutos rojos" data-price="15000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Frutos rojos</span></span>
+                <span class="item-leader"></span><span class="item-price">$15.000</span>
+              </button>
+            </div>
+
+            <div class="bloque">
+              <h3>Cervezas</h3>
+              <button class="item" data-name="Cerveza nacional" data-price="6000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Nacional</span></span>
+                <span class="item-leader"></span><span class="item-price">$6.000</span>
+              </button>
+              <button class="item" data-name="Club Colombia" data-price="7000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Club Colombia</span></span>
+                <span class="item-leader"></span><span class="item-price">$7.000</span>
+              </button>
+              <button class="item" data-name="Heineken" data-price="12000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Heineken</span></span>
+                <span class="item-leader"></span><span class="item-price">$12.000</span>
+              </button>
+              <button class="item" data-name="Corona 330 ml" data-price="12000">
+                <span class="item-qty" aria-hidden="true">0</span>
+                <span><span class="item-name">Corona 330 ml</span></span>
+                <span class="item-leader"></span><span class="item-price">$12.000</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="nota">Carta de la sede Centro, tomada de su menú actual. Precios en pesos.</p>
+      </div>
+
+      <!-- ---------- Vía Nariño ---------- -->
+      <div class="panel" id="panel-narino" role="tabpanel" aria-labelledby="tab-narino" hidden>
+        <div class="bloques">
+          <div class="bloque">
+            <h3>Pizzas</h3>
+            <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+              <span class="item-name">Pizza de la casa</span>
+              <span class="item-desc">Masa madurada, salsa de la casa y queso</span>
+            </div>
+            <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+              <span class="item-name">Pizza de ciruela y tocineta</span>
+              <span class="item-desc">La que la gente repite</span>
+            </div>
+            <div style="padding:12px 0">
+              <span class="item-name">Carta de pizzería</span>
+              <span class="item-desc">Entera o por porción. Pídela por WhatsApp</span>
+            </div>
+          </div>
+
+          <div class="bloque">
+            <h3>Hamburguesas</h3>
+            <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+              <span class="item-name">Triple Bandida</span>
+              <span class="item-desc">Tres carnes, queso derretido y vegetales frescos</span>
+            </div>
+            <div style="padding:12px 0">
+              <span class="item-name">Hamburguesa clásica</span>
+              <span class="item-desc">En happy hour, lunes a viernes de 4 a 7 pm</span>
+            </div>
+          </div>
+
+          <div class="bloque">
+            <h3>Lasañas y pastas</h3>
+            <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+              <span class="item-name">Lasaña marinera</span>
+              <span class="item-desc">Cremosa, gratinada y con mariscos</span>
+            </div>
+            <div style="padding:12px 0">
+              <span class="item-name">Pastas de la casa</span>
+              <span class="item-desc">Pregunta por las del día</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="nota">En Vía Nariño la carta de pizzería y los precios se confirman por WhatsApp. Esta sección se completa con su menú.</p>
+
+        <div class="actions" style="margin-top:24px">
+          <a class="btn btn-orange" href="https://wa.me/573115549537?text=Hola%2C%20me%20pasan%20la%20carta%20de%20la%20sede%20V%C3%ADa%20Nari%C3%B1o" target="_blank" rel="noopener noreferrer">Pedir la carta</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="banda">
+    <img src="img/detalle.jpg" alt="Detalle de la lasaña gratinada" width="900" height="900" loading="lazy">
+    <div class="banda-txt">
+      <b>Hecha en casa</b>
+      <span>Nada de vitrina: se cocina acá.</span>
+    </div>
+  </div>
+
+  <section class="sedes" id="sedes">
+    <div class="wrap">
+      <span class="kicker">Sedes</span>
+      <h2>Dos cocinas,<br>un mismo sabor</h2>
+
+      <div class="sede-grid">
+        <article class="sede">
+          <span class="sede-tag">Condominio Los Ángeles</span>
+          <h3>Vía Nariño</h3>
+          <address>
+            Local 3 · Cra. 24 #6-21<br>
+            Girardot
+          </address>
+          <dl>
+            <div><dt>Horario</dt><dd>3:00 pm – 11:00 pm</dd></div>
+            <div><dt>Días</dt><dd>Todos</dd></div>
+            <div><dt>Domicilio</dt><dd>Gratis</dd></div>
+          </dl>
+          <a class="btn btn-orange" href="https://wa.me/573115549537?text=Hola%2C%20quiero%20pedir%20a%20la%20sede%20de%20V%C3%ADa%20Nari%C3%B1o" target="_blank" rel="noopener noreferrer">Pedir a Vía Nariño</a>
+        </article>
+
+        <article class="sede">
+          <span class="sede-tag">Frente al parque</span>
+          <h3>Centro</h3>
+          <address>
+            Parque Bolívar<br>
+            Girardot
+          </address>
+          <dl>
+            <div><dt>Horario</dt><dd>Desde 7:30 am</dd></div>
+            <div><dt>Días</dt><dd>Todos</dd></div>
+            <div><dt>Domicilio</dt><dd>Gratis</dd></div>
+          </dl>
+          <a class="btn btn-orange" href="https://wa.me/573118913696?text=Hola%2C%20quiero%20pedir%20a%20la%20sede%20del%20Centro" target="_blank" rel="noopener noreferrer">Pedir al Centro</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="happy">
+    <div class="wrap happy-grid">
+      <div>
+        <span class="kicker" style="color:#fff">Happy hour</span>
+        <h2>Hamburguesa clásica<br>4 a 7 pm</h2>
+        <p>Lunes a viernes. Para comer acá o pedir a domicilio.</p>
+      </div>
+      <a class="btn" href="https://wa.me/573115549537?text=Hola%2C%20quiero%20aprovechar%20el%20happy%20hour" target="_blank" rel="noopener noreferrer">Quiero la mía</a>
+    </div>
+  </section>
+
+  <section class="pasos" id="pedir">
+    <div class="wrap">
+      <span class="kicker">Cómo pedir</span>
+      <h2 style="font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(34px,5vw,64px);line-height:.88;margin-top:14px">Tres pasos<br>y ya</h2>
+
+      <div class="pasos-grid">
+        <div class="paso">
+          <b>Elige la sede</b>
+          <p>La que te quede más cerca. El pedido le llega directo a esa cocina.</p>
+        </div>
+        <div class="paso">
+          <b>Escribe</b>
+          <p>Dinos qué quieres y la dirección. Te confirmamos el tiempo al momento.</p>
+        </div>
+        <div class="paso">
+          <b>Llega gratis</b>
+          <p>Domicilio sin costo en Girardot, o recoges en el local.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="orderbar" id="orderbar" aria-live="polite">
+  <div class="obar-main">
+    <div class="osum">
+      <b id="ototal">$0</b>
+      <span id="ocount">Sede Centro · sin productos</span>
+    </div>
+    <button class="otoggle" id="otoggle" type="button">Ver pedido</button>
+    <a class="btn btn-orange" id="osend" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" style="opacity:.45">Pedir</a>
+  </div>
+  <div class="olines" id="olines"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <img src="img/logo.jpg" alt="">
+        <b>El Guacal</b>
+      </div>
+      <div class="foot-links">
+        <a href="https://wa.me/573115549537" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/elguacalautenticapizza/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/elguacalpizza/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="#inicio">Volver arriba</a>
+      </div>
+    </div>
+    <div class="credit">
+      <span>Maqueta de propuesta · Santiago Díaz</span>
+      <span>Carta completa pendiente</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* ---------- Entrada ---------- */
+  var intro = document.getElementById('intro');
+  if (intro) {
+    var yaVisto = false;
+    try { yaVisto = sessionStorage.getItem('guacal-intro') === '1'; } catch (e) {}
+
+    function cerrar() {
+      intro.classList.add('is-done');
+      try { sessionStorage.setItem('guacal-intro', '1'); } catch (e) {}
+    }
+
+    if (yaVisto) {
+      intro.style.display = 'none';
+    } else {
+      setTimeout(cerrar, 1700);
+      intro.addEventListener('click', cerrar);
+    }
+  }
+
+  /* ---------- Pestañas de sede ---------- */
+  var tabs = [document.getElementById('tab-centro'), document.getElementById('tab-narino')];
+  var panels = [document.getElementById('panel-centro'), document.getElementById('panel-narino')];
+
+  function activar(i) {
+    tabs.forEach(function (t, k) {
+      t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+    });
+    panels.forEach(function (p, k) {
+      p.hidden = k !== i;
+    });
+  }
+
+  tabs.forEach(function (t, i) {
+    if (!t) return;
+    t.addEventListener('click', function () { activar(i); });
+  });
+
+  /* ---------- Pedido ---------- */
+  var PHONE = '573118913696';
+  var price = {};
+  var qty = {};
+
+  var bar = document.getElementById('orderbar');
+  var totalEl = document.getElementById('ototal');
+  var countEl = document.getElementById('ocount');
+  var linesEl = document.getElementById('olines');
+  var sendBtn = document.getElementById('osend');
+  var toggleBtn = document.getElementById('otoggle');
+
+  function money(n) { return '$' + n.toLocaleString('es-CO'); }
+
+  function buildUrl() {
+    var total = 0;
+    var lines = ['Hola, quiero hacer este pedido en El Guacal (sede Centro):', ''];
+
+    Object.keys(qty).forEach(function (name) {
+      var q = qty[name];
+      if (!q) return;
+      total += price[name] * q;
+      lines.push('• ' + q + ' x ' + name + ' — ' + money(price[name] * q));
+    });
+
+    lines.push('');
+    lines.push('Total: ' + money(total));
+    lines.push('');
+    lines.push('¿Me confirman disponibilidad y tiempo de entrega?');
+
+    return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function render() {
+    var total = 0;
+    var count = 0;
+    var html = '';
+
+    Object.keys(qty).forEach(function (name) {
+      var q = qty[name];
+      if (!q) return;
+      var p = price[name] * q;
+      total += p;
+      count += q;
+      html += '<div class="oline">'
+        + '<span class="oname">' + name + '</span>'
+        + '<span class="qty">'
+        + '<button type="button" data-step="-1" data-name="' + name + '" aria-label="Quitar uno de ' + name + '">−</button>'
+        + '<span>' + q + '</span>'
+        + '<button type="button" data-step="1" data-name="' + name + '" aria-label="Agregar uno de ' + name + '">+</button>'
+        + '</span>'
+        + '<span class="oprice">' + money(p) + '</span>'
+        + '</div>';
+    });
+
+    linesEl.innerHTML = html;
+    totalEl.textContent = money(total);
+    countEl.textContent = count === 0
+      ? 'Sede Centro · sin productos'
+      : 'Sede Centro · ' + count + (count === 1 ? ' producto' : ' productos');
+
+    sendBtn.href = count === 0 ? '#' : buildUrl();
+    sendBtn.setAttribute('aria-disabled', count === 0 ? 'true' : 'false');
+    sendBtn.style.opacity = count === 0 ? '.45' : '1';
+    sendBtn.style.pointerEvents = count === 0 ? 'none' : 'auto';
+
+    bar.classList.toggle('is-on', count > 0);
+    if (count === 0) bar.classList.remove('is-open');
+  }
+
+  function badges() {
+    Array.prototype.forEach.call(document.querySelectorAll('.item'), function (el) {
+      var q = qty[el.dataset.name] || 0;
+      el.dataset.qty = q > 9 ? '9' : String(q);
+      var b = el.querySelector('.item-qty');
+      if (b) b.textContent = q > 9 ? '9+' : String(q);
+      el.setAttribute('aria-pressed', q > 0 ? 'true' : 'false');
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.item'), function (el) {
+    price[el.dataset.name] = Number(el.dataset.price);
+    qty[el.dataset.name] = 0;
+    el.addEventListener('click', function () {
+      qty[el.dataset.name] += 1;
+      badges();
+      render();
+    });
+  });
+
+  linesEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-step]');
+    if (!btn) return;
+    var n = btn.dataset.name;
+    qty[n] = Math.max(0, qty[n] + Number(btn.dataset.step));
+    badges();
+    render();
+  });
+
+  toggleBtn.addEventListener('click', function () {
+    bar.classList.toggle('is-open');
+    toggleBtn.textContent = bar.classList.contains('is-open') ? 'Ocultar' : 'Ver pedido';
+  });
+
+  sendBtn.addEventListener('click', function (e) {
+    if (sendBtn.getAttribute('aria-disabled') === 'true') e.preventDefault();
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
