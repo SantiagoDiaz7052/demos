@@ -395,6 +395,14 @@ html.js .hero:not(.is-landed) .hero__logo-wrap{opacity:0;transform:scale(1.07)}
 }
 html.js .hero:not(.is-landed) .hero__tagline{opacity:0;transform:translateY(10px)}
 .hero.is-landed .hero__tagline{opacity:1;transform:none;transition-delay:.62s}
+.hero__cta-wrap{
+  pointer-events:auto;
+  margin-top:clamp(18px, 2.7vh, 30px);
+  transition:opacity 1s var(--ease-reveal), transform 1s var(--ease-reveal);
+}
+html.js .hero:not(.is-landed) .hero__cta-wrap{opacity:0;transform:translateY(10px)}
+.hero.is-landed .hero__cta-wrap{opacity:1;transform:none;transition-delay:.74s}
+.btn.hero__cta{padding:15px 30px;font-size:clamp(.86rem, 1vw, 1.04rem)}
 
 /* columnas laterales */
 .hero__col{
@@ -528,6 +536,8 @@ html.js .hero:not(.is-landed) .hero__col--right .hero__sig{opacity:0;transform:r
   .hero__center{padding-top:5.5vh}
   .hero__logo{width:min(90vw, calc(44vh * 1.72), 720px)}
   .hero__tagline{font-size:clamp(10.5px, 2.85vw, 13px);letter-spacing:.27em;padding-left:.27em}
+  .hero__cta-wrap{margin-top:15px}
+  .btn.hero__cta{padding:12px 20px;font-size:clamp(.74rem, 3vw, .95rem)}
   .nav{padding:20px 22px}
   .nav__mark svg{height:36px}
   .nav__word{font-size:14px}
@@ -572,9 +582,11 @@ html.js .reveal.is-in{opacity:1;transform:none}
 .btn:active{transform:scale(.98)}
 .btn--outline{border:1.5px solid currentColor;color:var(--bone);background:transparent}
 .btn--navy{background:var(--navy);color:var(--bone);box-shadow:0 14px 28px rgba(11,23,54,.20)}
+.btn--gold{background:var(--gold);color:var(--ink-deep);box-shadow:0 14px 26px rgba(11,23,54,.16)}
 @media (hover:hover) and (pointer:fine){
   .btn--outline:hover{background:var(--gold);border-color:var(--gold);color:var(--ink-deep)}
   .btn--navy:hover{background:var(--blue)}
+  .btn--gold:hover{background:#ffd84d}
 }
 .btn:focus-visible{outline-color:currentColor;outline-offset:4px}
 
@@ -852,7 +864,13 @@ html:not(.js) .deck__card:not(:first-child){display:none}
   aspect-ratio:5 / 5.6;
   perspective:1500px;
   border-radius:6px;
+  padding:0;
+  margin:0;
+  border:0;
+  background:none;
   text-align:left;
+  cursor:pointer;
+  user-select:none;
   transition:transform .22s var(--ease-ui);
   -webkit-tap-highlight-color:transparent;
 }
@@ -1040,6 +1058,32 @@ html:not(.js) .deck__card:not(:first-child){display:none}
   line-height:1.42;
   color:rgba(244,239,230,.68);
 }
+.price-card__cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  align-self:flex-start;
+  margin-top:12px;
+  padding:10px 17px;
+  border-radius:999px;
+  background:var(--gold);
+  color:var(--ink-deep);
+  font-family:var(--font-display);
+  font-weight:800;
+  font-variation-settings:'wdth' 110, 'wght' 800;
+  font-size:clamp(.72rem, .82vw, .84rem);
+  line-height:1;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  text-decoration:none;
+  transition:background-color .2s ease, transform .16s var(--ease-ui);
+}
+.price-card:not(.is-flipped) .price-card__cta{pointer-events:none}
+@media (hover:hover) and (pointer:fine){
+  .price-card__cta:hover{background:#ffd84d}
+}
+.price-card__cta:active{transform:scale(.97)}
+.price-card__cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* Sede Melgar */
 .melgar{
@@ -1066,6 +1110,7 @@ html:not(.js) .deck__card:not(:first-child){display:none}
   color:var(--gold);
 }
 .melgar__sub{margin:0;font-size:.94rem;line-height:1.45;color:rgba(244,239,230,.76)}
+.btn.melgar__cta{margin-top:16px;padding:11px 22px;font-size:.82rem;box-shadow:none}
 .melgar__grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:18px}
 .melgar__item{border-left:1px solid rgba(244,239,230,.24);padding-left:16px}
 .melgar__item b{
@@ -1407,6 +1452,7 @@ body.menu-open .menu-link:nth-child(6){transition-delay:.4s}
   .nav{transition:color .3s var(--ease-ui)}
   html.js .hero .hero__logo-wrap,
   html.js .hero .hero__tagline,
+  html.js .hero .hero__cta-wrap,
   html.js .hero .hero__col,
   html.js .hero .hero__phone,
   html.js .hero .ch,
@@ -1425,6 +1471,7 @@ body.menu-open .menu-link:nth-child(6){transition-delay:.4s}
 }
 html:not(.js) .hero__logo-wrap,
 html:not(.js) .hero__tagline,
+html:not(.js) .hero__cta-wrap,
 html:not(.js) .hero__col{opacity:1;transform:none}
 html:not(.js) .reveal{opacity:1;transform:none}
 </style>
@@ -1525,6 +1572,9 @@ html:not(.js) .reveal{opacity:1;transform:none}
         <img class="hero__logo" id="heroLogo" src="assets/logo-starline.webp" alt="Star Line — Club Deportivo de Patinaje" width="1376" height="800" draggable="false" fetchpriority="high">
       </div>
       <p class="hero__tagline">Club Deportivo de Patinaje</p>
+      <div class="hero__cta-wrap">
+        <a class="btn btn--gold hero__cta" href="https://wa.me/573108181793?text=Hola%2C%20quiero%20agendar%20la%20clase%20de%20prueba%20gratis%20de%20Star%20Line.%20Vengo%20desde%20la%20p%C3%A1gina%20web." target="_blank" rel="noopener">Agendar clase de prueba gratis</a>
+      </div>
     </div>
 
     <!-- Columna izquierda: tarjeta de video + texto -->
@@ -1652,7 +1702,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
       </div>
 
       <div class="price-grid">
-        <button class="price-card reveal" type="button" aria-expanded="false" aria-label="Grupo Iniciación, sede Girardot. Mensualidad 99.999 pesos, 4 veces por semana. Toca para ver detalles." style="--d:.05s">
+        <div class="price-card reveal" role="button" tabindex="0" aria-expanded="false" aria-label="Grupo Iniciación, sede Girardot. Mensualidad 99.999 pesos, 4 veces por semana. Toca para ver detalles." style="--d:.05s">
           <span class="price-card__inner">
             <span class="price-card__face price-card__front">
               <span class="price-card__photo"><img src="assets/img/card-iniciacion.webp" alt="" width="900" height="438" loading="lazy"></span>
@@ -1679,12 +1729,13 @@ html:not(.js) .reveal{opacity:1;transform:none}
                 <span class="price-card__row"><span>Inscripción anual</span><b>$50.000</b></span>
               </span>
               <span class="price-card__note">Incluye entrenamiento con profesores especializados según tu grupo y sede.</span>
+              <a class="price-card__cta" href="https://wa.me/573108181793?text=Hola%2C%20quiero%20inscribirme%20en%20el%20grupo%20de%20Iniciaci%C3%B3n%20%28sede%20Girardot%29%20de%20Star%20Line.%20Vengo%20desde%20la%20p%C3%A1gina%20web." target="_blank" rel="noopener">Quiero inscribirme</a>
               <span class="price-card__hint">Toca para volver</span>
             </span>
           </span>
-        </button>
+        </div>
 
-        <button class="price-card reveal" type="button" aria-expanded="false" aria-label="Grupo Intermedio, sede Girardot. Mensualidad 99.999 pesos, 6 días por semana. Toca para ver detalles." style="--d:.12s">
+        <div class="price-card reveal" role="button" tabindex="0" aria-expanded="false" aria-label="Grupo Intermedio, sede Girardot. Mensualidad 99.999 pesos, 6 días por semana. Toca para ver detalles." style="--d:.12s">
           <span class="price-card__inner">
             <span class="price-card__face price-card__front">
               <span class="price-card__photo"><img src="assets/img/card-intermedio.webp" alt="" width="900" height="445" loading="lazy"></span>
@@ -1711,12 +1762,13 @@ html:not(.js) .reveal{opacity:1;transform:none}
                 <span class="price-card__row"><span>Inscripción anual</span><b>$50.000</b></span>
               </span>
               <span class="price-card__note">Incluye entrenamiento con profesores especializados según tu grupo y sede.</span>
+              <a class="price-card__cta" href="https://wa.me/573108181793?text=Hola%2C%20quiero%20inscribirme%20en%20el%20grupo%20de%20Intermedio%20%28sede%20Girardot%29%20de%20Star%20Line.%20Vengo%20desde%20la%20p%C3%A1gina%20web." target="_blank" rel="noopener">Quiero inscribirme</a>
               <span class="price-card__hint">Toca para volver</span>
             </span>
           </span>
-        </button>
+        </div>
 
-        <button class="price-card reveal" type="button" aria-expanded="false" aria-label="Grupo Avanzado, sede Girardot. Mensualidad 110.000 pesos, 8 jornadas por semana. Toca para ver detalles." style="--d:.19s">
+        <div class="price-card reveal" role="button" tabindex="0" aria-expanded="false" aria-label="Grupo Avanzado, sede Girardot. Mensualidad 110.000 pesos, 8 jornadas por semana. Toca para ver detalles." style="--d:.19s">
           <span class="price-card__inner">
             <span class="price-card__face price-card__front">
               <span class="price-card__photo"><img src="assets/img/card-avanzado.webp" alt="" width="900" height="429" loading="lazy"></span>
@@ -1743,10 +1795,11 @@ html:not(.js) .reveal{opacity:1;transform:none}
                 <span class="price-card__row"><span>Inscripción anual</span><b>$50.000</b></span>
               </span>
               <span class="price-card__note">Incluye entrenamiento con profesores especializados según tu grupo y sede.</span>
+              <a class="price-card__cta" href="https://wa.me/573108181793?text=Hola%2C%20quiero%20inscribirme%20en%20el%20grupo%20de%20Avanzado%20%28sede%20Girardot%29%20de%20Star%20Line.%20Vengo%20desde%20la%20p%C3%A1gina%20web." target="_blank" rel="noopener">Quiero inscribirme</a>
               <span class="price-card__hint">Toca para volver</span>
             </span>
           </span>
-        </button>
+        </div>
       </div>
 
       <!-- Sede Melgar -->
@@ -1754,6 +1807,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
         <div>
           <h3 class="melgar__title">Sede Melgar</h3>
           <p class="melgar__sub">Grupo único · Escuela · Matrícula: $50.000</p>
+          <a class="btn btn--gold melgar__cta" href="https://wa.me/573108181793?text=Hola%2C%20quiero%20inscribirme%20en%20el%20grupo%20de%20Melgar%20de%20Star%20Line.%20Vengo%20desde%20la%20p%C3%A1gina%20web." target="_blank" rel="noopener">Quiero inscribirme</a>
         </div>
         <div class="melgar__grid">
           <div class="melgar__item">
@@ -1813,7 +1867,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
 
       <!-- CTA WhatsApp -->
       <div class="prices-cta reveal" style="--d:.06s">
-        <a class="btn btn--navy btn--cta" href="https://wa.me/573108181793?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20Star%20Line." target="_blank" rel="noopener">Quiero saber más</a>
+        <a class="btn btn--navy btn--cta" href="https://wa.me/573108181793?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20Star%20Line.%20Vengo%20desde%20la%20p%C3%A1gina%20web." target="_blank" rel="noopener">Quiero saber más</a>
         <small>Respuesta directa por WhatsApp · +57 310 818 1793</small>
       </div>
     </div>
@@ -1836,7 +1890,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
         <div class="footer-meta">
           <span>Club Deportivo de Patinaje · Girardot y Melgar</span>
           <span><a href="https://www.instagram.com/club_star_line_patinaje/" target="_blank" rel="noopener">Instagram · @club_star_line_patinaje</a></span>
-          <span><a href="https://wa.me/573108181793?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Star%20Line." target="_blank" rel="noopener">WhatsApp · +57 310 818 1793</a></span>
+          <span><a href="https://wa.me/573108181793?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Star%20Line.%20Vengo%20desde%20la%20p%C3%A1gina%20web." target="_blank" rel="noopener">WhatsApp · +57 310 818 1793</a></span>
         </div>
       </div>
       <div class="footer-bottom">
@@ -1856,7 +1910,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
     <a class="menu-link" href="#logros"><span class="menu-link__lift">Logros</span><i aria-hidden="true"></i></a>
     <a class="menu-link" href="#precios"><span class="menu-link__lift">Precios y horarios</span><i aria-hidden="true"></i></a>
     <a class="menu-link" href="https://www.instagram.com/club_star_line_patinaje/" target="_blank" rel="noopener"><span class="menu-link__lift">Instagram</span><i aria-hidden="true"></i></a>
-    <a class="menu-link" href="https://wa.me/573108181793?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Star%20Line." target="_blank" rel="noopener"><span class="menu-link__lift">Escríbenos</span><i aria-hidden="true"></i></a>
+    <a class="menu-link" href="https://wa.me/573108181793?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Star%20Line.%20Vengo%20desde%20la%20p%C3%A1gina%20web." target="_blank" rel="noopener"><span class="menu-link__lift">Escríbenos</span><i aria-hidden="true"></i></a>
     <a class="menu-link menu-link--small" href="#hero"><span class="menu-link__lift">Inicio</span><i aria-hidden="true"></i></a>
   </nav>
   <div class="menu__foot">
@@ -2266,10 +2320,25 @@ html:not(.js) .reveal{opacity:1;transform:none}
      Tarjetas de precios: volteo
      ------------------------------------------------------------------ */
   Array.prototype.forEach.call(doc.querySelectorAll('.price-card'), function (btn) {
-    btn.addEventListener('click', function () {
+    var links = Array.prototype.slice.call(btn.querySelectorAll('.price-card__cta'));
+    function syncTabs(flipped) {
+      links.forEach(function (a) { a.tabIndex = flipped ? 0 : -1; });
+    }
+    function toggle(ev) {
+      if (ev && ev.target && ev.target.closest && ev.target.closest('.price-card__cta')) return;
       var flipped = btn.classList.toggle('is-flipped');
       btn.setAttribute('aria-expanded', String(flipped));
+      syncTabs(flipped);
+    }
+    btn.addEventListener('click', toggle);
+    btn.addEventListener('keydown', function (ev) {
+      if (ev.target !== btn) return;
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        toggle(ev);
+      }
     });
+    syncTabs(false);
   });
 
   /* ------------------------------------------------------------------
