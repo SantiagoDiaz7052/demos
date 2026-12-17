@@ -4,30 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Star Line — Club Deportivo de Patinaje | Girardot y Melgar</title>
-<meta name="description" content="Star Line, escuela y club de patinaje en Girardot y Melgar. Iniciación, intermedio y avanzado. Clase de prueba gratis.">
+<meta name="description" content="Star Line, club de patinaje en Girardot y Melgar. Desde 2013 formando deportistas. Iniciación, intermedio y avanzado. Precios, horarios e inscripción.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0a0f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 64'%3E%3Crect width='72' height='64' rx='12' fill='%230a3a8c'/%3E%3Cpolygon points='36,6 40.8,20.07 55.87,20.89 44.32,29.03 48.52,43.61 36,35.8 23.48,43.61 27.68,29.03 16.13,20.89 31.2,20.07' fill='%23ffc81f'/%3E%3Cpath d='M8 49 C 22 44 45 46 64 55' fill='none' stroke='%23ffc81f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,100..900&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600;700&family=Mr+Dafoe&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 <style>
 /* ==========================================================================
-   STAR LINE — landing (réplica de sistema: jjettas.com)
-   Flujo: loader → video intro → hero.
-   Tipografía: Archivo Black (display) · Instrument Sans (texto) · IBM Plex Mono (micro) · Mr Dafoe (firma)
+   STAR LINE — landing + historia + logros + precios
+   Sistema tomado de jjettas.com y adaptado a Star Line.
+   Display: Anybody (wdth 150, wght 900) · Texto: Instrument Sans · Micro: IBM Plex Mono · Firma: Mr Dafoe
    ========================================================================== */
 
 :root{
-  --ink:#0b0a0f;
-  --ink-deep:#171220;
-  --bone:#f4efe6;
-  --sand:#d3c8ba;
-  --surface:#c9bda9;
-  --cta:#eeac1a;
+  --ink:#0b0a0f;            /* fondo loader / intro */
+  --ink-deep:#0b1736;       /* tinta navy de marca */
+  --navy:#081431;
   --blue:#0a3a8c;
+  --blue-mid:#134eb4;
   --gold:#ffc81f;
+  --gold-deep:#f2b01e;
+  --bone:#f4efe6;
+  --paper:#e9e5df;
+  --sand:#d3c8ba;
+  --cream:#f8f4ed;
+  --cta:#eeac1a;
 
   --ease-editorial:cubic-bezier(.65,.05,.36,1);
   --ease-ui:cubic-bezier(.4,0,.2,1);
@@ -39,7 +43,7 @@
   --hero-m:clamp(11px, calc(var(--vu) * 14 / 14.4), 22px);
   --pad-x:calc(var(--page-x) + clamp(22px, 5.4vw, 86px));
 
-  --font-display:'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --font-display:'Anybody', 'Arial Black', Impact, sans-serif;
   --font-body:'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-sig:'Mr Dafoe', 'Segoe Script', cursive;
@@ -49,13 +53,12 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html,body{height:100%}
-html{overflow-x:clip;background:var(--sand);-webkit-text-size-adjust:100%}
+html{overflow-x:clip;background:var(--paper);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  overflow:hidden;
-  overscroll-behavior:none;
-  background:var(--sand);
+  min-height:100%;
+  overflow-x:clip;
+  background:transparent;
   color:var(--ink-deep);
   font-family:var(--font-body);
   font-size:16px;
@@ -64,6 +67,9 @@ body{
   -moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
 }
+html.js body[data-stage="loading"],
+html.js body[data-stage="intro"]{overflow:hidden;height:100vh}
+html.js body.menu-open{overflow:hidden}
 img,video,svg{display:block}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -71,6 +77,92 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
 body.menu-open :focus-visible,body[data-stage="intro"] :focus-visible{outline-color:var(--bone)}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+::selection{background:var(--gold);color:var(--ink-deep)}
+
+/* utilidades de display */
+.display{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-variation-settings:'wdth' 150, 'wght' 900;
+  text-transform:uppercase;
+  line-height:.9;
+  letter-spacing:-.012em;
+}
+.text-gold{color:var(--gold)}
+
+/* ==========================================================================
+   0. FONDO FIJO (textura + palabras gigantes en movimiento)
+   ========================================================================== */
+.site-bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+  background:var(--paper);
+}
+.site-bg__base{
+  position:absolute;inset:0;
+  background:radial-gradient(120% 95% at 50% 28%, #f1ede8 0%, #e8e3dd 55%, #ddd6cd 100%);
+}
+.site-bg__marquees{
+  position:absolute;
+  left:0;right:0;
+  top:calc(8.33% - 6vh);
+  display:flex;
+  flex-direction:column;
+  will-change:transform;
+}
+.site-bg__marquee{
+  flex:0 0 55vh;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+.bg-track{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:8vw;
+  width:max-content;
+  padding-inline:4vw;
+  animation:bg-marquee-left 90s linear infinite;
+  will-change:transform;
+}
+.bg-track--reverse{animation:bg-marquee-right 90s linear infinite}
+@keyframes bg-marquee-left{0%{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes bg-marquee-right{0%{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.bg-word{
+  flex:none;
+  display:flex;
+  align-items:center;
+  height:55vh;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-variation-settings:'wdth' 150, 'wght' 900;
+  font-size:70vh;
+  line-height:1;
+  letter-spacing:-.012em;
+  color:var(--ink-deep);
+  opacity:.14;
+  filter:blur(1px);
+  white-space:nowrap;
+  user-select:none;
+}
+.site-bg__pebble{
+  position:absolute;inset:0;
+  background:url("assets/pebble.png") 0 0 / 256px 256px repeat;
+  mix-blend-mode:soft-light;
+  opacity:.9;
+}
+.site-bg__light{
+  position:absolute;inset:0;
+  background:radial-gradient(62% 52% at 50% 34%, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 72%);
+  mix-blend-mode:soft-light;
+  opacity:.85;
+  pointer-events:none;
+}
+html.js body:not([data-stage="hero"]) .bg-track{animation-play-state:paused}
 
 /* ==========================================================================
    1. LOADER
@@ -161,7 +253,7 @@ html:not(.js) .intro{display:none}
   left:clamp(16px, 4vw, 44px);
   bottom:18px;
   z-index:3;
-  padding:10px 10px;
+  padding:10px;
   font-family:var(--font-mono);
   font-weight:500;
   font-size:11px;
@@ -176,86 +268,20 @@ html:not(.js) .intro{display:none}
 .intro__skip:focus-visible{outline-color:var(--bone)}
 
 /* ==========================================================================
-   3. HERO / LANDING
+   3. HERO (primera vista)
    ========================================================================== */
+main{position:relative;z-index:1}
 .hero{
   position:relative;
   width:100%;
   height:100vh;
   height:100svh;
-  min-height:520px;
+  min-height:540px;
   overflow:hidden;
-  isolation:isolate;
-  background:var(--sand);
   color:var(--ink-deep);
 }
 
-/* --- capas de fondo --- */
-.hero__bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--sand)}
-.hero__base{position:absolute;inset:0;background:radial-gradient(115% 95% at 50% 34%, #ded6ca 0%, #d4c9bc 56%, #c7baa9 100%)}
-.hero__pebble{
-  position:absolute;inset:0;
-  background:url("assets/pebble.png") 0 0 / 210px 210px repeat;
-  mix-blend-mode:soft-light;
-  opacity:.6;
-}
-.hero__marquees{
-  position:absolute;
-  left:0;right:0;
-  top:calc(8.33% - 6vh);
-  display:flex;
-  flex-direction:column;
-  will-change:transform;
-}
-.hero__marquee{
-  flex:0 0 55vh;
-  display:flex;
-  align-items:center;
-  overflow:hidden;
-}
-.bg-track{
-  display:flex;
-  flex-wrap:nowrap;
-  align-items:center;
-  gap:8vw;
-  width:max-content;
-  padding-inline:4vw;
-  animation:bg-marquee-left 90s linear infinite;
-  will-change:transform;
-}
-.bg-track--reverse{animation:bg-marquee-right 90s linear infinite}
-@keyframes bg-marquee-left{0%{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@keyframes bg-marquee-right{0%{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
-.bg-word{
-  flex:none;
-  display:flex;
-  align-items:center;
-  height:55vh;
-  font-family:var(--font-display);
-  font-weight:400;
-  font-size:75vh;
-  line-height:1;
-  letter-spacing:-.015em;
-  color:var(--ink-deep);
-  opacity:.135;
-  filter:blur(1px);
-  white-space:nowrap;
-  user-select:none;
-}
-.hero__light{
-  position:absolute;
-  inset:0;
-  background:radial-gradient(62% 52% at 50% 38%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 72%);
-  mix-blend-mode:soft-light;
-  opacity:.9;
-  pointer-events:none;
-}
-html.js .hero:not(.is-landed) .bg-track{animation-play-state:paused}
-.hero.no-anim *,
-.hero.no-anim *::before,
-.hero.no-anim *::after{transition:none!important}
-
-/* --- navegación superior --- */
+/* navegación fija */
 .nav{
   position:fixed;
   inset:0 0 auto 0;
@@ -268,10 +294,29 @@ html.js .hero:not(.is-landed) .bg-track{animation-play-state:paused}
   color:var(--nav-color, var(--ink-deep));
   opacity:0;
   visibility:hidden;
-  transition:color .3s var(--ease-ui), opacity .9s ease, visibility .9s;
+  transition:color .3s var(--ease-ui), opacity .9s ease, visibility .9s, background-color .3s var(--ease-ui);
+}
+.nav::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:var(--nav-bg, rgba(233,229,223,.82));
+  border-bottom:1px solid rgba(11,23,54,.08);
+  opacity:0;
+  transition:opacity .35s ease, background-color .3s var(--ease-ui);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  pointer-events:none;
 }
 html:not(.js) .nav{opacity:1;visibility:visible}
 body[data-stage="hero"] .nav{opacity:1;visibility:visible;pointer-events:none}
+body.is-scrolled .nav::before{opacity:1}
+body[data-nav-tone="bone"]{--nav-bg:rgba(8,20,49,.78);--nav-line:rgba(244,239,230,.12)}
+body[data-nav-tone="bone"] .nav{--nav-color:var(--bone)}
+body[data-nav-tone="bone"] .nav::before{border-bottom-color:rgba(244,239,230,.12)}
+body.menu-open .nav{--nav-color:var(--bone)}
+body.menu-open .nav::before{opacity:0}
 @media (prefers-reduced-motion: reduce){ .nav{transition:color .3s var(--ease-ui)} }
 .nav > *{pointer-events:auto}
 .nav__mark{display:block;color:inherit;transition:transform .3s ease-out}
@@ -284,8 +329,9 @@ body[data-stage="hero"] .nav{opacity:1;visibility:visible;pointer-events:none}
   left:50%;top:50%;
   translate:-50% -50%;
   font-family:var(--font-display);
-  font-weight:400;
-  font-size:clamp(17px, 1.45vw, 24px);
+  font-weight:900;
+  font-variation-settings:'wdth' 150, 'wght' 900;
+  font-size:clamp(14px, 1.02vw, 18px);
   line-height:1;
   letter-spacing:.085em;
   padding-left:.085em;
@@ -301,14 +347,11 @@ body[data-stage="hero"] .nav{opacity:1;visibility:visible;pointer-events:none}
 }
 .nav__burger svg{width:30px;height:auto;overflow:visible}
 .nav__burger .bar{fill:currentColor;transform-box:fill-box;transform-origin:center;transition:transform .32s var(--ease-ui)}
-.nav__burger .bar--top{translate:0 0}
-.nav__burger .bar--bot{translate:0 0}
 body.menu-open .nav__burger .bar--top{transform:translateY(4.45px) rotate(45deg)}
 body.menu-open .nav__burger .bar--bot{transform:translateY(-4.45px) rotate(-45deg)}
 .nav__burger:focus-visible{outline-color:currentColor}
-body.menu-open .nav{--nav-color:var(--bone)}
 
-/* --- centro: logo + lema --- */
+/* centro: logo + lema */
 .hero__center{
   position:absolute;
   inset:0;
@@ -353,7 +396,7 @@ html.js .hero:not(.is-landed) .hero__logo-wrap{opacity:0;transform:scale(1.07)}
 html.js .hero:not(.is-landed) .hero__tagline{opacity:0;transform:translateY(10px)}
 .hero.is-landed .hero__tagline{opacity:1;transform:none;transition-delay:.62s}
 
-/* --- columnas laterales (escritorio) --- */
+/* columnas laterales */
 .hero__col{
   position:absolute;
   z-index:25;
@@ -385,26 +428,13 @@ html.js .hero:not(.is-landed) .hero__col--right{opacity:0;transform:translateX(3
 .hero__card3d{
   position:relative;
   width:100%;height:100%;
-  translate:0 0;
   transform:translateZ(var(--tz,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--scale,1));
   transition:transform .2s cubic-bezier(.22,1,.36,1);
   will-change:transform;
   filter:drop-shadow(0 calc(8px + 26px * var(--hover,0)) calc(16px + 34px * var(--hover,0)) rgba(0,0,0,calc(.28 + .32 * var(--hover,0))));
 }
-.hero__card-media{
-  position:relative;
-  width:100%;height:100%;
-  overflow:hidden;
-  border-radius:4%;
-  background:var(--ink);
-}
-.hero__card-video{
-  width:100%;height:100%;
-  object-fit:cover;
-  object-position:50% 48%;
-  border-radius:4%;
-  pointer-events:none;
-}
+.hero__card-media{position:relative;width:100%;height:100%;overflow:hidden;border-radius:4%;background:var(--ink)}
+.hero__card-video{width:100%;height:100%;object-fit:cover;object-position:50% 48%;border-radius:4%;pointer-events:none}
 .hero__card-shine{
   position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(102deg, transparent 36%, rgba(255,255,255,.28) 46%, rgba(255,255,255,.62) 50%, rgba(255,255,255,.28) 54%, transparent 64%);
@@ -442,7 +472,7 @@ html.js .hero:not(.is-landed) .hero__col--right{opacity:0;transform:translateX(3
 .ch{opacity:1;transition:opacity .5s linear}
 html.js .hero:not(.is-landed) .ch{opacity:0}
 
-/* firma (trazo azul) */
+/* firma */
 .hero__sig{
   font-family:var(--font-sig);
   font-weight:400;
@@ -460,7 +490,6 @@ html.js .hero:not(.is-landed) .ch{opacity:0}
 }
 html.js .hero:not(.is-landed) .hero__col--right .hero__sig{opacity:0;transform:rotate(-7deg) scale(.86)}
 
-/* --- fila móvil (tablet / teléfono) --- */
 .hero__phone{display:none}
 @media (max-width:1023px){
   .hero__col{display:none}
@@ -501,7 +530,7 @@ html.js .hero:not(.is-landed) .hero__col--right .hero__sig{opacity:0;transform:r
   .hero__tagline{font-size:clamp(10.5px, 2.85vw, 13px);letter-spacing:.27em;padding-left:.27em}
   .nav{padding:20px 22px}
   .nav__mark svg{height:36px}
-  .nav__word{font-size:15px}
+  .nav__word{font-size:14px}
 }
 @media (orientation:landscape) and (max-height:600px){
   .hero__phone{display:none}
@@ -512,7 +541,676 @@ html.js .hero:not(.is-landed) .hero__col--right .hero__sig{opacity:0;transform:r
 }
 
 /* ==========================================================================
-   4. BOTÓN DE SONIDO (fijo)
+   4. ESTRUCTURA DE SECCIONES
+   ========================================================================== */
+.wrap{width:100%;max-width:1440px;margin-inline:auto;padding-inline:clamp(22px, 5.4vw, 86px)}
+.block{position:relative;z-index:2;padding:clamp(70px, 8.6vw, 126px) 0;color:var(--bone);scroll-margin-top:72px}
+.block--blue{background:var(--blue)}
+.block--navy{background:var(--navy)}
+.block--gold{background:var(--gold);color:var(--ink-deep)}
+.block-gap{position:relative;z-index:1;height:clamp(42px, 6vw, 88px)}
+
+.reveal{will-change:opacity,transform}
+html.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .85s var(--ease-reveal), transform .85s var(--ease-reveal);transition-delay:var(--d, 0s)}
+html.js .reveal.is-in{opacity:1;transform:none}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:17px 34px;
+  border-radius:999px;
+  font-family:var(--font-display);
+  font-weight:800;
+  font-variation-settings:'wdth' 112, 'wght' 800;
+  font-size:clamp(.92rem, 1.08vw, 1.08rem);
+  line-height:1;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:transform .18s var(--ease-ui), background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn--outline{border:1.5px solid currentColor;color:var(--bone);background:transparent}
+.btn--navy{background:var(--navy);color:var(--bone);box-shadow:0 14px 28px rgba(11,23,54,.20)}
+@media (hover:hover) and (pointer:fine){
+  .btn--outline:hover{background:var(--gold);border-color:var(--gold);color:var(--ink-deep)}
+  .btn--navy:hover{background:var(--blue)}
+}
+.btn:focus-visible{outline-color:currentColor;outline-offset:4px}
+
+/* ==========================================================================
+   5. SECCIÓN 2 — QUIÉNES SOMOS
+   ========================================================================== */
+.history-grid{
+  display:grid;
+  grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);
+  gap:clamp(36px, 5vw, 88px);
+  align-items:center;
+}
+.photo-stack{
+  position:relative;
+  margin:0;
+  padding:20px 20px 0 0;
+  width:100%;
+  max-width:540px;
+}
+.photo-stack::before{
+  content:"";
+  position:absolute;
+  inset:0 0 26px 26px;
+  background:var(--gold);
+  transform:rotate(3.2deg);
+  z-index:0;
+}
+.photo-stack__frame{
+  position:relative;
+  z-index:1;
+  overflow:hidden;
+  border-radius:6px;
+  border:1px solid rgba(11,23,54,.28);
+  background:var(--navy);
+  box-shadow:0 34px 64px rgba(4,9,24,.34);
+  transform:rotate(-2.4deg);
+}
+.photo-stack__frame img{
+  width:100%;height:auto;display:block;
+  aspect-ratio:4 / 5;
+  object-fit:cover;
+  object-position:50% 55%;
+}
+.photo-stack figcaption{
+  position:relative;z-index:1;
+  margin-top:26px;
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:11px;
+  line-height:1.55;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(244,239,230,.68);
+}
+.history-title{
+  margin:0 0 clamp(18px, 2vw, 28px);
+  max-width:16ch;
+  font-size:clamp(2.25rem, 4.7vw, 4.8rem);
+  color:var(--bone);
+}
+.history-title .hl{color:var(--gold)}
+.history-copy p{
+  margin:0 0 1em;
+  max-width:54ch;
+  font-size:clamp(1rem, 1.16vw, 1.12rem);
+  line-height:1.62;
+  color:rgba(244,239,230,.87);
+}
+.history-quote{
+  margin:clamp(22px,2.6vw,34px) 0 clamp(24px,2.8vw,34px);
+  padding:4px 0 4px 20px;
+  border-left:3px solid var(--gold);
+  font-weight:600;
+  font-size:clamp(1.02rem, 1.22vw, 1.18rem);
+  line-height:1.5;
+  color:var(--bone);
+  max-width:46ch;
+}
+.facts{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0,1fr));
+  gap:14px;
+  margin-top:clamp(40px, 4.8vw, 68px);
+}
+.fact{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:22px;
+  min-height:138px;
+  padding:22px 22px 20px;
+  border:1px solid rgba(244,239,230,.26);
+  background:rgba(6,18,52,.24);
+  border-radius:2px;
+}
+.fact__num{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-variation-settings:'wdth' 150, 'wght' 900;
+  font-size:clamp(1.9rem, 2.9vw, 3rem);
+  line-height:.88;
+  letter-spacing:-.01em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.fact__num--word{font-size:clamp(1.02rem, 1.35vw, 1.35rem);line-height:1.05;letter-spacing:.01em}
+.fact__txt{font-size:.92rem;line-height:1.38;color:rgba(244,239,230,.8)}
+
+/* ==========================================================================
+   6. SECCIÓN 3 — LOGROS
+   ========================================================================== */
+.ach-title{
+  margin:0 0 clamp(8px, 1.2vw, 14px);
+  font-size:clamp(2.25rem, 4.7vw, 4.8rem);
+  color:var(--bone);
+}
+.ach-title .hl{color:var(--gold)}
+.ach-intro{
+  margin:0 0 clamp(18px, 2.4vw, 30px);
+  max-width:58ch;
+  font-size:clamp(1rem, 1.16vw, 1.12rem);
+  line-height:1.6;
+  color:rgba(244,239,230,.84);
+}
+.ach-stage{position:relative}
+.ach-bigword{
+  position:relative;
+  z-index:0;
+  display:block;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-variation-settings:'wdth' 150, 'wght' 900;
+  font-size:clamp(2.7rem, 14.8vw, 13rem);
+  line-height:.78;
+  letter-spacing:-.025em;
+  text-transform:uppercase;
+  color:var(--gold);
+  white-space:nowrap;
+  user-select:none;
+}
+.ach-figure{
+  position:relative;
+  z-index:1;
+  width:min(58%, 740px);
+  margin:clamp(-68px, -5.4vw, -26px) 0 0 auto;
+  transform:rotate(1.8deg);
+}
+.ach-figure__frame{
+  overflow:hidden;
+  border-radius:4px;
+  border:1px solid rgba(244,239,230,.32);
+  background:#0a1738;
+  box-shadow:0 34px 70px rgba(0,0,0,.45);
+}
+.ach-figure img{
+  width:100%;height:auto;display:block;
+  aspect-ratio:16 / 9;
+  object-fit:cover;
+  object-position:50% 26%;
+}
+.ach-figure figcaption{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 16px;
+  margin-top:14px;
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:11px;
+  line-height:1.5;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:rgba(244,239,230,.7);
+}
+.ach-figure figcaption strong{color:var(--gold);font-weight:500}
+.ach-list{
+  list-style:none;
+  margin:clamp(34px, 4.4vw, 60px) 0 0;
+  padding:0;
+  border-top:1px solid rgba(244,239,230,.22);
+}
+.ach-list li{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) minmax(0, .95fr);
+  align-items:baseline;
+  gap:14px 24px;
+  padding:18px 2px;
+  border-bottom:1px solid rgba(244,239,230,.22);
+}
+.ach-list__name{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-variation-settings:'wdth' 125, 'wght' 900;
+  font-size:clamp(1.25rem, 2.1vw, 2rem);
+  line-height:1;
+  letter-spacing:-.005em;
+  text-transform:uppercase;
+  color:var(--bone);
+}
+.ach-list li.is-accent .ach-list__name{color:var(--gold)}
+.ach-list__role{
+  justify-self:end;
+  text-align:right;
+  font-size:clamp(.92rem, 1.04vw, 1.04rem);
+  line-height:1.4;
+  color:rgba(244,239,230,.78);
+}
+.ach-foot{
+  margin:clamp(24px, 3vw, 38px) 0 0;
+  max-width:64ch;
+  font-size:clamp(.98rem, 1.1vw, 1.08rem);
+  line-height:1.55;
+  color:rgba(244,239,230,.82);
+}
+
+/* ==========================================================================
+   7. SECCIÓN 4 — PRECIOS Y HORARIOS
+   ========================================================================== */
+.prices-head{
+  max-width:920px;
+  margin:0 auto clamp(36px, 4.4vw, 62px);
+  text-align:center;
+}
+.prices-title{
+  margin:0 0 14px;
+  font-size:clamp(2.45rem, 5.2vw, 5.3rem);
+  color:var(--ink-deep);
+}
+.prices-title .hl{color:var(--blue)}
+.prices-sub{
+  margin:0 auto;
+  max-width:62ch;
+  font-size:clamp(.98rem, 1.14vw, 1.1rem);
+  line-height:1.55;
+  color:rgba(11,23,54,.82);
+}
+.price-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:clamp(16px, 2vw, 28px);
+  align-items:stretch;
+}
+.price-card{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:5 / 5.6;
+  perspective:1500px;
+  border-radius:6px;
+  text-align:left;
+  transition:transform .22s var(--ease-ui);
+  -webkit-tap-highlight-color:transparent;
+}
+.price-card:focus-visible{outline:2.5px solid var(--ink-deep);outline-offset:5px}
+@media (hover:hover) and (pointer:fine){
+  .price-card:hover{transform:translateY(-6px)}
+}
+.price-card:active{transform:scale(.985)}
+.price-card__inner{
+  position:relative;
+  display:block;
+  width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+.price-card.is-flipped .price-card__inner{transform:rotateY(180deg)}
+.price-card__face{
+  position:absolute;inset:0;
+  display:flex;
+  flex-direction:column;
+  padding:clamp(20px, 2.3vw, 30px);
+  border-radius:6px;
+  border:1.5px solid var(--ink-deep);
+  overflow:hidden;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.price-card__front{
+  padding:0;
+  background:var(--cream);
+  color:var(--ink-deep);
+  box-shadow:8px 8px 0 var(--ink-deep);
+}
+.price-card__photo{
+  position:relative;
+  display:block;
+  flex:0 0 42%;
+  overflow:hidden;
+  background:#0a1738;
+}
+.price-card__photo img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  pointer-events:none;
+  user-select:none;
+}
+.price-card__photo::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(8,20,49,.32) 0%, rgba(8,20,49,0) 42%, rgba(8,20,49,.08) 100%);
+  pointer-events:none;
+}
+.price-card__front .price-card__top{
+  position:absolute;
+  top:14px;left:16px;right:16px;
+  z-index:2;
+}
+.price-card__front .price-card__tag{
+  color:var(--bone);
+  border-color:rgba(244,239,230,.62);
+  background:rgba(8,20,49,.42);
+  opacity:1;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.price-card__front .price-card__star{fill:var(--gold)}
+.price-card__body{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  padding:clamp(16px, 1.9vw, 24px) clamp(18px, 2.1vw, 26px) clamp(18px, 2.1vw, 26px);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon fill='%230a3a8c' fill-opacity='.075' points='12,2 14.7,8.6 21.8,9.1 16.4,13.7 18.2,20.6 12,16.9 5.8,20.6 7.6,13.7 2.2,9.1 9.3,8.6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right -28px bottom 22px;
+  background-size:152px 152px;
+}
+.price-card__back{
+  background:var(--navy);
+  color:var(--bone);
+  border-color:rgba(244,239,230,.18);
+  box-shadow:8px 8px 0 rgba(8,20,49,.4);
+  transform:rotateY(180deg);
+}
+.price-card__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price-card__tag{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:10.5px;
+  line-height:1;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:6px 9px;
+  border:1px solid currentColor;
+  border-radius:2px;
+  opacity:.78;
+}
+.price-card__star{width:20px;height:20px;flex:none;fill:var(--blue)}
+.price-card__back .price-card__star{fill:var(--gold)}
+.price-card__title{
+  margin:0 0 4px;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-variation-settings:'wdth' 140, 'wght' 900;
+  font-size:clamp(1.55rem, 2.2vw, 2.25rem);
+  line-height:.92;
+  letter-spacing:-.012em;
+  text-transform:uppercase;
+}
+.price-card__price{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:.08em;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-variation-settings:'wdth' 140, 'wght' 900;
+  font-size:clamp(1.85rem, 2.65vw, 2.75rem);
+  line-height:.9;
+  letter-spacing:-.015em;
+}
+.price-card__price sup{font-size:.5em;line-height:1;position:relative;top:-.55em}
+.price-card__price small{
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:.26em;
+  letter-spacing:.02em;
+  opacity:.7;
+}
+.price-card__meta{
+  margin-top:7px;
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:10.5px;
+  line-height:1.5;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--blue);
+}
+.price-card__hint{
+  margin-top:auto;
+  padding-top:16px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:10.5px;
+  line-height:1.4;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  opacity:.62;
+}
+.price-card__hint::before{content:"";width:22px;height:1px;background:currentColor;flex:none}
+.price-card__back .price-card__title{color:var(--gold);margin-top:clamp(12px,1.4vw,18px)}
+.price-card__rows{
+  margin-top:clamp(8px, 1vw, 14px);
+  border-top:1px solid rgba(244,239,230,.22);
+}
+.price-card__row{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid rgba(244,239,230,.16);
+  font-size:clamp(.84rem, .98vw, .98rem);
+  line-height:1.35;
+  color:rgba(244,239,230,.84);
+}
+.price-card__row b{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-variation-settings:'wdth' 110, 'wght' 800;
+  font-size:1.04em;
+  letter-spacing:.01em;
+  color:var(--gold);
+  white-space:nowrap;
+}
+.price-card__note{
+  margin:11px 0 0;
+  font-size:clamp(.8rem, .92vw, .92rem);
+  line-height:1.42;
+  color:rgba(244,239,230,.68);
+}
+
+/* Sede Melgar */
+.melgar{
+  margin-top:clamp(26px, 3.4vw, 46px);
+  display:grid;
+  grid-template-columns:minmax(0, .72fr) minmax(0, 1.28fr);
+  gap:clamp(20px, 3vw, 48px);
+  align-items:center;
+  padding:clamp(24px, 3.2vw, 42px) clamp(22px, 3.4vw, 46px);
+  background:var(--navy);
+  color:var(--bone);
+  border-radius:6px;
+  box-shadow:8px 8px 0 rgba(11,23,54,.26);
+}
+.melgar__title{
+  margin:0 0 8px;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-variation-settings:'wdth' 140, 'wght' 900;
+  font-size:clamp(1.85rem, 2.9vw, 2.95rem);
+  line-height:.9;
+  letter-spacing:-.01em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.melgar__sub{margin:0;font-size:.94rem;line-height:1.45;color:rgba(244,239,230,.76)}
+.melgar__grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:18px}
+.melgar__item{border-left:1px solid rgba(244,239,230,.24);padding-left:16px}
+.melgar__item b{
+  display:block;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-variation-settings:'wdth' 130, 'wght' 900;
+  font-size:clamp(1.12rem, 1.65vw, 1.6rem);
+  line-height:1.02;
+  letter-spacing:-.005em;
+  text-transform:uppercase;
+  color:var(--bone);
+}
+.melgar__item span{display:block;margin-top:7px;font-size:.88rem;line-height:1.4;color:rgba(244,239,230,.74)}
+
+/* paneles de información */
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:clamp(18px, 2.4vw, 30px);
+  margin-top:clamp(26px, 3.4vw, 46px);
+}
+.panel{
+  background:var(--cream);
+  color:var(--ink-deep);
+  border:1.5px solid var(--ink-deep);
+  border-radius:6px;
+  padding:clamp(22px, 3vw, 38px);
+  box-shadow:8px 8px 0 var(--ink-deep);
+}
+.panel h3{
+  margin:0 0 16px;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-variation-settings:'wdth' 140, 'wght' 900;
+  font-size:clamp(1.5rem, 2.2vw, 2.2rem);
+  line-height:.95;
+  letter-spacing:-.01em;
+  text-transform:uppercase;
+}
+.panel__rows{margin:0;display:grid}
+.panel__row{
+  display:grid;
+  grid-template-columns:minmax(0, .62fr) minmax(0, 1.38fr);
+  gap:14px;
+  padding:12px 0;
+  border-top:1px solid rgba(11,23,54,.16);
+  font-size:clamp(.9rem, 1.02vw, 1rem);
+  line-height:1.45;
+}
+.panel__row dt{font-weight:700}
+.panel__row dd{margin:0;color:rgba(11,23,54,.82)}
+.panel__foot{margin:12px 0 0;font-size:.9rem;color:rgba(11,23,54,.66)}
+.panel--steps ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.panel--steps li{
+  display:grid;
+  grid-template-columns:54px minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+  padding-top:14px;
+  border-top:1px solid rgba(11,23,54,.16);
+}
+.panel--steps li:first-child{border-top:0;padding-top:0}
+.step-num{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-variation-settings:'wdth' 140, 'wght' 900;
+  font-size:clamp(1.65rem, 2.3vw, 2.15rem);
+  line-height:.85;
+  color:var(--blue);
+}
+.panel--steps p{margin:0;font-size:clamp(.93rem, 1.04vw, 1.02rem);line-height:1.45}
+.panel--steps small{display:block;margin-top:3px;font-size:.86em;color:rgba(11,23,54,.64)}
+
+/* preguntas frecuentes */
+.faq-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:clamp(14px, 1.8vw, 22px);
+  margin-top:clamp(18px, 2.2vw, 28px);
+}
+.faq{
+  padding:20px 22px 22px;
+  background:var(--cream);
+  border:1.5px solid var(--ink-deep);
+  border-radius:5px;
+}
+.faq h3{margin:0 0 8px;font-size:1.04rem;font-weight:700;line-height:1.3}
+.faq p{margin:0;font-size:.93rem;line-height:1.5;color:rgba(11,23,54,.82)}
+
+/* CTA final */
+.prices-cta{
+  margin-top:clamp(34px, 4.4vw, 58px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  text-align:center;
+}
+.btn--cta{padding:21px 48px;font-size:clamp(1.02rem, 1.36vw, 1.34rem)}
+.prices-cta small{
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:11px;
+  line-height:1.5;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(11,23,54,.68);
+}
+
+/* ==========================================================================
+   8. FOOTER
+   ========================================================================== */
+.site-footer{
+  position:relative;
+  z-index:2;
+  background:var(--navy);
+  color:var(--bone);
+  padding:clamp(48px, 6vw, 86px) 0 clamp(22px, 3vw, 30px);
+}
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:28px 40px;
+  padding-bottom:clamp(32px, 4.4vw, 56px);
+}
+.footer-brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-variation-settings:'wdth' 150, 'wght' 900;
+  font-size:clamp(1.5rem, 2.3vw, 2.2rem);
+  line-height:1;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+}
+.footer-brand svg{height:42px;width:auto;color:var(--gold)}
+.footer-meta{
+  display:grid;
+  gap:8px;
+  font-size:.95rem;
+  line-height:1.5;
+  color:rgba(244,239,230,.78);
+}
+.footer-meta a{
+  color:var(--bone);
+  text-decoration:none;
+  border-bottom:1px solid rgba(244,239,230,.3);
+  transition:border-color .2s ease, color .2s ease;
+}
+.footer-meta a:hover{color:var(--gold);border-color:var(--gold)}
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px 24px;
+  padding-top:22px;
+  border-top:1px solid rgba(244,239,230,.18);
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:10.5px;
+  line-height:1.5;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(244,239,230,.55);
+}
+
+/* ==========================================================================
+   9. BOTÓN DE SONIDO (fijo)
    ========================================================================== */
 .sound-btn{
   position:fixed;
@@ -524,8 +1222,8 @@ html.js .hero:not(.is-landed) .hero__col--right .hero__sig{opacity:0;transform:r
   justify-content:center;
   width:40px;height:40px;
   border-radius:50%;
-  border:1px solid rgba(255,255,255,.15);
-  background:rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(11,23,54,.42);
   color:var(--bone);
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
@@ -536,8 +1234,9 @@ html.js .hero:not(.is-landed) .hero__col--right .hero__sig{opacity:0;transform:r
 }
 body[data-stage="intro"] .sound-btn,
 body[data-stage="hero"] .sound-btn{opacity:1;visibility:visible;pointer-events:auto}
+body.is-scrolled .sound-btn,
 body.menu-open .sound-btn{opacity:0;visibility:hidden;pointer-events:none}
-.sound-btn:hover{background:rgba(0,0,0,.4)}
+.sound-btn:hover{background:rgba(11,23,54,.68)}
 .sound-btn:active{scale:.96}
 .sound-btn:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
 .sound-btn svg{width:18px;height:14px;overflow:visible}
@@ -548,7 +1247,7 @@ body.sound-on .eq3{animation-delay:-.52s}
 @keyframes eqPulse{from{transform:scaleY(.42)}to{transform:scaleY(1)}}
 
 /* ==========================================================================
-   5. MENÚ (overlay oscuro)
+   10. MENÚ (overlay oscuro)
    ========================================================================== */
 .menu{
   position:fixed;
@@ -557,7 +1256,7 @@ body.sound-on .eq3{animation-delay:-.52s}
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  padding:clamp(92px, 15vh, 148px) var(--pad-x) clamp(20px, 3.6vh, 34px);
+  padding:clamp(84px, 11vh, 122px) var(--pad-x) clamp(20px, 3.4vh, 32px);
   background:var(--ink-deep);
   color:var(--bone);
   overflow-y:auto;
@@ -569,9 +1268,9 @@ body.sound-on .eq3{animation-delay:-.52s}
 body.menu-open .menu{opacity:1;visibility:visible;pointer-events:auto}
 .menu__grain{
   position:absolute;inset:0;
-  background:url("assets/pebble.png") 0 0 / 480px 480px repeat;
+  background:url("assets/pebble.png") 0 0 / 320px 320px repeat;
   mix-blend-mode:overlay;
-  opacity:.32;
+  opacity:.3;
   pointer-events:none;
 }
 .menu__nav{
@@ -579,7 +1278,7 @@ body.menu-open .menu{opacity:1;visibility:visible;pointer-events:auto}
   display:flex;
   flex-direction:column;
   align-items:flex-start;
-  gap:clamp(4px, 1.2vh, 16px);
+  gap:clamp(2px, .7vh, 10px);
   margin:auto 0;
 }
 .menu-link{
@@ -588,31 +1287,41 @@ body.menu-open .menu{opacity:1;visibility:visible;pointer-events:auto}
   isolation:isolate;
   padding:.02em .09em .05em;
   font-family:var(--font-display);
-  font-weight:400;
-  font-size:clamp(2.45rem, 8.8vw, 7.4rem);
-  line-height:.98;
-  letter-spacing:-.015em;
+  font-weight:900;
+  font-variation-settings:'wdth' 150, 'wght' 900;
+  font-size:clamp(1.6rem, 4.7vw, 4.1rem);
+  line-height:1;
+  letter-spacing:-.01em;
   text-transform:uppercase;
   text-decoration:none;
   color:var(--bone);
   opacity:0;
-  transform:translateY(28px);
+  transform:translateY(24px);
   transition:transform .75s var(--ease-reveal), opacity .6s ease, color .3s ease;
 }
+.menu-link--small{
+  font-size:clamp(1.02rem, 2.2vw, 1.45rem);
+  font-variation-settings:'wdth' 112, 'wght' 800;
+  margin-top:clamp(10px, 1.6vh, 20px);
+  color:rgba(244,239,230,.8);
+}
 body.menu-open .menu-link{opacity:1;transform:none}
-body.menu-open .menu-link:nth-child(1){transition-delay:.12s}
-body.menu-open .menu-link:nth-child(2){transition-delay:.2s}
+body.menu-open .menu-link:nth-child(1){transition-delay:.1s}
+body.menu-open .menu-link:nth-child(2){transition-delay:.16s}
+body.menu-open .menu-link:nth-child(3){transition-delay:.22s}
+body.menu-open .menu-link:nth-child(4){transition-delay:.28s}
+body.menu-open .menu-link:nth-child(5){transition-delay:.34s}
+body.menu-open .menu-link:nth-child(6){transition-delay:.4s}
 .menu-link i{
   position:absolute;
   inset:-4% -3%;
   z-index:-1;
-  background:var(--cta);
+  background:var(--gold);
   clip-path:polygon(-10% -15%, -10% -15%, -10% 115%, -10% 115%);
   transition:clip-path .5s var(--ease-editorial);
 }
-.menu-link:hover,.menu-link:focus-visible{color:var(--ink-deep);outline-color:var(--cta)}
+.menu-link:hover,.menu-link:focus-visible{color:var(--ink-deep);outline-color:var(--gold)}
 .menu-link:hover i,.menu-link:focus-visible i{clip-path:polygon(-10% -15%, 118% -15%, 108% 115%, -10% 115%)}
-.menu-link:active .menu-link__lift{transform:translateY(-2px)}
 .menu__foot{
   position:relative;
   display:flex;
@@ -629,31 +1338,94 @@ body.menu-open .menu-link:nth-child(2){transition-delay:.2s}
 }
 
 /* ==========================================================================
-   6. MOVIMIENTO REDUCIDO
+   11. RESPONSIVE SECCIONES
+   ========================================================================== */
+@media (max-width:1023px){
+  .history-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .photo-stack{max-width:500px}
+  .facts{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .price-grid{grid-template-columns:minmax(0,1fr);max-width:430px;margin-inline:auto;gap:26px}
+  .melgar{grid-template-columns:minmax(0,1fr);gap:20px}
+  .info-grid{grid-template-columns:minmax(0,1fr)}
+  .faq-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .block{padding:58px 0}
+  .block-gap{height:36px}
+  .photo-stack{padding:14px 14px 0 0}
+  .photo-stack::before{inset:0 0 20px 20px}
+  .ach-figure{width:100%;margin:-9vw 0 0 0;transform:rotate(1.4deg)}
+  .ach-figure figcaption{margin-top:22px}
+  .ach-list li{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 2px}
+  .ach-list__role{justify-self:start;text-align:left}
+  .melgar__grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .melgar__item{border-left:0;border-top:1px solid rgba(244,239,230,.2);padding:14px 0 0}
+  .panel{padding:22px 20px}
+  .panel__row{grid-template-columns:minmax(0,1fr);gap:2px;padding:11px 0}
+  .panel__row dt{font-size:.86rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+  .btn--cta{width:100%;max-width:360px;padding:20px 24px}
+  .footer-top{flex-direction:column;gap:24px}
+}
+
+/* ==========================================================================
+   12. MOVIMIENTO REDUCIDO / SIN JS
    ========================================================================== */
 @media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
   .bg-track,.bg-track--reverse{animation:none;transform:translate3d(-12%,0,0)}
   .hero__card3d{transition:none}
   .intro__video{animation:none}
   body.sound-on .eq{animation:none;transform:scaleY(.85)}
+  .nav{transition:color .3s var(--ease-ui)}
   html.js .hero .hero__logo-wrap,
   html.js .hero .hero__tagline,
   html.js .hero .hero__col,
   html.js .hero .hero__phone,
   html.js .hero .ch,
   html.js .hero .hero__sig{opacity:1!important;transform:none!important;transition:none!important}
+  html.js .reveal{opacity:1!important;transform:none!important;transition:none!important}
   .menu-link{transition:none}
+  .price-card,.price-card__inner{transition:none!important}
+  .price-card.is-flipped .price-card__inner{transform:none!important}
+  .price-card__face{backface-visibility:visible;-webkit-backface-visibility:visible;transform:none!important;transition:opacity .15s linear}
+  .price-card__back{opacity:0;visibility:hidden}
+  .price-card.is-flipped .price-card__front{opacity:0;visibility:hidden}
+  .price-card.is-flipped .price-card__back{opacity:1;visibility:visible}
+  .btn,.sound-btn,.nav__burger .bar{transition:none}
+  .hero.no-anim *,.hero.no-anim *::before,.hero.no-anim *::after{transition:none!important}
 }
-
-/* ==========================================================================
-   7. SIN JAVASCRIPT: contenido visible
-   ========================================================================== */
 html:not(.js) .hero__logo-wrap,
 html:not(.js) .hero__tagline,
 html:not(.js) .hero__col{opacity:1;transform:none}
+html:not(.js) .reveal{opacity:1;transform:none}
 </style>
 </head>
-<body data-stage="loading">
+<body data-stage="loading" data-nav-tone="ink">
+
+<!-- ============================ FONDO FIJO ============================ -->
+<div class="site-bg" aria-hidden="true">
+  <div class="site-bg__base"></div>
+  <div class="site-bg__marquees" id="marquees">
+    <div class="site-bg__marquee">
+      <div class="bg-track">
+        <span class="bg-word">STAR</span>
+        <span class="bg-word">STAR</span>
+        <span class="bg-word">STAR</span>
+        <span class="bg-word">STAR</span>
+      </div>
+    </div>
+    <div class="site-bg__marquee">
+      <div class="bg-track bg-track--reverse">
+        <span class="bg-word">LINE</span>
+        <span class="bg-word">LINE</span>
+        <span class="bg-word">LINE</span>
+        <span class="bg-word">LINE</span>
+      </div>
+    </div>
+  </div>
+  <div class="site-bg__pebble"></div>
+  <div class="site-bg__light"></div>
+</div>
 
 <!-- ============================ LOADER ============================ -->
 <div class="loader" id="loader" data-phase="loading" aria-hidden="true">
@@ -688,71 +1460,6 @@ html:not(.js) .hero__col{opacity:1;transform:none}
   <button class="intro__skip" id="introSkip" type="button">Saltar intro</button>
 </section>
 
-<!-- ============================ HERO ============================ -->
-<main class="hero" id="hero" aria-label="Star Line — Club Deportivo de Patinaje">
-  <h1 class="sr-only">Star Line — Club Deportivo de Patinaje en Girardot y Melgar</h1>
-
-  <!-- Fondo: base + textura + palabras gigantes + luz -->
-  <div class="hero__bg" aria-hidden="true">
-    <div class="hero__base"></div>
-    <div class="hero__pebble"></div>
-    <div class="hero__marquees" id="marquees">
-      <div class="hero__marquee">
-        <div class="bg-track">
-          <span class="bg-word">STAR</span>
-          <span class="bg-word">STAR</span>
-          <span class="bg-word">STAR</span>
-          <span class="bg-word">STAR</span>
-        </div>
-      </div>
-      <div class="hero__marquee">
-        <div class="bg-track bg-track--reverse">
-          <span class="bg-word">LINE</span>
-          <span class="bg-word">LINE</span>
-          <span class="bg-word">LINE</span>
-          <span class="bg-word">LINE</span>
-        </div>
-      </div>
-    </div>
-    <div class="hero__light"></div>
-  </div>
-
-  <!-- Fila superior en teléfono / tablet -->
-  <div class="hero__phone">
-    <p>Escuela y club de patinaje en Girardot y Melgar. Iniciación, intermedio y avanzado. Clase de prueba gratis.</p>
-    <span class="hero__sig" aria-hidden="true">SL</span>
-  </div>
-
-  <!-- Logo central + lema -->
-  <div class="hero__center">
-    <div class="hero__logo-wrap">
-      <img class="hero__logo" id="heroLogo" src="assets/logo-starline.webp" alt="Star Line — Club Deportivo de Patinaje" width="1376" height="800" draggable="false" fetchpriority="high">
-    </div>
-    <p class="hero__tagline">Club Deportivo de Patinaje</p>
-  </div>
-
-  <!-- Columna izquierda: tarjeta de video + texto -->
-  <aside class="hero__col hero__col--left">
-    <a class="hero__card" id="heroCard" href="https://www.instagram.com/club_star_line_patinaje/" target="_blank" rel="noopener" aria-label="Star Line en Instagram">
-      <div class="hero__card3d" id="card3d">
-        <div class="hero__card-media">
-          <video class="hero__card-video" id="cardVideo" src="assets/intro.mp4" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
-          <div class="hero__card-shine"></div>
-          <div class="hero__card-sheen"></div>
-        </div>
-        <div class="hero__card-ring"></div>
-      </div>
-    </a>
-    <p class="hero__copy">Patinaje de velocidad en mundiales. Escuela y club en Girardot y Melgar.</p>
-  </aside>
-
-  <!-- Columna derecha: firma + texto -->
-  <aside class="hero__col hero__col--right">
-    <div class="hero__sig" aria-hidden="true">SL</div>
-    <p class="hero__copy" id="rightCopy">Iniciación, intermedio y avanzado. Campeones nacionales. Clase de prueba gratis. Escríbenos.</p>
-  </aside>
-</main>
-
 <!-- ============================ NAVEGACIÓN ============================ -->
 <header class="nav" data-nav="true">
   <a class="nav__mark" href="#hero" aria-label="Star Line — Inicio">
@@ -771,12 +1478,348 @@ html:not(.js) .hero__col{opacity:1;transform:none}
   </button>
 </header>
 
+<main id="main">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="hero" data-nav-tone="ink" aria-label="Star Line — Club Deportivo de Patinaje">
+    <h1 class="sr-only">Star Line — Club Deportivo de Patinaje en Girardot y Melgar</h1>
+
+    <!-- Fila superior en teléfono / tablet -->
+    <div class="hero__phone">
+      <p>Escuela y club de patinaje en Girardot y Melgar. Iniciación, intermedio y avanzado. Clase de prueba gratis.</p>
+      <span class="hero__sig" aria-hidden="true">SL</span>
+    </div>
+
+    <!-- Logo central + lema -->
+    <div class="hero__center">
+      <div class="hero__logo-wrap">
+        <img class="hero__logo" id="heroLogo" src="assets/logo-starline.webp" alt="Star Line — Club Deportivo de Patinaje" width="1376" height="800" draggable="false" fetchpriority="high">
+      </div>
+      <p class="hero__tagline">Club Deportivo de Patinaje</p>
+    </div>
+
+    <!-- Columna izquierda: tarjeta de video + texto -->
+    <aside class="hero__col hero__col--left">
+      <a class="hero__card" id="heroCard" href="https://www.instagram.com/club_star_line_patinaje/" target="_blank" rel="noopener" aria-label="Star Line en Instagram">
+        <div class="hero__card3d" id="card3d">
+          <div class="hero__card-media">
+            <video class="hero__card-video" id="cardVideo" src="assets/intro.mp4" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+            <div class="hero__card-shine"></div>
+            <div class="hero__card-sheen"></div>
+          </div>
+          <div class="hero__card-ring"></div>
+        </div>
+      </a>
+      <p class="hero__copy">Patinaje de velocidad en mundiales. Escuela y club en Girardot y Melgar.</p>
+    </aside>
+
+    <!-- Columna derecha: firma + texto -->
+    <aside class="hero__col hero__col--right">
+      <div class="hero__sig" aria-hidden="true">SL</div>
+      <p class="hero__copy" id="rightCopy">Iniciación, intermedio y avanzado. Campeones nacionales. Clase de prueba gratis. Escríbenos.</p>
+    </aside>
+  </section>
+
+  <div class="block-gap" aria-hidden="true"></div>
+
+  <!-- ============================ 2 · QUIÉNES SOMOS ============================ -->
+  <section class="block block--blue" id="historia" data-nav-tone="bone" aria-labelledby="historia-title">
+    <div class="wrap">
+      <div class="history-grid">
+        <figure class="photo-stack reveal">
+          <div class="photo-stack__frame">
+            <img src="assets/img/historia.webp" alt="Entrenamiento en círculo con patines del club Star Line" width="941" height="1176" loading="lazy">
+          </div>
+          <figcaption>Entrenamiento en círculo · Star Line</figcaption>
+        </figure>
+
+        <div class="history-copy">
+          <h2 class="display history-title reveal" id="historia-title">Más de una década <span class="hl">formando campeones</span></h2>
+          <p class="reveal" style="--d:.06s">Star Line es una institución deportiva constituida en 2013, dedicada a la formación de deportistas en los niveles recreativo, competitivo y de alto rendimiento.</p>
+          <p class="reveal" style="--d:.12s">Estamos afiliados a la Liga de Patinaje de Cundinamarca y a la Federación Colombiana de Patinaje. Durante más de 10 años hemos formado deportistas destacados, entre ellos la campeona mundial Heidy Figueroa, el campeón junior de Tres Pistas en Francia Jhon Lemus y la seleccionada de Cundinamarca Karen Gomes, además de numerosos atletas que han representado al club en competencias nacionales e internacionales.</p>
+          <blockquote class="history-quote reveal" style="--d:.18s">Más de una década formando campeones y promoviendo valores a través del deporte.</blockquote>
+          <a class="btn btn--outline reveal" style="--d:.24s" href="#logros">Conoce los logros</a>
+        </div>
+      </div>
+
+      <div class="facts reveal" style="--d:.1s">
+        <div class="fact">
+          <span class="fact__num">2013</span>
+          <span class="fact__txt">Constituidos como institución deportiva</span>
+        </div>
+        <div class="fact">
+          <span class="fact__num">+10</span>
+          <span class="fact__txt">Años formando deportistas</span>
+        </div>
+        <div class="fact">
+          <span class="fact__num fact__num--word">3 niveles</span>
+          <span class="fact__txt">Formación recreativa, competitiva y de alto rendimiento</span>
+        </div>
+        <div class="fact">
+          <span class="fact__num fact__num--word">Liga + Federación</span>
+          <span class="fact__txt">Liga de Patinaje de Cundinamarca y Federación Colombiana de Patinaje</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="block-gap" aria-hidden="true"></div>
+
+  <!-- ============================ 3 · LOGROS ============================ -->
+  <section class="block block--navy" id="logros" data-nav-tone="bone" aria-labelledby="logros-title">
+    <div class="wrap">
+      <h2 class="display ach-title reveal" id="logros-title">Una historia <span class="hl">de podios</span></h2>
+      <p class="ach-intro reveal" style="--d:.06s">Campeones nacionales y departamentales, y atletas que han llevado el nombre de Star Line a competencias nacionales e internacionales.</p>
+
+      <div class="ach-stage reveal" style="--d:.08s">
+        <div class="ach-bigword" aria-hidden="true">Campeona</div>
+        <figure class="ach-figure">
+          <div class="ach-figure__frame">
+            <img src="assets/img/heidi-figueroa.webp" alt="Heidy Figueroa, campeona mundial de patinaje, con la bandera de Colombia" width="1200" height="675" loading="lazy">
+          </div>
+          <figcaption><strong>Heidy Figueroa</strong><span>Campeona mundial · Formada en Star Line</span></figcaption>
+        </figure>
+      </div>
+
+      <ul class="ach-list reveal" style="--d:.08s">
+        <li class="is-accent">
+          <span class="ach-list__name">Heidy Figueroa</span>
+          <span class="ach-list__role">Campeona mundial</span>
+        </li>
+        <li>
+          <span class="ach-list__name">Jhon Lemus</span>
+          <span class="ach-list__role">Campeón junior de Tres Pistas · Francia</span>
+        </li>
+        <li>
+          <span class="ach-list__name">Karen Gomes</span>
+          <span class="ach-list__role">Seleccionada de Cundinamarca</span>
+        </li>
+        <li>
+          <span class="ach-list__name">Campeones nacionales y departamentales</span>
+          <span class="ach-list__role">Y atletas en competencias nacionales e internacionales</span>
+        </li>
+      </ul>
+
+    </div>
+  </section>
+
+  <div class="block-gap" aria-hidden="true"></div>
+
+  <!-- ============================ 4 · PRECIOS Y HORARIOS ============================ -->
+  <section class="block block--gold" id="precios" data-nav-tone="ink" aria-labelledby="precios-title">
+    <div class="wrap">
+      <div class="prices-head">
+        <h2 class="display prices-title reveal" id="precios-title">Precios <span class="hl">y horarios</span></h2>
+        <p class="prices-sub reveal" style="--d:.05s">Temporada 2026 · Edad mínima: 4 años · Inscripción anual: $50.000. Toca cada tarjeta para ver la frecuencia de entrenamiento y los detalles.</p>
+      </div>
+
+      <div class="price-grid">
+        <button class="price-card reveal" type="button" aria-expanded="false" aria-label="Grupo Iniciación, sede Girardot. Mensualidad 99.999 pesos, 4 veces por semana. Toca para ver detalles." style="--d:.05s">
+          <span class="price-card__inner">
+            <span class="price-card__face price-card__front">
+              <span class="price-card__photo"><img src="assets/img/card-iniciacion.webp" alt="" width="900" height="438" loading="lazy"></span>
+              <span class="price-card__top">
+                <span class="price-card__tag">Sede Girardot</span>
+                <svg class="price-card__star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.7,8.6 21.8,9.1 16.4,13.7 18.2,20.6 12,16.9 5.8,20.6 7.6,13.7 2.2,9.1 9.3,8.6"/></svg>
+              </span>
+              <span class="price-card__body">
+                <span class="price-card__title">Iniciación</span>
+                <span class="price-card__price"><sup>$</sup>99.999<small>/mes</small></span>
+                <span class="price-card__meta">4 veces por semana</span>
+                <span class="price-card__hint">Toca para ver detalles</span>
+              </span>
+            </span>
+            <span class="price-card__face price-card__back">
+              <span class="price-card__top">
+                <span class="price-card__tag">Sede Girardot</span>
+                <svg class="price-card__star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.7,8.6 21.8,9.1 16.4,13.7 18.2,20.6 12,16.9 5.8,20.6 7.6,13.7 2.2,9.1 9.3,8.6"/></svg>
+              </span>
+              <span class="price-card__title">Iniciación</span>
+              <span class="price-card__rows">
+                <span class="price-card__row"><span>Entrenamientos</span><b>4 por semana</b></span>
+                <span class="price-card__row"><span>Mensualidad</span><b>$99.999</b></span>
+                <span class="price-card__row"><span>Inscripción anual</span><b>$50.000</b></span>
+              </span>
+              <span class="price-card__note">Incluye entrenamiento con profesores especializados según tu grupo y sede.</span>
+              <span class="price-card__hint">Toca para volver</span>
+            </span>
+          </span>
+        </button>
+
+        <button class="price-card reveal" type="button" aria-expanded="false" aria-label="Grupo Intermedio, sede Girardot. Mensualidad 99.999 pesos, 6 días por semana. Toca para ver detalles." style="--d:.12s">
+          <span class="price-card__inner">
+            <span class="price-card__face price-card__front">
+              <span class="price-card__photo"><img src="assets/img/card-intermedio.webp" alt="" width="900" height="445" loading="lazy"></span>
+              <span class="price-card__top">
+                <span class="price-card__tag">Sede Girardot</span>
+                <svg class="price-card__star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.7,8.6 21.8,9.1 16.4,13.7 18.2,20.6 12,16.9 5.8,20.6 7.6,13.7 2.2,9.1 9.3,8.6"/></svg>
+              </span>
+              <span class="price-card__body">
+                <span class="price-card__title">Intermedio</span>
+                <span class="price-card__price"><sup>$</sup>99.999<small>/mes</small></span>
+                <span class="price-card__meta">6 días por semana</span>
+                <span class="price-card__hint">Toca para ver detalles</span>
+              </span>
+            </span>
+            <span class="price-card__face price-card__back">
+              <span class="price-card__top">
+                <span class="price-card__tag">Sede Girardot</span>
+                <svg class="price-card__star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.7,8.6 21.8,9.1 16.4,13.7 18.2,20.6 12,16.9 5.8,20.6 7.6,13.7 2.2,9.1 9.3,8.6"/></svg>
+              </span>
+              <span class="price-card__title">Intermedio</span>
+              <span class="price-card__rows">
+                <span class="price-card__row"><span>Entrenamientos</span><b>6 días por semana</b></span>
+                <span class="price-card__row"><span>Mensualidad</span><b>$99.999</b></span>
+                <span class="price-card__row"><span>Inscripción anual</span><b>$50.000</b></span>
+              </span>
+              <span class="price-card__note">Incluye entrenamiento con profesores especializados según tu grupo y sede.</span>
+              <span class="price-card__hint">Toca para volver</span>
+            </span>
+          </span>
+        </button>
+
+        <button class="price-card reveal" type="button" aria-expanded="false" aria-label="Grupo Avanzado, sede Girardot. Mensualidad 110.000 pesos, 8 jornadas por semana. Toca para ver detalles." style="--d:.19s">
+          <span class="price-card__inner">
+            <span class="price-card__face price-card__front">
+              <span class="price-card__photo"><img src="assets/img/card-avanzado.webp" alt="" width="900" height="429" loading="lazy"></span>
+              <span class="price-card__top">
+                <span class="price-card__tag">Sede Girardot</span>
+                <svg class="price-card__star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.7,8.6 21.8,9.1 16.4,13.7 18.2,20.6 12,16.9 5.8,20.6 7.6,13.7 2.2,9.1 9.3,8.6"/></svg>
+              </span>
+              <span class="price-card__body">
+                <span class="price-card__title">Avanzado</span>
+                <span class="price-card__price"><sup>$</sup>110.000<small>/mes</small></span>
+                <span class="price-card__meta">8 jornadas por semana</span>
+                <span class="price-card__hint">Toca para ver detalles</span>
+              </span>
+            </span>
+            <span class="price-card__face price-card__back">
+              <span class="price-card__top">
+                <span class="price-card__tag">Sede Girardot</span>
+                <svg class="price-card__star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.7,8.6 21.8,9.1 16.4,13.7 18.2,20.6 12,16.9 5.8,20.6 7.6,13.7 2.2,9.1 9.3,8.6"/></svg>
+              </span>
+              <span class="price-card__title">Avanzado</span>
+              <span class="price-card__rows">
+                <span class="price-card__row"><span>Entrenamientos</span><b>8 jornadas por semana</b></span>
+                <span class="price-card__row"><span>Mensualidad</span><b>$110.000</b></span>
+                <span class="price-card__row"><span>Inscripción anual</span><b>$50.000</b></span>
+              </span>
+              <span class="price-card__note">Incluye entrenamiento con profesores especializados según tu grupo y sede.</span>
+              <span class="price-card__hint">Toca para volver</span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Sede Melgar -->
+      <div class="melgar reveal" style="--d:.06s">
+        <div>
+          <h3 class="melgar__title">Sede Melgar</h3>
+          <p class="melgar__sub">Grupo único · Escuela · Matrícula: $50.000</p>
+        </div>
+        <div class="melgar__grid">
+          <div class="melgar__item">
+            <b>$89.999/mes</b>
+            <span>Mensualidad del grupo único</span>
+          </div>
+          <div class="melgar__item">
+            <b>Martes, miércoles, jueves y sábado</b>
+            <span>4 días de entrenamiento a la semana</span>
+          </div>
+          <div class="melgar__item">
+            <b>1 vez por semana</b>
+            <span>Opción de asistir un día a la semana en la sede de Girardot</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inscripción + proceso -->
+      <div class="info-grid">
+        <div class="panel reveal" style="--d:.05s">
+          <h3>Inscripción y requisitos</h3>
+          <dl class="panel__rows">
+            <div class="panel__row"><dt>Edad mínima</dt><dd>4 años (niños y niñas a partir de esta edad)</dd></div>
+            <div class="panel__row"><dt>Inscripción anual</dt><dd>$50.000, una sola vez al año</dd></div>
+            <div class="panel__row"><dt>Para iniciar</dt><dd>Patines en línea, casco, kit de protecciones, ropa cómoda o uniforme deportivo</dd></div>
+            <div class="panel__row"><dt>Recomendado</dt><dd>Patines propios</dd></div>
+          </dl>
+          <p class="panel__foot">Y muchas ganas de aprender.</p>
+        </div>
+
+        <div class="panel panel--steps reveal" style="--d:.12s">
+          <h3>Cómo inscribirte</h3>
+          <ol>
+            <li><span class="step-num">01</span><p>Solicita el formulario de registro<small>Recolectamos los datos del deportista.</small></p></li>
+            <li><span class="step-num">02</span><p>Realiza el pago de la inscripción<small>$50.000</small></p></li>
+            <li><span class="step-num">03</span><p>Envía el comprobante</p></li>
+            <li><span class="step-num">04</span><p>Activación como afiliado</p></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Preguntas frecuentes -->
+      <div class="faq-grid">
+        <div class="faq reveal" style="--d:.04s">
+          <h3>¿Cuál es la edad mínima?</h3>
+          <p>4 años. Niños y niñas a partir de esta edad pueden iniciar en cualquiera de las sedes.</p>
+        </div>
+        <div class="faq reveal" style="--d:.1s">
+          <h3>¿Necesito patines propios?</h3>
+          <p>Es recomendado. También se requiere casco, kit de protecciones y ropa cómoda o uniforme deportivo.</p>
+        </div>
+        <div class="faq reveal" style="--d:.16s">
+          <h3>¿Qué incluye la mensualidad?</h3>
+          <p>Entrenamiento con profesores especializados según tu grupo y sede.</p>
+        </div>
+      </div>
+
+      <!-- CTA WhatsApp -->
+      <div class="prices-cta reveal" style="--d:.06s">
+        <a class="btn btn--navy btn--cta" href="https://wa.me/573108181793?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20Star%20Line." target="_blank" rel="noopener">Quiero saber más</a>
+        <small>Respuesta directa por WhatsApp · +57 310 818 1793</small>
+      </div>
+    </div>
+  </section>
+
+  <div class="block-gap" aria-hidden="true"></div>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="site-footer" data-nav-tone="bone">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <svg viewBox="0 0 72 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon fill="currentColor" points="36,1 41.76,16.07 57.87,16.89 45.32,27.03 49.52,42.61 36,33.8 22.48,42.61 26.68,27.03 14.13,16.89 30.24,16.07"/>
+            <path fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" d="M5 47.2 C 21 42.2 45 44.2 67 53.4"/>
+            <path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" d="M15 56.6 C 27 52.6 43 53.6 57 59.4"/>
+          </svg>
+          <span>Star Line</span>
+        </div>
+        <div class="footer-meta">
+          <span>Club Deportivo de Patinaje · Girardot y Melgar</span>
+          <span><a href="https://www.instagram.com/club_star_line_patinaje/" target="_blank" rel="noopener">Instagram · @club_star_line_patinaje</a></span>
+          <span><a href="https://wa.me/573108181793?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Star%20Line." target="_blank" rel="noopener">WhatsApp · +57 310 818 1793</a></span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Star Line</span>
+        <span>Maqueta de propuesta · Santiago Díaz</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
 <!-- ============================ MENÚ ============================ -->
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" aria-hidden="true" inert>
   <div class="menu__grain" aria-hidden="true"></div>
-  <nav class="menu__nav" aria-label="Enlaces de Star Line">
+  <nav class="menu__nav" aria-label="Navegación de Star Line">
+    <a class="menu-link" href="#historia"><span class="menu-link__lift">Quiénes somos</span><i aria-hidden="true"></i></a>
+    <a class="menu-link" href="#logros"><span class="menu-link__lift">Logros</span><i aria-hidden="true"></i></a>
+    <a class="menu-link" href="#precios"><span class="menu-link__lift">Precios y horarios</span><i aria-hidden="true"></i></a>
     <a class="menu-link" href="https://www.instagram.com/club_star_line_patinaje/" target="_blank" rel="noopener"><span class="menu-link__lift">Instagram</span><i aria-hidden="true"></i></a>
     <a class="menu-link" href="https://wa.me/573108181793?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Star%20Line." target="_blank" rel="noopener"><span class="menu-link__lift">Escríbenos</span><i aria-hidden="true"></i></a>
+    <a class="menu-link menu-link--small" href="#hero"><span class="menu-link__lift">Inicio</span><i aria-hidden="true"></i></a>
   </nav>
   <div class="menu__foot">
     <span>Club Deportivo de Patinaje · Girardot y Melgar</span>
@@ -798,7 +1841,6 @@ html:not(.js) .hero__col{opacity:1;transform:none}
   'use strict';
 
   var doc = document;
-  var root = doc.documentElement;
   var body = doc.body;
   var $ = function (id) { return doc.getElementById(id); };
 
@@ -828,19 +1870,21 @@ html:not(.js) .hero__col{opacity:1;transform:none}
   var soundOn = false;
   var introFallbackTimer = 0;
 
+  if ('scrollRestoration' in history) { try { history.scrollRestoration = 'manual'; } catch (e) {} }
+
   /* ------------------------------------------------------------------
-     Loader: sube el relleno del icono + porcentaje real de carga
+     Loader
      ------------------------------------------------------------------ */
   var loaderDone = false;
   var realReady = false;
   var displayed = 0;
-  var phase = 'loading'; // loading | completing | wiping | complete
+  var phase = 'loading';
   var loadStart = performance.now();
   var completeStart = 0;
   var completeFrom = 0;
   var lastTs = loadStart;
-  var MIN_RAMP = 950;     // ms mínimos de llenado visible
-  var COMPLETE_MS = 620;  // igual que la referencia
+  var MIN_RAMP = 950;
+  var COMPLETE_MS = 620;
 
   function setProgress(p) {
     p = Math.max(0, Math.min(1, p));
@@ -868,7 +1912,6 @@ html:not(.js) .hero__col{opacity:1;transform:none}
       } catch (e) {}
       var target = realReady ? 1 : Math.min(0.94, elapsed / MIN_RAMP);
       if (elapsed < MIN_RAMP) target = Math.min(target, elapsed / MIN_RAMP);
-      // suavizado exponencial (sensación power2.out)
       displayed += (target - displayed) * (1 - Math.exp(-dt / 130));
       setProgress(displayed);
 
@@ -880,13 +1923,13 @@ html:not(.js) .hero__col{opacity:1;transform:none}
       }
     } else if (phase === 'completing') {
       var t = Math.min(1, (now - completeStart) / COMPLETE_MS);
-      var eased = 1 - (1 - t) * (1 - t); // power2.out
+      var eased = 1 - (1 - t) * (1 - t);
       setProgress(completeFrom + (1 - completeFrom) * eased);
       if (t >= 1) {
         phase = 'wiping';
         loader.setAttribute('data-phase', 'wiping');
         setProgress(1);
-        window.setTimeout(startWipe, 180); // igual que la referencia
+        window.setTimeout(startWipe, 180);
         return;
       }
     }
@@ -896,7 +1939,7 @@ html:not(.js) .hero__col{opacity:1;transform:none}
   function startWipe() {
     if (loaderDone) return;
     loaderDone = true;
-    loaderPanel.style.transition = 'translate 800ms ' + 'cubic-bezier(.76,0,.24,1)';
+    loaderPanel.style.transition = 'translate 800ms cubic-bezier(.76,0,.24,1)';
     loaderPanel.style.translate = 'calc(-1 * 118vw) 0';
     startIntro();
     window.setTimeout(function () {
@@ -907,8 +1950,7 @@ html:not(.js) .hero__col{opacity:1;transform:none}
   }
 
   /* ------------------------------------------------------------------
-     Intro: video a pantalla completa (loop único, silenciado)
-     Se puede saltar con clic, teclado, rueda o el botón "Saltar intro".
+     Intro
      ------------------------------------------------------------------ */
   function startIntro() {
     state = 'intro';
@@ -919,11 +1961,9 @@ html:not(.js) .hero__col{opacity:1;transform:none}
     var playPromise = introVideo.play();
     if (playPromise && playPromise.catch) {
       playPromise.catch(function () {
-        // Si el navegador bloquea el autoplay, no dejamos al usuario atrapado.
         introFallbackTimer = window.setTimeout(function () { endIntro(true); }, 2600);
       });
     }
-    // Red de seguridad: si el video no termina (error de red, códec, etc.)
     introFallbackTimer = window.setTimeout(function () {
       if (state === 'intro' && introVideo.paused) endIntro(true);
     }, 11000);
@@ -937,8 +1977,8 @@ html:not(.js) .hero__col{opacity:1;transform:none}
     hero.classList.add('is-landed');
     if (instant) hero.classList.add('no-anim');
     body.setAttribute('data-stage', 'hero');
+    window.scrollTo(0, 0);
 
-    // Tarjeta: video en loop silencioso (mismo clip ya cargado)
     try {
       cardVideo.currentTime = 0;
       cardVideo.muted = true;
@@ -960,14 +2000,11 @@ html:not(.js) .hero__col{opacity:1;transform:none}
       intro.setAttribute('aria-hidden', 'true');
       window.setTimeout(function () { intro.classList.add('is-done'); }, 900);
     }
+    updateOnScroll();
   }
 
   introVideo.addEventListener('ended', function () { if (state === 'intro') endIntro(false); });
-
-  introSkip.addEventListener('click', function (ev) {
-    ev.stopPropagation();
-    endIntro(false);
-  });
+  introSkip.addEventListener('click', function (ev) { ev.stopPropagation(); endIntro(false); });
   intro.addEventListener('click', function (ev) {
     if (ev.target === soundBtn || soundBtn.contains(ev.target)) return;
     endIntro(false);
@@ -984,7 +2021,7 @@ html:not(.js) .hero__col{opacity:1;transform:none}
   }, { passive: true });
 
   /* ------------------------------------------------------------------
-     Sonido: en intro controla el video; en el landing, la tarjeta.
+     Sonido
      ------------------------------------------------------------------ */
   function applySoundUI() {
     body.classList.toggle('sound-on', soundOn);
@@ -1016,7 +2053,7 @@ html:not(.js) .hero__col{opacity:1;transform:none}
   applySoundUI();
 
   /* ------------------------------------------------------------------
-     Landing: revelado de caracteres del texto derecho
+     Texto derecho: revelado de caracteres
      ------------------------------------------------------------------ */
   function splitChars() {
     if (!rightCopy) return;
@@ -1037,7 +2074,7 @@ html:not(.js) .hero__col{opacity:1;transform:none}
   if (!skipAll) splitChars();
 
   /* ------------------------------------------------------------------
-     Tarjeta: inclinación 3D + brillo siguiendo el cursor
+     Tarjeta: tilt 3D + brillo
      ------------------------------------------------------------------ */
   (function initCardTilt() {
     if (reduceMotion) return;
@@ -1066,7 +2103,7 @@ html:not(.js) .hero__col{opacity:1;transform:none}
   })();
 
   /* ------------------------------------------------------------------
-     Parallax sutil con el cursor (logo / palabras de fondo)
+     Parallax del fondo (logo / marquesinas)
      ------------------------------------------------------------------ */
   (function initParallax() {
     var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -1075,7 +2112,9 @@ html:not(.js) .hero__col{opacity:1;transform:none}
     function tick() {
       cx += (tx - cx) * 0.07;
       cy += (ty - cy) * 0.07;
-      heroLogo.style.transform = 'translate3d(' + (-cx * 7).toFixed(2) + 'px,' + (-cy * 5).toFixed(2) + 'px,0)';
+      if (state === 'hero') {
+        heroLogo.style.transform = 'translate3d(' + (-cx * 7).toFixed(2) + 'px,' + (-cy * 5).toFixed(2) + 'px,0)';
+      }
       marquees.style.transform = 'translate3d(' + (cx * 13).toFixed(2) + 'px,' + (cy * 9).toFixed(2) + 'px,0)';
       if (Math.abs(cx - tx) > 0.001 || Math.abs(cy - ty) > 0.001) {
         raf = requestAnimationFrame(tick);
@@ -1084,7 +2123,7 @@ html:not(.js) .hero__col{opacity:1;transform:none}
       }
     }
     window.addEventListener('pointermove', function (ev) {
-      if (state !== 'hero' || ev.pointerType === 'touch') return;
+      if (ev.pointerType === 'touch') return;
       tx = (ev.clientX / window.innerWidth - 0.5) * 2;
       ty = (ev.clientY / window.innerHeight - 0.5) * 2;
       if (!raf) raf = requestAnimationFrame(tick);
@@ -1116,7 +2155,83 @@ html:not(.js) .hero__col{opacity:1;transform:none}
     if (ev.key === 'Escape' && menuOpen) { ev.preventDefault(); setMenu(false); }
   });
   Array.prototype.forEach.call(menu.querySelectorAll('a'), function (a) {
-    a.addEventListener('click', function () { window.setTimeout(function () { setMenu(false); }, 60); });
+    a.addEventListener('click', function () {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) === '#') {
+        setMenu(false);
+        // el desplazamiento suave lo hace CSS (scroll-behavior)
+      } else {
+        window.setTimeout(function () { setMenu(false); }, 60);
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     Scroll: tono del nav + reveals + ocultar sonido/tarjeta fuera del hero
+     ------------------------------------------------------------------ */
+  var toneSections = Array.prototype.slice.call(doc.querySelectorAll('[data-nav-tone]:not(body)'));
+  var lastTone = 'ink';
+  var revealPending = Array.prototype.slice.call(doc.querySelectorAll('.reveal'));
+
+  function updateReveals() {
+    if (!revealPending.length) return;
+    var vh = window.innerHeight;
+    revealPending = revealPending.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92 && r.bottom > 0) {
+        el.classList.add('is-in');
+        return false;
+      }
+      return true;
+    });
+  }
+
+  function updateOnScroll() {
+    updateReveals();
+    var y = window.scrollY || window.pageYOffset || 0;
+    var probe = 54;
+    var tone = 'ink';
+    for (var i = 0; i < toneSections.length; i++) {
+      var r = toneSections[i].getBoundingClientRect();
+      if (r.top <= probe && r.bottom > probe) {
+        tone = toneSections[i].getAttribute('data-nav-tone') || 'ink';
+        break;
+      }
+    }
+    if (tone !== lastTone) {
+      lastTone = tone;
+      body.setAttribute('data-nav-tone', tone);
+    }
+    var scrolled = y > Math.max(140, window.innerHeight * 0.55);
+    body.classList.toggle('is-scrolled', scrolled);
+    if (state === 'hero') {
+      if (scrolled) {
+        if (!cardVideo.paused) cardVideo.pause();
+      } else if (cardVideo.paused) {
+        cardVideo.play().catch(function () {});
+      }
+    }
+  }
+  function requestScrollUpdate() {
+    // síncrono y barato: evita depender de rAF (que se pausa en pestañas ocultas)
+    updateOnScroll();
+  }
+  window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+  window.addEventListener('resize', requestScrollUpdate);
+
+  if (reduceMotion) {
+    revealPending.forEach(function (el) { el.classList.add('is-in'); });
+    revealPending = [];
+  }
+
+  /* ------------------------------------------------------------------
+     Tarjetas de precios: volteo
+     ------------------------------------------------------------------ */
+  Array.prototype.forEach.call(doc.querySelectorAll('.price-card'), function (btn) {
+    btn.addEventListener('click', function () {
+      var flipped = btn.classList.toggle('is-flipped');
+      btn.setAttribute('aria-expanded', String(flipped));
+    });
   });
 
   /* ------------------------------------------------------------------
@@ -1128,7 +2243,7 @@ html:not(.js) .hero__col{opacity:1;transform:none}
       loader.setAttribute('aria-hidden', 'true');
       intro.classList.add('is-done');
       intro.setAttribute('aria-hidden', 'true');
-      state = 'intro'; // para que endIntro haga el paso a hero
+      state = 'intro';
       endIntro(true);
       return;
     }
