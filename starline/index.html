@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Star Line — Club Deportivo de Patinaje | Girardot y Melgar</title>
+<meta name="description" content="Star Line, escuela y club de patinaje en Girardot y Melgar. Iniciación, intermedio y avanzado. Clase de prueba gratis.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 64'%3E%3Crect width='72' height='64' rx='12' fill='%230a3a8c'/%3E%3Cpolygon points='36,6 40.8,20.07 55.87,20.89 44.32,29.03 48.52,43.61 36,35.8 23.48,43.61 27.68,29.03 16.13,20.89 31.2,20.07' fill='%23ffc81f'/%3E%3Cpath d='M8 49 C 22 44 45 46 64 55' fill='none' stroke='%23ffc81f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+<style>
+/* ==========================================================================
+   STAR LINE — landing (réplica de sistema: jjettas.com)
+   Flujo: loader → video intro → hero.
+   Tipografía: Archivo Black (display) · Instrument Sans (texto) · IBM Plex Mono (micro) · Mr Dafoe (firma)
+   ========================================================================== */
+
+:root{
+  --ink:#0b0a0f;
+  --ink-deep:#171220;
+  --bone:#f4efe6;
+  --sand:#d3c8ba;
+  --surface:#c9bda9;
+  --cta:#eeac1a;
+  --blue:#0a3a8c;
+  --gold:#ffc81f;
+
+  --ease-editorial:cubic-bezier(.65,.05,.36,1);
+  --ease-ui:cubic-bezier(.4,0,.2,1);
+  --ease-reveal:cubic-bezier(.16,1,.3,1);
+  --ease-slab:cubic-bezier(.76,0,.24,1);
+
+  --page-x:max(0px,calc((100vw - 1728px) / 2));
+  --vu:min(calc(min(100vw, 1728px) / 100), 12.6px);
+  --hero-m:clamp(11px, calc(var(--vu) * 14 / 14.4), 22px);
+  --pad-x:calc(var(--page-x) + clamp(22px, 5.4vw, 86px));
+
+  --font-display:'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --font-body:'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sig:'Mr Dafoe', 'Segoe Script', cursive;
+}
+@supports (height: 100svh){
+  :root{ --vu:min(calc(min(100vw, 1728px) / 100), calc(1.8 * max(1svh, 7px))); }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+html{overflow-x:clip;background:var(--sand);-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  overflow:hidden;
+  overscroll-behavior:none;
+  background:var(--sand);
+  color:var(--ink-deep);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+img,video,svg{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+body.menu-open :focus-visible,body[data-stage="intro"] :focus-visible{outline-color:var(--bone)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ==========================================================================
+   1. LOADER
+   ========================================================================== */
+.loader{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:auto}
+.loader.is-done{display:none}
+html:not(.js) .loader{display:none}
+.loader__panel{
+  --home-loader-travel:118vw;
+  position:absolute;
+  inset:0 auto 0 -18vw;
+  width:var(--home-loader-travel);
+  background-color:var(--ink);
+  clip-path:polygon(18vw 0,100% 0,100% 100%,0 100%);
+  will-change:translate;
+  translate:0 0;
+}
+.loader__content{
+  position:absolute;
+  inset:0 0 0 18vw;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.loader__mark{position:relative;display:flex;flex-direction:column;align-items:center}
+.loader__svg{width:auto;height:7rem}
+@media (min-width:768px){ .loader__svg{height:9rem} }
+.loader__pct{
+  position:absolute;
+  left:50%;
+  top:100%;
+  margin-top:20px;
+  translate:-50% 0;
+  user-select:none;
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:11px;
+  line-height:1;
+  letter-spacing:.2em;
+  padding-left:.2em;
+  color:var(--bone);
+  opacity:.5;
+  font-variant-numeric:tabular-nums;
+}
+@media (min-width:768px){ .loader__pct{font-size:12px} }
+
+/* ==========================================================================
+   2. VIDEO INTRO
+   ========================================================================== */
+.intro{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  background:#06070c;
+  overflow:hidden;
+  cursor:pointer;
+  opacity:1;
+  transform:scale(1);
+  transition:opacity .85s var(--ease-editorial), transform 1.15s var(--ease-editorial);
+}
+html:not(.js) .intro{display:none}
+.intro.is-leaving{opacity:0;transform:scale(1.035);pointer-events:none}
+.intro.is-done{display:none}
+.intro__video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 46%;
+  background:#06070c;
+  filter:saturate(1.08) contrast(1.04);
+  animation:introZoom 7.2s linear both;
+  will-change:transform;
+}
+@keyframes introZoom{from{transform:scale(1.075)}to{transform:scale(1)}}
+.intro__fx{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(10,32,92,.12) 0%, rgba(3,8,30,.08) 45%, rgba(3,8,30,.38) 100%),
+    radial-gradient(118% 108% at 50% 50%, rgba(6,10,34,0) 48%, rgba(3,5,20,.58) 100%),
+    repeating-linear-gradient(0deg, rgba(5,9,28,.13) 0 1px, transparent 1px 3px);
+}
+.intro__skip{
+  position:absolute;
+  left:clamp(16px, 4vw, 44px);
+  bottom:18px;
+  z-index:3;
+  padding:10px 10px;
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:11px;
+  line-height:1;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--bone);
+  opacity:.62;
+  transition:opacity .3s ease;
+}
+.intro__skip:hover{opacity:1}
+.intro__skip:focus-visible{outline-color:var(--bone)}
+
+/* ==========================================================================
+   3. HERO / LANDING
+   ========================================================================== */
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100svh;
+  min-height:520px;
+  overflow:hidden;
+  isolation:isolate;
+  background:var(--sand);
+  color:var(--ink-deep);
+}
+
+/* --- capas de fondo --- */
+.hero__bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--sand)}
+.hero__base{position:absolute;inset:0;background:radial-gradient(115% 95% at 50% 34%, #ded6ca 0%, #d4c9bc 56%, #c7baa9 100%)}
+.hero__pebble{
+  position:absolute;inset:0;
+  background:url("assets/pebble.png") 0 0 / 210px 210px repeat;
+  mix-blend-mode:soft-light;
+  opacity:.6;
+}
+.hero__marquees{
+  position:absolute;
+  left:0;right:0;
+  top:calc(8.33% - 6vh);
+  display:flex;
+  flex-direction:column;
+  will-change:transform;
+}
+.hero__marquee{
+  flex:0 0 55vh;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+.bg-track{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:8vw;
+  width:max-content;
+  padding-inline:4vw;
+  animation:bg-marquee-left 90s linear infinite;
+  will-change:transform;
+}
+.bg-track--reverse{animation:bg-marquee-right 90s linear infinite}
+@keyframes bg-marquee-left{0%{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes bg-marquee-right{0%{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.bg-word{
+  flex:none;
+  display:flex;
+  align-items:center;
+  height:55vh;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:75vh;
+  line-height:1;
+  letter-spacing:-.015em;
+  color:var(--ink-deep);
+  opacity:.135;
+  filter:blur(1px);
+  white-space:nowrap;
+  user-select:none;
+}
+.hero__light{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(62% 52% at 50% 38%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 72%);
+  mix-blend-mode:soft-light;
+  opacity:.9;
+  pointer-events:none;
+}
+html.js .hero:not(.is-landed) .bg-track{animation-play-state:paused}
+.hero.no-anim *,
+.hero.no-anim *::before,
+.hero.no-anim *::after{transition:none!important}
+
+/* --- navegación superior --- */
+.nav{
+  position:fixed;
+  inset:0 0 auto 0;
+  z-index:90;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:28px calc(var(--pad-x) + 1.4vw);
+  pointer-events:none;
+  color:var(--nav-color, var(--ink-deep));
+  opacity:0;
+  visibility:hidden;
+  transition:color .3s var(--ease-ui), opacity .9s ease, visibility .9s;
+}
+html:not(.js) .nav{opacity:1;visibility:visible}
+body[data-stage="hero"] .nav{opacity:1;visibility:visible;pointer-events:none}
+@media (prefers-reduced-motion: reduce){ .nav{transition:color .3s var(--ease-ui)} }
+.nav > *{pointer-events:auto}
+.nav__mark{display:block;color:inherit;transition:transform .3s ease-out}
+.nav__mark:hover{transform:scale(1.1)}
+.nav__mark:active{transform:scale(1.05)}
+.nav__mark svg{width:auto;height:42px;color:inherit}
+.nav__mark:focus-visible{outline-color:currentColor}
+.nav__word{
+  position:absolute;
+  left:50%;top:50%;
+  translate:-50% -50%;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(17px, 1.45vw, 24px);
+  line-height:1;
+  letter-spacing:.085em;
+  padding-left:.085em;
+  text-transform:uppercase;
+  color:inherit;
+  white-space:nowrap;
+}
+.nav__burger{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:16px;margin:-16px;
+  color:inherit;
+  border-radius:8px;
+}
+.nav__burger svg{width:30px;height:auto;overflow:visible}
+.nav__burger .bar{fill:currentColor;transform-box:fill-box;transform-origin:center;transition:transform .32s var(--ease-ui)}
+.nav__burger .bar--top{translate:0 0}
+.nav__burger .bar--bot{translate:0 0}
+body.menu-open .nav__burger .bar--top{transform:translateY(4.45px) rotate(45deg)}
+body.menu-open .nav__burger .bar--bot{transform:translateY(-4.45px) rotate(-45deg)}
+.nav__burger:focus-visible{outline-color:currentColor}
+body.menu-open .nav{--nav-color:var(--bone)}
+
+/* --- centro: logo + lema --- */
+.hero__center{
+  position:absolute;
+  inset:0;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:2vh 0 0;
+  pointer-events:none;
+}
+.hero__logo-wrap{
+  display:flex;
+  justify-content:center;
+  will-change:transform,opacity;
+  transition:opacity 1.6s var(--ease-reveal), transform 1.6s var(--ease-reveal);
+}
+.hero__logo{
+  width:min(90vw, calc(58vh * 1.72), 900px);
+  height:auto;
+  filter:drop-shadow(0 22px 30px rgba(23,18,32,.17));
+  transform:translate3d(0,0,0);
+  will-change:transform;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+html.js .hero:not(.is-landed) .hero__logo-wrap{opacity:0;transform:scale(1.07)}
+.hero.is-landed .hero__logo-wrap{opacity:1;transform:scale(1);transition-delay:.14s}
+.hero__tagline{
+  margin:clamp(10px, 2.1vh, 22px) 0 0;
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:clamp(11.5px, 1.02vw, 15px);
+  line-height:1.4;
+  letter-spacing:.34em;
+  padding-left:.34em;
+  text-transform:uppercase;
+  text-align:center;
+  color:var(--ink-deep);
+  transition:opacity 1s var(--ease-reveal), transform 1s var(--ease-reveal);
+}
+html.js .hero:not(.is-landed) .hero__tagline{opacity:0;transform:translateY(10px)}
+.hero.is-landed .hero__tagline{opacity:1;transform:none;transition-delay:.62s}
+
+/* --- columnas laterales (escritorio) --- */
+.hero__col{
+  position:absolute;
+  z-index:25;
+  bottom:clamp(68px, 13.6vh, 128px);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  transition:opacity 1.4s var(--ease-reveal), transform 1.4s var(--ease-reveal);
+}
+.hero__col--left{left:var(--pad-x);width:clamp(150px, 12.6vw, 250px)}
+.hero__col--right{right:var(--pad-x);width:clamp(158px, 13.2vw, 262px)}
+html.js .hero:not(.is-landed) .hero__col--left{opacity:0;transform:translateX(-32px)}
+html.js .hero:not(.is-landed) .hero__col--right{opacity:0;transform:translateX(32px)}
+.hero.is-landed .hero__col--left,
+.hero.is-landed .hero__col--right{opacity:1;transform:none;transition-delay:.78s}
+
+/* tarjeta con video (tilt 3D + brillo) */
+.hero__card{
+  display:block;
+  position:relative;
+  width:calc(var(--hero-m) * 144 / 14);
+  aspect-ratio:1036 / 1519;
+  perspective:1500px;
+  cursor:pointer;
+  border-radius:4%;
+  -webkit-tap-highlight-color:transparent;
+}
+.hero__card:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.hero__card3d{
+  position:relative;
+  width:100%;height:100%;
+  translate:0 0;
+  transform:translateZ(var(--tz,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--scale,1));
+  transition:transform .2s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+  filter:drop-shadow(0 calc(8px + 26px * var(--hover,0)) calc(16px + 34px * var(--hover,0)) rgba(0,0,0,calc(.28 + .32 * var(--hover,0))));
+}
+.hero__card-media{
+  position:relative;
+  width:100%;height:100%;
+  overflow:hidden;
+  border-radius:4%;
+  background:var(--ink);
+}
+.hero__card-video{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:50% 48%;
+  border-radius:4%;
+  pointer-events:none;
+}
+.hero__card-shine{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(102deg, transparent 36%, rgba(255,255,255,.28) 46%, rgba(255,255,255,.62) 50%, rgba(255,255,255,.28) 54%, transparent 64%);
+  background-size:260% 100%;
+  background-position-x:calc(var(--mxf,.5) * 100%);
+  mix-blend-mode:screen;
+  opacity:calc(.85 * var(--hover,0));
+  transition:opacity .25s ease;
+}
+.hero__card-sheen{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg, rgba(40,120,255,.20) 0%, rgba(10,58,140,0) 38%, rgba(255,200,31,0) 62%, rgba(255,200,31,.20) 100%);
+  mix-blend-mode:color-dodge;
+  opacity:calc(.7 * var(--hover,0));
+  transition:opacity .3s ease;
+}
+.hero__card-ring{
+  position:absolute;inset:0;pointer-events:none;border-radius:4%;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,calc(.5 * var(--hover,0))), inset 0 0 calc(18px * var(--hover,0)) rgba(255,255,255,calc(.18 * var(--hover,0)));
+  transition:box-shadow .25s ease;
+}
+
+/* textos laterales */
+.hero__copy{
+  margin:0;
+  font-family:var(--font-body);
+  font-weight:400;
+  font-size:clamp(12.5px, calc(var(--hero-m) * 1.06), 23px);
+  line-height:1.4;
+  letter-spacing:.005em;
+  color:var(--ink-deep);
+}
+.hero__col--left .hero__copy{margin-top:calc(var(--hero-m) * 1.5)}
+.hero__col--right .hero__copy{white-space:pre-wrap}
+.ch{opacity:1;transition:opacity .5s linear}
+html.js .hero:not(.is-landed) .ch{opacity:0}
+
+/* firma (trazo azul) */
+.hero__sig{
+  font-family:var(--font-sig);
+  font-weight:400;
+  font-size:calc(var(--hero-m) * 12.6);
+  line-height:.58;
+  color:var(--blue);
+  transform:rotate(-7deg);
+  transform-origin:left bottom;
+  margin-left:-.05em;
+  margin-bottom:calc(var(--hero-m) * .78);
+  white-space:nowrap;
+  user-select:none;
+  pointer-events:none;
+  transition:opacity 1.2s var(--ease-reveal) .9s, transform 1.2s var(--ease-reveal) .9s;
+}
+html.js .hero:not(.is-landed) .hero__col--right .hero__sig{opacity:0;transform:rotate(-7deg) scale(.86)}
+
+/* --- fila móvil (tablet / teléfono) --- */
+.hero__phone{display:none}
+@media (max-width:1023px){
+  .hero__col{display:none}
+  .hero__phone{
+    position:absolute;
+    left:24px;right:24px;
+    top:11.5svh;
+    z-index:22;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:16px;
+    pointer-events:none;
+    transition:opacity 1.2s var(--ease-reveal), transform 1.2s var(--ease-reveal);
+  }
+  html.js .hero:not(.is-landed) .hero__phone{opacity:0;transform:translateY(-14px)}
+  .hero.is-landed .hero__phone{opacity:1;transform:none;transition-delay:.55s}
+  .hero__phone p{
+    width:auto;
+    max-width:25ch;
+    flex:0 1 auto;
+    margin:0;
+    font-family:var(--font-body);
+    font-size:clamp(12.5px, 3.25vw, 16.5px);
+    line-height:1.36;
+    letter-spacing:.005em;
+    color:var(--ink-deep);
+  }
+  .hero__phone .hero__sig{
+    flex:none;
+    font-size:clamp(46px, 12.5vw, 82px);
+    line-height:.6;
+    margin:calc(var(--hero-m) * -.9) 0 0 0;
+    transform:rotate(4deg);
+  }
+  .hero__center{padding-top:5.5vh}
+  .hero__logo{width:min(90vw, calc(44vh * 1.72), 720px)}
+  .hero__tagline{font-size:clamp(10.5px, 2.85vw, 13px);letter-spacing:.27em;padding-left:.27em}
+  .nav{padding:20px 22px}
+  .nav__mark svg{height:36px}
+  .nav__word{font-size:15px}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .hero__phone{display:none}
+}
+@media (max-width:359px){
+  .hero__logo{width:94vw}
+  .hero__tagline{letter-spacing:.2em;padding-left:.2em}
+}
+
+/* ==========================================================================
+   4. BOTÓN DE SONIDO (fijo)
+   ========================================================================== */
+.sound-btn{
+  position:fixed;
+  bottom:24px;
+  right:calc(var(--page-x) + 24px);
+  z-index:96;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;height:40px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(0,0,0,.25);
+  color:var(--bone);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:background-color .3s ease, opacity .6s ease, visibility .6s, color .25s var(--ease-ui), scale .15s ease;
+}
+body[data-stage="intro"] .sound-btn,
+body[data-stage="hero"] .sound-btn{opacity:1;visibility:visible;pointer-events:auto}
+body.menu-open .sound-btn{opacity:0;visibility:hidden;pointer-events:none}
+.sound-btn:hover{background:rgba(0,0,0,.4)}
+.sound-btn:active{scale:.96}
+.sound-btn:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+.sound-btn svg{width:18px;height:14px;overflow:visible}
+.eq{fill:currentColor;transform-box:fill-box;transform-origin:center bottom;transform:scaleY(.55);transition:transform .3s ease;opacity:.85}
+body.sound-on .eq{opacity:1;animation:eqPulse .85s ease-in-out infinite alternate}
+body.sound-on .eq2{animation-delay:-.28s}
+body.sound-on .eq3{animation-delay:-.52s}
+@keyframes eqPulse{from{transform:scaleY(.42)}to{transform:scaleY(1)}}
+
+/* ==========================================================================
+   5. MENÚ (overlay oscuro)
+   ========================================================================== */
+.menu{
+  position:fixed;
+  inset:0;
+  z-index:85;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:clamp(92px, 15vh, 148px) var(--pad-x) clamp(20px, 3.6vh, 34px);
+  background:var(--ink-deep);
+  color:var(--bone);
+  overflow-y:auto;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .5s var(--ease-ui), visibility .5s;
+}
+body.menu-open .menu{opacity:1;visibility:visible;pointer-events:auto}
+.menu__grain{
+  position:absolute;inset:0;
+  background:url("assets/pebble.png") 0 0 / 480px 480px repeat;
+  mix-blend-mode:overlay;
+  opacity:.32;
+  pointer-events:none;
+}
+.menu__nav{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:clamp(4px, 1.2vh, 16px);
+  margin:auto 0;
+}
+.menu-link{
+  position:relative;
+  display:inline-block;
+  isolation:isolate;
+  padding:.02em .09em .05em;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(2.45rem, 8.8vw, 7.4rem);
+  line-height:.98;
+  letter-spacing:-.015em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--bone);
+  opacity:0;
+  transform:translateY(28px);
+  transition:transform .75s var(--ease-reveal), opacity .6s ease, color .3s ease;
+}
+body.menu-open .menu-link{opacity:1;transform:none}
+body.menu-open .menu-link:nth-child(1){transition-delay:.12s}
+body.menu-open .menu-link:nth-child(2){transition-delay:.2s}
+.menu-link i{
+  position:absolute;
+  inset:-4% -3%;
+  z-index:-1;
+  background:var(--cta);
+  clip-path:polygon(-10% -15%, -10% -15%, -10% 115%, -10% 115%);
+  transition:clip-path .5s var(--ease-editorial);
+}
+.menu-link:hover,.menu-link:focus-visible{color:var(--ink-deep);outline-color:var(--cta)}
+.menu-link:hover i,.menu-link:focus-visible i{clip-path:polygon(-10% -15%, 118% -15%, 108% 115%, -10% 115%)}
+.menu-link:active .menu-link__lift{transform:translateY(-2px)}
+.menu__foot{
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:8px 28px;
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:11px;
+  line-height:1.55;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:rgba(244,239,230,.62);
+}
+
+/* ==========================================================================
+   6. MOVIMIENTO REDUCIDO
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce){
+  .bg-track,.bg-track--reverse{animation:none;transform:translate3d(-12%,0,0)}
+  .hero__card3d{transition:none}
+  .intro__video{animation:none}
+  body.sound-on .eq{animation:none;transform:scaleY(.85)}
+  html.js .hero .hero__logo-wrap,
+  html.js .hero .hero__tagline,
+  html.js .hero .hero__col,
+  html.js .hero .hero__phone,
+  html.js .hero .ch,
+  html.js .hero .hero__sig{opacity:1!important;transform:none!important;transition:none!important}
+  .menu-link{transition:none}
+}
+
+/* ==========================================================================
+   7. SIN JAVASCRIPT: contenido visible
+   ========================================================================== */
+html:not(.js) .hero__logo-wrap,
+html:not(.js) .hero__tagline,
+html:not(.js) .hero__col{opacity:1;transform:none}
+</style>
+</head>
+<body data-stage="loading">
+
+<!-- ============================ LOADER ============================ -->
+<div class="loader" id="loader" data-phase="loading" aria-hidden="true">
+  <div class="loader__panel" id="loaderPanel">
+    <div class="loader__content">
+      <div class="loader__mark">
+        <svg class="loader__svg" viewBox="0 0 72 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cargando">
+          <defs>
+            <mask id="loaderMask" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="64" style="mask-type:alpha">
+              <polygon points="36,1 41.76,16.07 57.87,16.89 45.32,27.03 49.52,42.61 36,33.8 22.48,42.61 26.68,27.03 14.13,16.89 30.24,16.07" fill="#fff"/>
+              <path d="M5 47.2 C 21 42.2 45 44.2 67 53.4" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M15 56.6 C 27 52.6 43 53.6 57 59.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+            </mask>
+          </defs>
+          <g fill="#f4efe6" opacity=".18">
+            <polygon points="36,1 41.76,16.07 57.87,16.89 45.32,27.03 49.52,42.61 36,33.8 22.48,42.61 26.68,27.03 14.13,16.89 30.24,16.07"/>
+            <path d="M5 47.2 C 21 42.2 45 44.2 67 53.4" fill="none" stroke="#f4efe6" stroke-width="5.2" stroke-linecap="round"/>
+            <path d="M15 56.6 C 27 52.6 43 53.6 57 59.4" fill="none" stroke="#f4efe6" stroke-width="3.4" stroke-linecap="round"/>
+          </g>
+          <rect id="loaderFill" x="0" y="64" width="72" height="0" fill="#f4efe6" mask="url(#loaderMask)"/>
+        </svg>
+        <span class="loader__pct" id="loaderPct" aria-hidden="true">0%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ VIDEO INTRO ============================ -->
+<section class="intro" id="intro" aria-label="Intro de Star Line">
+  <video class="intro__video" id="introVideo" src="assets/intro.mp4" muted playsinline preload="auto"></video>
+  <div class="intro__fx" aria-hidden="true"></div>
+  <button class="intro__skip" id="introSkip" type="button">Saltar intro</button>
+</section>
+
+<!-- ============================ HERO ============================ -->
+<main class="hero" id="hero" aria-label="Star Line — Club Deportivo de Patinaje">
+  <h1 class="sr-only">Star Line — Club Deportivo de Patinaje en Girardot y Melgar</h1>
+
+  <!-- Fondo: base + textura + palabras gigantes + luz -->
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__base"></div>
+    <div class="hero__pebble"></div>
+    <div class="hero__marquees" id="marquees">
+      <div class="hero__marquee">
+        <div class="bg-track">
+          <span class="bg-word">STAR</span>
+          <span class="bg-word">STAR</span>
+          <span class="bg-word">STAR</span>
+          <span class="bg-word">STAR</span>
+        </div>
+      </div>
+      <div class="hero__marquee">
+        <div class="bg-track bg-track--reverse">
+          <span class="bg-word">LINE</span>
+          <span class="bg-word">LINE</span>
+          <span class="bg-word">LINE</span>
+          <span class="bg-word">LINE</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__light"></div>
+  </div>
+
+  <!-- Fila superior en teléfono / tablet -->
+  <div class="hero__phone">
+    <p>Escuela y club de patinaje en Girardot y Melgar. Iniciación, intermedio y avanzado. Clase de prueba gratis.</p>
+    <span class="hero__sig" aria-hidden="true">SL</span>
+  </div>
+
+  <!-- Logo central + lema -->
+  <div class="hero__center">
+    <div class="hero__logo-wrap">
+      <img class="hero__logo" id="heroLogo" src="assets/logo-starline.webp" alt="Star Line — Club Deportivo de Patinaje" width="1376" height="800" draggable="false" fetchpriority="high">
+    </div>
+    <p class="hero__tagline">Club Deportivo de Patinaje</p>
+  </div>
+
+  <!-- Columna izquierda: tarjeta de video + texto -->
+  <aside class="hero__col hero__col--left">
+    <a class="hero__card" id="heroCard" href="https://www.instagram.com/club_star_line_patinaje/" target="_blank" rel="noopener" aria-label="Star Line en Instagram">
+      <div class="hero__card3d" id="card3d">
+        <div class="hero__card-media">
+          <video class="hero__card-video" id="cardVideo" src="assets/intro.mp4" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+          <div class="hero__card-shine"></div>
+          <div class="hero__card-sheen"></div>
+        </div>
+        <div class="hero__card-ring"></div>
+      </div>
+    </a>
+    <p class="hero__copy">Patinaje de velocidad en mundiales. Escuela y club en Girardot y Melgar.</p>
+  </aside>
+
+  <!-- Columna derecha: firma + texto -->
+  <aside class="hero__col hero__col--right">
+    <div class="hero__sig" aria-hidden="true">SL</div>
+    <p class="hero__copy" id="rightCopy">Iniciación, intermedio y avanzado. Campeones nacionales. Clase de prueba gratis. Escríbenos.</p>
+  </aside>
+</main>
+
+<!-- ============================ NAVEGACIÓN ============================ -->
+<header class="nav" data-nav="true">
+  <a class="nav__mark" href="#hero" aria-label="Star Line — Inicio">
+    <svg viewBox="0 0 72 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+      <polygon fill="currentColor" points="36,1 41.76,16.07 57.87,16.89 45.32,27.03 49.52,42.61 36,33.8 22.48,42.61 26.68,27.03 14.13,16.89 30.24,16.07"/>
+      <path fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" d="M5 47.2 C 21 42.2 45 44.2 67 53.4"/>
+      <path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" d="M15 56.6 C 27 52.6 43 53.6 57 59.4"/>
+    </svg>
+  </a>
+  <div class="nav__word" aria-hidden="true">Star Line</div>
+  <button class="nav__burger" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+    <svg viewBox="0 0 30 13" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path class="bar bar--top" d="M8.541 0 L29.896 0 L27.01 4.04 L5.655 4.04 Z"/>
+      <path class="bar bar--bot" d="M2.886 8.888 L24.241 8.888 L21.355 12.928 L0 12.928 Z"/>
+    </svg>
+  </button>
+</header>
+
+<!-- ============================ MENÚ ============================ -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" aria-hidden="true" inert>
+  <div class="menu__grain" aria-hidden="true"></div>
+  <nav class="menu__nav" aria-label="Enlaces de Star Line">
+    <a class="menu-link" href="https://www.instagram.com/club_star_line_patinaje/" target="_blank" rel="noopener"><span class="menu-link__lift">Instagram</span><i aria-hidden="true"></i></a>
+    <a class="menu-link" href="https://wa.me/573108181793?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Star%20Line." target="_blank" rel="noopener"><span class="menu-link__lift">Escríbenos</span><i aria-hidden="true"></i></a>
+  </nav>
+  <div class="menu__foot">
+    <span>Club Deportivo de Patinaje · Girardot y Melgar</span>
+    <span>Maqueta de propuesta · Santiago Díaz</span>
+  </div>
+</div>
+
+<!-- ============================ BOTÓN DE SONIDO ============================ -->
+<button class="sound-btn" id="soundBtn" type="button" aria-label="Activar sonido" aria-pressed="false">
+  <svg viewBox="0 0 18 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect class="eq eq1" x="1" y="4" width="2.6" height="10" rx="1.3"/>
+    <rect class="eq eq2" x="6.6" y="1" width="2.6" height="13" rx="1.3"/>
+    <rect class="eq eq3" x="12.2" y="3" width="2.6" height="11" rx="1.3"/>
+  </svg>
+</button>
+
+<script>
+(function () {
+  'use strict';
+
+  var doc = document;
+  var root = doc.documentElement;
+  var body = doc.body;
+  var $ = function (id) { return doc.getElementById(id); };
+
+  var loader = $('loader');
+  var loaderPanel = $('loaderPanel');
+  var loaderFill = $('loaderFill');
+  var loaderPct = $('loaderPct');
+  var intro = $('intro');
+  var introVideo = $('introVideo');
+  var introSkip = $('introSkip');
+  var hero = $('hero');
+  var heroLogo = $('heroLogo');
+  var marquees = $('marquees');
+  var card = $('heroCard');
+  var card3d = $('card3d');
+  var cardVideo = $('cardVideo');
+  var rightCopy = $('rightCopy');
+  var soundBtn = $('soundBtn');
+  var menu = $('menu');
+  var menuBtn = $('menuBtn');
+
+  var params = new URLSearchParams(location.search);
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var skipAll = params.get('skip') === '1' || reduceMotion;
+
+  var state = 'loading'; // loading | intro | hero
+  var soundOn = false;
+  var introFallbackTimer = 0;
+
+  /* ------------------------------------------------------------------
+     Loader: sube el relleno del icono + porcentaje real de carga
+     ------------------------------------------------------------------ */
+  var loaderDone = false;
+  var realReady = false;
+  var displayed = 0;
+  var phase = 'loading'; // loading | completing | wiping | complete
+  var loadStart = performance.now();
+  var completeStart = 0;
+  var completeFrom = 0;
+  var lastTs = loadStart;
+  var MIN_RAMP = 950;     // ms mínimos de llenado visible
+  var COMPLETE_MS = 620;  // igual que la referencia
+
+  function setProgress(p) {
+    p = Math.max(0, Math.min(1, p));
+    loaderFill.setAttribute('y', (64 * (1 - p)).toFixed(2));
+    loaderFill.setAttribute('height', (64 * p).toFixed(2));
+    loaderPct.textContent = (p >= 1 ? 100 : Math.min(99, Math.round(100 * p))) + '%';
+  }
+
+  introVideo.addEventListener('canplaythrough', function () { realReady = true; });
+  introVideo.addEventListener('loadeddata', function () {
+    if (introVideo.readyState >= 4) realReady = true;
+  });
+  introVideo.addEventListener('error', function () { realReady = true; });
+
+  function loaderTick(now) {
+    if (phase === 'loading') {
+      var dt = Math.min(64, now - lastTs);
+      lastTs = now;
+      var elapsed = now - loadStart;
+      try {
+        if (introVideo.duration && introVideo.buffered.length) {
+          var ratio = introVideo.buffered.end(introVideo.buffered.length - 1) / introVideo.duration;
+          if (ratio >= 0.995) realReady = true;
+        }
+      } catch (e) {}
+      var target = realReady ? 1 : Math.min(0.94, elapsed / MIN_RAMP);
+      if (elapsed < MIN_RAMP) target = Math.min(target, elapsed / MIN_RAMP);
+      // suavizado exponencial (sensación power2.out)
+      displayed += (target - displayed) * (1 - Math.exp(-dt / 130));
+      setProgress(displayed);
+
+      if ((realReady && elapsed >= MIN_RAMP && displayed > 0.965) || elapsed > 14000) {
+        phase = 'completing';
+        completeStart = now;
+        completeFrom = displayed;
+        loader.setAttribute('data-phase', 'completing');
+      }
+    } else if (phase === 'completing') {
+      var t = Math.min(1, (now - completeStart) / COMPLETE_MS);
+      var eased = 1 - (1 - t) * (1 - t); // power2.out
+      setProgress(completeFrom + (1 - completeFrom) * eased);
+      if (t >= 1) {
+        phase = 'wiping';
+        loader.setAttribute('data-phase', 'wiping');
+        setProgress(1);
+        window.setTimeout(startWipe, 180); // igual que la referencia
+        return;
+      }
+    }
+    requestAnimationFrame(loaderTick);
+  }
+
+  function startWipe() {
+    if (loaderDone) return;
+    loaderDone = true;
+    loaderPanel.style.transition = 'translate 800ms ' + 'cubic-bezier(.76,0,.24,1)';
+    loaderPanel.style.translate = 'calc(-1 * 118vw) 0';
+    startIntro();
+    window.setTimeout(function () {
+      loader.classList.add('is-done');
+      loader.setAttribute('data-phase', 'complete');
+      loader.setAttribute('aria-hidden', 'true');
+    }, 860);
+  }
+
+  /* ------------------------------------------------------------------
+     Intro: video a pantalla completa (loop único, silenciado)
+     Se puede saltar con clic, teclado, rueda o el botón "Saltar intro".
+     ------------------------------------------------------------------ */
+  function startIntro() {
+    state = 'intro';
+    body.setAttribute('data-stage', 'intro');
+    if (skipAll) { endIntro(true); return; }
+    try { introVideo.currentTime = 0; } catch (e) {}
+    introVideo.muted = !soundOn;
+    var playPromise = introVideo.play();
+    if (playPromise && playPromise.catch) {
+      playPromise.catch(function () {
+        // Si el navegador bloquea el autoplay, no dejamos al usuario atrapado.
+        introFallbackTimer = window.setTimeout(function () { endIntro(true); }, 2600);
+      });
+    }
+    // Red de seguridad: si el video no termina (error de red, códec, etc.)
+    introFallbackTimer = window.setTimeout(function () {
+      if (state === 'intro' && introVideo.paused) endIntro(true);
+    }, 11000);
+  }
+
+  function endIntro(instant) {
+    if (state !== 'intro') return;
+    state = 'hero';
+    window.clearTimeout(introFallbackTimer);
+    try { introVideo.pause(); } catch (e) {}
+    hero.classList.add('is-landed');
+    if (instant) hero.classList.add('no-anim');
+    body.setAttribute('data-stage', 'hero');
+
+    // Tarjeta: video en loop silencioso (mismo clip ya cargado)
+    try {
+      cardVideo.currentTime = 0;
+      cardVideo.muted = true;
+      var cp = cardVideo.play();
+      if (soundOn) {
+        if (cp && cp.then) {
+          cp.then(function () { cardVideo.muted = false; }).catch(function () {});
+        } else {
+          cardVideo.muted = false;
+        }
+      }
+    } catch (e) {}
+
+    if (instant) {
+      intro.classList.add('is-done');
+      intro.setAttribute('aria-hidden', 'true');
+    } else {
+      intro.classList.add('is-leaving');
+      intro.setAttribute('aria-hidden', 'true');
+      window.setTimeout(function () { intro.classList.add('is-done'); }, 900);
+    }
+  }
+
+  introVideo.addEventListener('ended', function () { if (state === 'intro') endIntro(false); });
+
+  introSkip.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    endIntro(false);
+  });
+  intro.addEventListener('click', function (ev) {
+    if (ev.target === soundBtn || soundBtn.contains(ev.target)) return;
+    endIntro(false);
+  });
+  window.addEventListener('keydown', function (ev) {
+    if (state === 'intro' && ['Enter', ' ', 'Escape', 'ArrowDown'].indexOf(ev.key) !== -1) {
+      if (doc.activeElement === soundBtn) return;
+      ev.preventDefault();
+      endIntro(false);
+    }
+  });
+  window.addEventListener('wheel', function () {
+    if (state === 'intro') endIntro(false);
+  }, { passive: true });
+
+  /* ------------------------------------------------------------------
+     Sonido: en intro controla el video; en el landing, la tarjeta.
+     ------------------------------------------------------------------ */
+  function applySoundUI() {
+    body.classList.toggle('sound-on', soundOn);
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundBtn.setAttribute('aria-label', soundOn ? 'Silenciar' : 'Activar sonido');
+  }
+  soundBtn.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    soundOn = !soundOn;
+    applySoundUI();
+    if (state === 'intro') {
+      introVideo.muted = !soundOn;
+      if (soundOn) {
+        var p = introVideo.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+    } else if (state === 'hero') {
+      cardVideo.muted = !soundOn;
+      if (soundOn) {
+        var q = cardVideo.play();
+        if (q && q.catch) q.catch(function () {
+          soundOn = false;
+          cardVideo.muted = true;
+          applySoundUI();
+        });
+      }
+    }
+  });
+  applySoundUI();
+
+  /* ------------------------------------------------------------------
+     Landing: revelado de caracteres del texto derecho
+     ------------------------------------------------------------------ */
+  function splitChars() {
+    if (!rightCopy) return;
+    var text = rightCopy.textContent || '';
+    rightCopy.textContent = '';
+    rightCopy.setAttribute('aria-label', text);
+    var frag = doc.createDocumentFragment();
+    Array.from(text).forEach(function (ch, i) {
+      var span = doc.createElement('span');
+      span.className = 'ch';
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = ch;
+      span.style.transitionDelay = (0.86 + i * 0.011).toFixed(3) + 's';
+      frag.appendChild(span);
+    });
+    rightCopy.appendChild(frag);
+  }
+  if (!skipAll) splitChars();
+
+  /* ------------------------------------------------------------------
+     Tarjeta: inclinación 3D + brillo siguiendo el cursor
+     ------------------------------------------------------------------ */
+  (function initCardTilt() {
+    if (reduceMotion) return;
+    var clamp = function (v, min, max) { return Math.max(min, Math.min(max, v)); };
+    var setVars = function (el, vars) {
+      for (var k in vars) el.style.setProperty(k, vars[k]);
+    };
+    card.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType === 'touch') return;
+      var rect = card.getBoundingClientRect();
+      if (!rect.width) return;
+      var ly = clamp((ev.clientY - (rect.top + rect.height / 2)) / (window.innerHeight / 2), -1, 1);
+      var lx = clamp((ev.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2), -1, 1);
+      setVars(card3d, {
+        '--hover': '1',
+        '--mxf': String(clamp((ev.clientX - rect.left) / rect.width, 0, 1)),
+        '--ry': (13 * lx).toFixed(2) + 'deg',
+        '--rx': (-9 * ly).toFixed(2) + 'deg',
+        '--scale': '1.05',
+        '--tz': '46px'
+      });
+    });
+    card.addEventListener('pointerleave', function () {
+      setVars(card3d, { '--hover': '0', '--ry': '0deg', '--rx': '0deg', '--scale': '1', '--tz': '0px' });
+    });
+  })();
+
+  /* ------------------------------------------------------------------
+     Parallax sutil con el cursor (logo / palabras de fondo)
+     ------------------------------------------------------------------ */
+  (function initParallax() {
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (reduceMotion || !fine) return;
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+    function tick() {
+      cx += (tx - cx) * 0.07;
+      cy += (ty - cy) * 0.07;
+      heroLogo.style.transform = 'translate3d(' + (-cx * 7).toFixed(2) + 'px,' + (-cy * 5).toFixed(2) + 'px,0)';
+      marquees.style.transform = 'translate3d(' + (cx * 13).toFixed(2) + 'px,' + (cy * 9).toFixed(2) + 'px,0)';
+      if (Math.abs(cx - tx) > 0.001 || Math.abs(cy - ty) > 0.001) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = null;
+      }
+    }
+    window.addEventListener('pointermove', function (ev) {
+      if (state !== 'hero' || ev.pointerType === 'touch') return;
+      tx = (ev.clientX / window.innerWidth - 0.5) * 2;
+      ty = (ev.clientY / window.innerHeight - 0.5) * 2;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    window.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
+  })();
+
+  /* ------------------------------------------------------------------
+     Menú overlay
+     ------------------------------------------------------------------ */
+  var menuOpen = false;
+  function setMenu(open) {
+    menuOpen = open;
+    body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menu.setAttribute('aria-hidden', String(!open));
+    if (open) {
+      menu.removeAttribute('inert');
+      var first = menu.querySelector('a');
+      if (first) first.focus({ preventScroll: true });
+    } else {
+      menu.setAttribute('inert', '');
+      if (doc.activeElement && menu.contains(doc.activeElement)) menuBtn.focus({ preventScroll: true });
+    }
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!menuOpen); });
+  doc.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && menuOpen) { ev.preventDefault(); setMenu(false); }
+  });
+  Array.prototype.forEach.call(menu.querySelectorAll('a'), function (a) {
+    a.addEventListener('click', function () { window.setTimeout(function () { setMenu(false); }, 60); });
+  });
+
+  /* ------------------------------------------------------------------
+     Arranque
+     ------------------------------------------------------------------ */
+  function boot() {
+    if (skipAll) {
+      loader.classList.add('is-done');
+      loader.setAttribute('aria-hidden', 'true');
+      intro.classList.add('is-done');
+      intro.setAttribute('aria-hidden', 'true');
+      state = 'intro'; // para que endIntro haga el paso a hero
+      endIntro(true);
+      return;
+    }
+    try { introVideo.load(); } catch (e) {}
+    setProgress(0);
+    requestAnimationFrame(loaderTick);
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
